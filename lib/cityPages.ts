@@ -10,8 +10,12 @@ export interface CityPage {
 
 export const CITY_PAGES: CityPage[] = [
   { slug: 'birmingham', name: 'Birmingham' },
+  { slug: 'derby', name: 'Derby' },
+  { slug: 'leeds', name: 'Leeds' },
   { slug: 'london', name: 'London' },
   { slug: 'manchester', name: 'Manchester' },
+  { slug: 'nottingham', name: 'Nottingham' },
+  { slug: 'york', name: 'York' },
 ]
 
 export function getCityBySlug(slug: string): CityPage | undefined {

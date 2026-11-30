@@ -25,7 +25,14 @@ export const SUPPRESS_UNITMIX = new Set<string>(['5-steelhouse-ln-birmingham'])
 //   cuba-street-london, Q3 2029 to Q1 2030 (brochure factsheet) vs
 //     Q4 2029 to Q1 2030 (agent email). data.json keeps the brochure value.
 // Remove a slug here once the developer confirms the true completion date.
+//   • claremont-road-london, two blocks with different (and partly elapsed)
+//     completions, Block 1 Q4 2026 to Q1 2027 vs Block 3 Q4 2027 to Q4 2028.
+//     data.json keeps both; the single display field would misread, so hide it.
 export const SUPPRESS_COMPLETION = new Set<string>([
   'leeds',
   'cuba-street-london',
+  'claremont-road-london',
+  // 56-60-london-road-staines, restored Staines listing whose target completion
+  // (March 2026) has now passed; keep the value for record but hide it.
+  '56-60-london-road-staines',
 ])

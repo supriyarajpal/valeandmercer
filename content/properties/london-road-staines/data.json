@@ -1,0 +1,34 @@
+{
+  "name": "London Road, Staines",
+  "displayName": "London Road, Staines",
+  "address": "London Road, Staines-upon-Thames",
+  "locality": "Staines, London",
+  "price": "From £211,750 to £320,000",
+  "tenure": "999 year lease (from 2019), no ground rent payable",
+  "groundRent": "No ground rent payable",
+  "unitMix": [
+    {
+      "type": "1 bed",
+      "price": "From £211,750"
+    },
+    {
+      "type": "2 bed"
+    }
+  ],
+  "description": "A residential development of sixteen one and two bedroom apartments on London Road in Staines-upon-Thames, with allocated parking included and a 999 year lease.",
+  "locationNotes": "The development is on London Road in Staines-upon-Thames. Staines railway station is around 0.3 miles away, a five minute walk, and the High Street and Two Rivers shopping centre are 0.2 to 0.3 miles away.",
+  "nearestStation": {
+    "name": "Staines",
+    "distance": "0.3 miles",
+    "time": "5 minute walk"
+  },
+  "gallery": [
+    "/images/developments/london-road-staines/1.jpg",
+    "/images/developments/london-road-staines/2.jpg",
+    "/images/developments/london-road-staines/3.jpg",
+    "/images/developments/london-road-staines/4.jpg",
+    "/images/developments/london-road-staines/5.jpg",
+    "/images/developments/london-road-staines/6.jpg",
+    "/images/developments/london-road-staines/7.jpg"
+  ]
+}

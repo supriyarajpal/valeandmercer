@@ -1,0 +1,40 @@
+{
+  "name": "St John's Hill, London",
+  "displayName": "St John's Hill, London",
+  "address": "St John's Hill, London, SW11 1UA",
+  "postcode": "SW11 1UA",
+  "locality": "Battersea, London",
+  "price": "From £399,000",
+  "tenure": "999 years from 2023",
+  "completion": "Completed, with near-ready homes also available",
+  "unitMix": [
+    {
+      "type": "Studio",
+      "price": "From £399,000"
+    },
+    {
+      "type": "1 bed",
+      "price": "From £492,000"
+    }
+  ],
+  "reservationFee": "£2,500 for homes up to £1,000,000; £5,000 for homes above £1,000,000",
+  "paymentStructure": "A 21 day reservation period with 10% due on exchange of contracts, less the initial deposit, and the balance of 90% payable on completion.",
+  "developmentAmenities": [
+    "Reception and concierge",
+    "Residents' gymnasium"
+  ],
+  "description": "A collection of completed and near-ready apartments on St John's Hill in Battersea, south west London, close to Clapham Junction, with residents' amenities.",
+  "locationNotes": "On St John's Hill in Battersea, London SW11, between the river and the commons and close to Clapham Junction and the shops and cafes of St John's Hill and Northcote Road.",
+  "nearestStation": {
+    "name": "Clapham Junction"
+  },
+  "gallery": [
+    "/images/developments/st-johns-hill-london/1.jpg",
+    "/images/developments/st-johns-hill-london/2.jpg",
+    "/images/developments/st-johns-hill-london/3.jpg",
+    "/images/developments/st-johns-hill-london/4.jpg",
+    "/images/developments/st-johns-hill-london/5.jpg",
+    "/images/developments/st-johns-hill-london/6.jpg",
+    "/images/developments/st-johns-hill-london/7.jpg"
+  ]
+}

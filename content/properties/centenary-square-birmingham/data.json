@@ -1,0 +1,46 @@
+{
+  "name": "Centenary Square, Birmingham",
+  "displayName": "Centenary Square, Birmingham",
+  "address": "Centenary Square, Birmingham",
+  "locality": "Birmingham",
+  "provisional": true,
+  "price": "Register your interest",
+  "unitMix": [
+    {
+      "type": "Studio"
+    },
+    {
+      "type": "1 bed"
+    },
+    {
+      "type": "2 bed"
+    },
+    {
+      "type": "3 bed"
+    }
+  ],
+  "developmentAmenities": [
+    "Residents' gymnasium with external terrace",
+    "Spin studio",
+    "Two-storey climbing wall",
+    "Yoga studio",
+    "Private dining room",
+    "Sky lounge on the 45th floor"
+  ],
+  "description": "A new-build residential tower by Centenary Square in central Birmingham, with extensive residents' amenities including a gymnasium, spin and yoga studios, a two-storey climbing wall and a sky lounge on the upper floors.",
+  "locationNotes": "In the centre of Birmingham by Centenary Square, close to Broad Street, the Library of Birmingham and the business district, with New Street, Moor Street and the planned Curzon Street HS2 stations nearby.",
+  "gallery": [
+    "/images/developments/centenary-square-birmingham/1.jpg",
+    "/images/developments/centenary-square-birmingham/2.jpg",
+    "/images/developments/centenary-square-birmingham/3.jpg",
+    "/images/developments/centenary-square-birmingham/4.jpg",
+    "/images/developments/centenary-square-birmingham/5.jpg",
+    "/images/developments/centenary-square-birmingham/6.jpg",
+    "/images/developments/centenary-square-birmingham/7.jpg",
+    "/images/developments/centenary-square-birmingham/8.jpg",
+    "/images/developments/centenary-square-birmingham/9.jpg",
+    "/images/developments/centenary-square-birmingham/10.jpg",
+    "/images/developments/centenary-square-birmingham/11.jpg",
+    "/images/developments/centenary-square-birmingham/12.jpg"
+  ]
+}

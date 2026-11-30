@@ -48,6 +48,12 @@ export const CITY_PINS: Record<string, { x: number; y: number }> = {
   birmingham: { x: 206, y: 410 },
   london: { x: 320, y: 482 },
   manchester: { x: 188, y: 350 },
+  // Derived from the three reference pins above (linear fit of lon to x, lat to
+  // y in the uk.svg space); accurate to within a few px for a city marker.
+  derby: { x: 233, y: 381 },
+  leeds: { x: 229, y: 322 },
+  nottingham: { x: 254, y: 379 },
+  york: { x: 259, y: 311 },
 }
 
 function loadUkMap(): { viewBox: string; path: string } {

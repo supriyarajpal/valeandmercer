@@ -1,0 +1,13 @@
+# image-selects.txt, goulden-street-manchester (Goulden Street, Manchester)
+# DISPLAY ORDER: hero is the living/lounge, then the rest of the home, exterior
+# last. 5 clean room CGIs published (lounge, kitchen, bedroom, bathroom,
+# exterior). A near-duplicate no-people exterior and the people-variant room
+# CGIs were left out as redundant; site/construction photos and the video were
+# not used. No floor plans, maps or logos.
+# Then: scripts/publish-gallery.sh goulden-street-manchester
+
+01-lounge.jpg
+02-kitchen.jpg
+03-bedroom.jpg
+04-bathroom.jpg
+05-exterior.jpg

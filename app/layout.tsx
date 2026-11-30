@@ -91,6 +91,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           }}
         />
         {/* End Google Tag Manager */}
+        {/* Google Tag Manager, Rex Reach retargeting (separate container). Loaded
+            like the primary GTM above: a next/script with id "gtm-rex" and the
+            beforeInteractive strategy, so it is injected into <head> server side
+            and runs early on every route. It shares the one dataLayer (the
+            `w[l]=w[l]||[]` guard reuses it, never re-inits), the standard way to
+            run two GTM containers side by side. */}
+        <Script
+          id="gtm-rex"
+          strategy="beforeInteractive"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PVCS2CVP');`,
+          }}
+        />
+        {/* End Google Tag Manager, Rex Reach */}
         {/* Theme bootstrap, runs synchronously BEFORE first paint so the
             correct light/dark palette is applied with no flash. Reads the
             saved choice, falling back to the OS preference. Kept as a tiny
@@ -159,6 +174,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           />
         </noscript>
         {/* End Google Tag Manager (noscript) */}
+        {/* Google Tag Manager, Rex Reach retargeting (noscript) */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-PVCS2CVP"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
+        {/* End Google Tag Manager, Rex Reach (noscript) */}
         {/* Meta Pixel fallback for browsers with JavaScript disabled. */}
         <noscript>
           <img

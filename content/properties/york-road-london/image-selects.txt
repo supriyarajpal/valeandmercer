@@ -1,0 +1,11 @@
+# image-selects.txt, york-road-london (York Road, London)
+# DISPLAY ORDER: hero is the living/drawing room, exterior (rooftop) last.
+# ONLY 2 clean property renders exist in the supplied collateral pack.
+# EXCLUDED (12): the pack is mostly marketing collateral, brochure and phone
+# mockups, a "THE HILIGHT" entrance sign, printed floorplan/spread mockups, an
+# abstract marble graphic and a graduation-cap lifestyle shot. None are clean
+# property photography; all excluded. FLAG: request full photography set.
+# Then: scripts/publish-gallery.sh york-road-london
+
+9.png
+2.png

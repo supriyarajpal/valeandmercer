@@ -1,0 +1,14 @@
+# image-selects.txt, london-road-staines (London Road, Staines)
+# DISPLAY ORDER: hero is the living/drawing room, then the rest of the home,
+# building exteriors last. All 7 supplied room photos are clean (no branding,
+# floor plans, maps or logos), so all are published. A "Wraysbury Photos"
+# subfolder in the source was left out (area photos, not this building).
+# Then: scripts/publish-gallery.sh london-road-staines
+
+01-open-living.jpg
+02-living.jpg
+03-kitchen.jpg
+04-bedroom.jpg
+05-bathroom.jpg
+06-exterior-1.jpg
+07-exterior-2.jpg

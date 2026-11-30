@@ -1,0 +1,26 @@
+{
+  "name": "Goulden Street, Manchester",
+  "displayName": "Goulden Street, Manchester",
+  "address": "Goulden Street, Manchester, M4",
+  "locality": "Ancoats, Manchester",
+  "price": "1 bed from £287,000 · 2 bed from £394,000",
+  "unitMix": [
+    {
+      "type": "1 bed",
+      "price": "From £287,000"
+    },
+    {
+      "type": "2 bed",
+      "price": "From £394,000"
+    }
+  ],
+  "description": "A new-build residential development on Goulden Street in Ancoats, Manchester, offering one and two bedroom apartments in a regenerating historic quarter close to the Northern Quarter and the city centre.",
+  "locationNotes": "The development is on Goulden Street in Ancoats, Manchester M4, a regenerating historic quarter on the edge of the Northern Quarter, with Manchester city centre and its transport connections close by.",
+  "gallery": [
+    "/images/developments/goulden-street-manchester/1.jpg",
+    "/images/developments/goulden-street-manchester/2.jpg",
+    "/images/developments/goulden-street-manchester/3.jpg",
+    "/images/developments/goulden-street-manchester/4.jpg",
+    "/images/developments/goulden-street-manchester/5.jpg"
+  ]
+}

@@ -1,0 +1,17 @@
+# image-selects.txt, old-kent-road-london (Old Kent Road, London)
+# Approved gallery images in DISPLAY ORDER. HERO (first) is the living/drawing
+# room; then the rest of the home, then communal amenities, exterior last.
+# 8 approved of 10 supplied room renders.
+# EXCLUDED: 01-reception and 02-lobby, both carry the scheme name baked into the
+# render (wall signage / a red artwork reading the marketing name). No floor
+# plans, maps or logos. Gym retains only incidental equipment branding.
+# Then run: scripts/publish-gallery.sh old-kent-road-london
+
+05-living.jpeg
+06-kitchen.png
+07-master-bedroom.jpeg
+08-bedroom.jpeg
+09-bathroom.jpeg
+03-coworking.png
+04-gym.png
+10-roof-garden.jpeg

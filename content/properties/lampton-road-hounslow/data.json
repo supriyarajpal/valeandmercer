@@ -1,0 +1,37 @@
+{
+  "name": "Lampton Road, Hounslow",
+  "displayName": "Lampton Road, Hounslow",
+  "address": "Lampton Road, Hounslow, London, TW3 4FD",
+  "postcode": "TW3 4FD",
+  "locality": "Hounslow, London",
+  "price": "1 bed from £325,000 · 2 bed from £425,000 · 2 bed duplex from £535,000 · 3 bed duplex from £632,500",
+  "tenure": "999 year lease",
+  "unitMix": [
+    {
+      "type": "1 bed apartment",
+      "price": "From £325,000"
+    },
+    {
+      "type": "2 bed apartment",
+      "price": "From £425,000"
+    },
+    {
+      "type": "2 bed duplex",
+      "price": "From £535,000"
+    },
+    {
+      "type": "3 bed duplex",
+      "price": "From £632,500"
+    }
+  ],
+  "description": "A new-build residential development on Lampton Road in Hounslow, west London, offering one and two bedroom apartments alongside two and three bedroom duplexes, set beside parkland.",
+  "locationNotes": "The development is on Lampton Road in Hounslow, west London, TW3, beside Lampton Park, with Hounslow town centre and its transport connections nearby and Heathrow a short distance to the west.",
+  "gallery": [
+    "/images/developments/lampton-road-hounslow/1.jpg",
+    "/images/developments/lampton-road-hounslow/2.jpg",
+    "/images/developments/lampton-road-hounslow/3.jpg",
+    "/images/developments/lampton-road-hounslow/4.jpg",
+    "/images/developments/lampton-road-hounslow/5.jpg",
+    "/images/developments/lampton-road-hounslow/6.jpg"
+  ]
+}

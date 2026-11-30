@@ -100,7 +100,7 @@ export default function CityLanding({ data }: { data: CityLandingData }) {
         </div>
 
         <div aria-hidden className="vm-hero-sub" style={{ position: 'absolute', left: '50%', bottom: 'clamp(16px, 3vh, 30px)', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, zIndex: 2 }}>
-          <span style={{ fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: GOLD }}>Scroll</span>
+          <span style={{ fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'var(--page-gold)' }}>Scroll</span>
           <span className="vm-cue-line" style={{ display: 'block', width: 1, height: 30, background: `linear-gradient(to bottom, rgba(160,132,92,0) 0%, ${GOLD} 100%)` }} />
         </div>
       </section>
@@ -130,7 +130,7 @@ export default function CityLanding({ data }: { data: CityLandingData }) {
                   <div style={{ position: 'absolute', left: 16, right: 16, bottom: 16, color: CREAM }}>
                     <div style={{ fontFamily: 'var(--font-serif)', fontSize: 19, fontWeight: 300, lineHeight: 1.2 }}>{c.place}</div>
                     {c.note && <div style={{ marginTop: 6, fontSize: 13, lineHeight: 1.5, color: 'rgba(242,239,233,0.82)' }}>{c.note}</div>}
-                    {typeof c.minutes === 'number' && <div style={{ marginTop: 6, color: GOLD, fontSize: 12.5, letterSpacing: '0.04em' }}>{c.minutes} min {copy.around?.label ?? 'on foot'}</div>}
+                    {typeof c.minutes === 'number' && <div style={{ marginTop: 6, color: 'var(--page-gold)', fontSize: 12.5, letterSpacing: '0.04em' }}>{c.minutes} min {copy.around?.label ?? 'on foot'}</div>}
                   </div>
                 </article>
               ))}
@@ -254,8 +254,10 @@ const CSS = `
   --p-umber: #3A2C20;
   --p-walnut: #4B3826;
   --p-mocha: #5C4330;        /* lightest background allowed; the numerals glow */
-  --p-gold: #A0845C;
-  --p-gold-bright: #C9A56F;
+  --p-gold: #A0845C;         /* decorative gold ONLY: map outline, pin, borders, glow */
+  --p-gold-bright: #D8B37C;  /* gold TEXT on the dark plateaus; clears 4.5:1 even on mocha
+                                (the specified #C9A56F reads 3.95:1 on mocha, below the floor).
+                                One value for every gold label so the hue never shifts on scroll. */
   --vm-bg: var(--p-espresso);
   --page-fg: #F5F0E8;                                   /* ivory text */
   --page-muted: color-mix(in oklch, #F5F0E8 68%, transparent);

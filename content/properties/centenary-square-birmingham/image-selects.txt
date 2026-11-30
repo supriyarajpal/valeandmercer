@@ -1,0 +1,20 @@
+# image-selects.txt, centenary-square-birmingham (Centenary Square, Birmingham)
+# PROVISIONAL title (no confirmed postal street in the material; the tower sits
+# by Centenary Square). HERO = living, exterior last.
+# 12 approved of 21. EXCLUDED: marble/ink texture graphics, a generic city
+# aerial, and the reception render whose glass doors carry a monogram logo. No
+# floor plans, maps or logos.
+# Then: scripts/publish-gallery.sh centenary-square-birmingham
+
+7.png
+19.png
+16.png
+18.png
+9.png
+14.png
+10.png
+13.png
+11.png
+3.png
+4.png
+20.png

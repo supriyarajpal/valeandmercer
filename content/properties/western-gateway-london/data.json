@@ -1,0 +1,52 @@
+{
+  "name": "Western Gateway, London",
+  "displayName": "Western Gateway, London",
+  "address": "12 Western Gateway, London, E16 1YX",
+  "postcode": "E16 1YX",
+  "locality": "Royal Docks, London",
+  "price": "1 bed from £487,500 · 2 bed from £696,500 · 3 bed from £795,000",
+  "tenure": "200 years from April 1999",
+  "completion": "Q4 2026 to Q1 2027 (phased handovers)",
+  "unitMix": [
+    {
+      "type": "1 bed",
+      "price": "From £487,500"
+    },
+    {
+      "type": "2 bed",
+      "price": "From £696,500"
+    },
+    {
+      "type": "3 bed",
+      "price": "From £795,000"
+    }
+  ],
+  "reservationFee": "£2,500 for homes up to £1,000,000; £5,000 for homes above £1,000,000",
+  "paymentStructure": "A 21 day reservation period with 10% due on exchange of contracts, less the initial deposit, and the balance of 90% payable on completion. Parking is available at £30,000 per space.",
+  "developmentAmenities": [
+    "Residents' swimming pool",
+    "Residents' gymnasium",
+    "Landscaped podium gardens"
+  ],
+  "description": "Apartments at Western Gateway in the Royal Docks, east London, E16, offering one, two and three bedroom homes with residents' amenities including a swimming pool and gymnasium, beside the Royal Victoria Dock.",
+  "locationNotes": "On Western Gateway in the Royal Docks, London E16, beside the Royal Victoria Dock, with the Elizabeth line at Custom House and Canary Wharf close by.",
+  "nearestStation": {
+    "name": "Custom House (Elizabeth line)"
+  },
+  "gallery": [
+    "/images/developments/western-gateway-london/1.jpg",
+    "/images/developments/western-gateway-london/2.jpg",
+    "/images/developments/western-gateway-london/3.jpg",
+    "/images/developments/western-gateway-london/4.jpg",
+    "/images/developments/western-gateway-london/5.jpg",
+    "/images/developments/western-gateway-london/6.jpg",
+    "/images/developments/western-gateway-london/7.jpg",
+    "/images/developments/western-gateway-london/8.jpg",
+    "/images/developments/western-gateway-london/9.jpg",
+    "/images/developments/western-gateway-london/10.jpg",
+    "/images/developments/western-gateway-london/11.jpg",
+    "/images/developments/western-gateway-london/12.jpg",
+    "/images/developments/western-gateway-london/13.jpg",
+    "/images/developments/western-gateway-london/14.jpg"
+  ]
+}

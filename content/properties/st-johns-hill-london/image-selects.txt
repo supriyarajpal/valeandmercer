@@ -1,0 +1,15 @@
+# image-selects.txt, st-johns-hill-london (St John's Hill, London)
+# Former "One Clapham". Real street confirmed in the price list footer
+# (St John's Hill, London, SW11 1UA). HERO = living, exterior last.
+# 7 approved of 29. EXCLUDED: texture graphics, London location shots (Albert
+# Bridge, a pub with a name sign, a church, parks), lifestyle/food shots, and
+# ~15 floor plans. No floor plans, maps or logos.
+# Then: scripts/publish-gallery.sh st-johns-hill-london
+
+13.png
+15.png
+14.png
+16.png
+10.png
+11.png
+2.png

@@ -1,0 +1,19 @@
+# image-selects.txt, claremont-road-london (Claremont Road, London)
+# DISPLAY ORDER: hero is the living/drawing room, then the rest of the home,
+# private terrace, then building exteriors last.
+# 10 approved of 18 extracted.
+# EXCLUDED: 3 (site/masterplan plan), 4 (blank extraction artifact), 6 (area
+# street map), 7/9/10 (generic lifestyle people shots), 8 (a "CRICKLEWOOD"
+# neighbourhood sign, text baked in). No floor plans, maps or logos.
+# Then: scripts/publish-gallery.sh claremont-road-london
+
+13.png
+17.png
+14.png
+15.png
+18.png
+16.png
+1.png
+11.png
+2.png
+12.png

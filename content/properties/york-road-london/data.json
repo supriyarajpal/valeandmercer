@@ -1,0 +1,34 @@
+{
+  "name": "York Road, London",
+  "displayName": "York Road, London",
+  "address": "110 York Road, London, SW11 3RD",
+  "postcode": "SW11 3RD",
+  "locality": "Battersea, London",
+  "price": "1 bed from £575,000 · 2 bed from £885,000 · 3 bed from £1,950,000",
+  "tenure": "999 year lease",
+  "completion": "Q4 2026 (estimated)",
+  "serviceCharge": "£7.15 per sq ft per annum (estimated)",
+  "groundRent": "Peppercorn ground rent",
+  "reservationFee": "£5,000",
+  "paymentStructure": "£5,000 payable on reservation, with a 21 day reservation period and 10% payable on exchange of contracts.",
+  "unitMix": [
+    {
+      "type": "1 bed",
+      "price": "From £575,000"
+    },
+    {
+      "type": "2 bed",
+      "price": "From £885,000"
+    },
+    {
+      "type": "3 bed",
+      "price": "From £1,950,000"
+    }
+  ],
+  "description": "A new-build riverside tower on York Road in Battersea, south west London, offering one, two and three bedroom apartments, many with River Thames views, rising to three bedroom homes on the upper levels.",
+  "locationNotes": "The development is on York Road in Battersea, London SW11, beside the River Thames and close to York Gardens. Upper floor apartments are oriented for River Thames, London skyline and park views.",
+  "gallery": [
+    "/images/developments/york-road-london/1.jpg",
+    "/images/developments/york-road-london/2.jpg"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Kensington High Street, London",
+  "displayName": "Kensington High Street, London",
+  "address": "154-158 Kensington High Street, London, W8 6SH",
+  "postcode": "W8 6SH",
+  "locality": "Kensington, London",
+  "price": "Studio from £850,000 · 1 bed from £895,000 · 2 bed from £1,200,000 · 3 bed from £1,999,950",
+  "tenure": "Leasehold, 985 to 990 years",
+  "completion": "Q4 2027 to Q1 2028 (estimated)",
+  "serviceCharge": "£6.50 per sq ft per annum (estimated)",
+  "reservationFee": "£2,000 for apartments up to £1,000,000; £5,000 for apartments above £1,000,000",
+  "paymentStructure": "A binding contract to purchase is entered within 28 days of reservation, with a 10% deposit, less the reservation fee, payable on exchange of contracts, and the balance payable on completion.",
+  "unitMix": [
+    {
+      "type": "Studio",
+      "price": "From £850,000"
+    },
+    {
+      "type": "1 bed",
+      "price": "From £895,000"
+    },
+    {
+      "type": "2 bed",
+      "price": "From £1,200,000"
+    },
+    {
+      "type": "3 bed",
+      "price": "From £1,999,950"
+    }
+  ],
+  "developmentAmenities": [
+    "Reception and concierge",
+    "Residents' lounge",
+    "Landscaped communal gardens",
+    "Garden pavilion"
+  ],
+  "description": "A new-build residential development on Kensington High Street in Kensington, west London, offering studio, one, two and three bedroom apartments with residents' amenities and landscaped gardens.",
+  "locationNotes": "The development is on Kensington High Street in the Royal Borough of Kensington and Chelsea, London W8, with an entrance on Warwick Road. Kensington High Street, Holland Park and the South Kensington museums are all close by.",
+  "gallery": [
+    "/images/developments/kensington-high-street-london/1.jpg",
+    "/images/developments/kensington-high-street-london/2.jpg",
+    "/images/developments/kensington-high-street-london/3.jpg",
+    "/images/developments/kensington-high-street-london/4.jpg",
+    "/images/developments/kensington-high-street-london/5.jpg",
+    "/images/developments/kensington-high-street-london/6.jpg",
+    "/images/developments/kensington-high-street-london/7.jpg",
+    "/images/developments/kensington-high-street-london/8.jpg",
+    "/images/developments/kensington-high-street-london/9.jpg",
+    "/images/developments/kensington-high-street-london/10.jpg",
+    "/images/developments/kensington-high-street-london/11.jpg",
+    "/images/developments/kensington-high-street-london/12.jpg",
+    "/images/developments/kensington-high-street-london/13.jpg"
+  ]
+}

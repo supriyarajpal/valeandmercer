@@ -1,0 +1,23 @@
+# image-selects.txt, kensington-high-street-london (Kensington High Street, London)
+# DISPLAY ORDER: hero is the living/drawing room, then the rest of the home,
+# communal interiors, private terraces, building exteriors last.
+# 13 approved of 28 extracted.
+# EXCLUDED: 1 (blank artifact), 3/4/5 (aerial cityscapes), 6 (a Queen Victoria
+# statue), 7 (a roofline), 8/9/10/11/12 (park and street lifestyle shots), 16
+# (a site/masterplan drawing), 17 (reception render with the development NAME on
+# the wall), 21 (an awkward curtain crop). No floor plans, maps or logos.
+# Then: scripts/publish-gallery.sh kensington-high-street-london
+
+20.png
+22.png
+23.png
+24.png
+25.png
+18.png
+19.png
+2.png
+13.png
+14.png
+26.png
+15.png
+28.png

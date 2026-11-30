@@ -1,0 +1,23 @@
+# image-selects.txt, western-gateway-london (Western Gateway, London)
+# Former "Queens Cross". Real street confirmed in the price list footer
+# (12 Western Gateway, London, E16 1YX). HERO = living, exterior last.
+# 14 approved of 50. EXCLUDED: ~25 Royal Docks location/lifestyle shots, a
+# "CUSTOM HOUSE" station sign, "UEL" university shots with text, a Burj Khalifa
+# skyline, and two "NEW HOMES QUALITY CODE" accreditation logos. No floor plans,
+# maps or logos.
+# Then: scripts/publish-gallery.sh western-gateway-london
+
+35.png
+36.png
+37.png
+38.png
+45.png
+32.png
+29.png
+34.png
+40.png
+44.png
+26.png
+27.png
+46.png
+1.png

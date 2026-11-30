@@ -1,0 +1,47 @@
+{
+  "name": "Claremont Road, London",
+  "displayName": "Claremont Road, London",
+  "address": "Claremont Road, Cricklewood, London, NW2 1RR",
+  "postcode": "NW2 1RR",
+  "locality": "Cricklewood, London",
+  "price": "1 bed from £439,995 · 2 bed from £534,995 · 3 bed from £624,995",
+  "tenure": "999 year lease",
+  "completion": "Block 1: Q4 2026 to Q1 2027; Block 3: Q4 2027 to Q4 2028 (estimated)",
+  "serviceCharge": "Block 1: £3.31 per sq ft per annum; Block 3: £2.88 per sq ft per annum (estimated)",
+  "groundRent": "No ground rent payable",
+  "reservationFee": "£5,000",
+  "paymentStructure": "A £5,000 reservation deposit, with a staged payment on exchange of contracts, a further payment at six months, and the balance payable on completion.",
+  "unitMix": [
+    {
+      "type": "1 bed",
+      "price": "From £439,995"
+    },
+    {
+      "type": "2 bed",
+      "price": "From £534,995"
+    },
+    {
+      "type": "3 bed",
+      "price": "From £624,995"
+    }
+  ],
+  "totalUnits": "251 apartments",
+  "description": "A new-build residential development of 251 apartments on Claremont Road in Cricklewood, north west London, offering one, two and three bedroom homes across a landscaped scheme.",
+  "locationNotes": "The development is on Claremont Road in Cricklewood, London NW2. Cricklewood station is less than 500 metres away, and Brent Cross West, a Thameslink station that opened in December 2023 with step-free access, adds further connections into central London and beyond.",
+  "nearestStation": {
+    "name": "Cricklewood",
+    "distance": "under 500 metres"
+  },
+  "gallery": [
+    "/images/developments/claremont-road-london/1.jpg",
+    "/images/developments/claremont-road-london/2.jpg",
+    "/images/developments/claremont-road-london/3.jpg",
+    "/images/developments/claremont-road-london/4.jpg",
+    "/images/developments/claremont-road-london/5.jpg",
+    "/images/developments/claremont-road-london/6.jpg",
+    "/images/developments/claremont-road-london/7.jpg",
+    "/images/developments/claremont-road-london/8.jpg",
+    "/images/developments/claremont-road-london/9.jpg",
+    "/images/developments/claremont-road-london/10.jpg"
+  ]
+}

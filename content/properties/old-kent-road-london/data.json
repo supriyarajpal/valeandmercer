@@ -1,0 +1,44 @@
+{
+  "name": "Old Kent Road, London",
+  "displayName": "Old Kent Road, London",
+  "address": "651-657 Old Kent Road, London, SE15 1JU",
+  "postcode": "SE15 1JU",
+  "locality": "London",
+  "price": "1 bed from £449,500 · 2 bed from £600,000",
+  "tenure": "999 year lease",
+  "completion": "From Q1 2027 (estimated)",
+  "serviceCharge": "£3.56 per sq ft per annum (estimated)",
+  "groundRent": "No ground rent payable",
+  "reservationFee": "£5,000",
+  "paymentStructure": "A 10% exchange deposit, less the reservation fee, is payable via solicitor within 21 days of reservation, with the remaining 90% payable on completion.",
+  "unitMix": [
+    {
+      "type": "1 bed",
+      "price": "From £449,500"
+    },
+    {
+      "type": "2 bed",
+      "price": "From £600,000"
+    }
+  ],
+  "developmentAmenities": [
+    "Reception and concierge",
+    "Residents' fitness suite",
+    "Co-working spaces",
+    "Onsite coffee shop",
+    "Landscaped rooftop terrace with London skyline views",
+    "Landscaped central garden"
+  ],
+  "description": "A new-build residential development on Old Kent Road in south east London, offering one and two bedroom apartments alongside a residents' fitness suite, co-working spaces and a landscaped rooftop terrace.",
+  "locationNotes": "The development sits on Old Kent Road in the London Borough of Southwark, SE15. It lies on the planned route of the Bakerloo line extension, which is proposed to add two new underground stations along Old Kent Road; the brochure notes Bermondsey station reaching Tower Bridge and Charing Cross in under 15 minutes.",
+  "gallery": [
+    "/images/developments/old-kent-road-london/1.jpg",
+    "/images/developments/old-kent-road-london/2.jpg",
+    "/images/developments/old-kent-road-london/3.jpg",
+    "/images/developments/old-kent-road-london/4.jpg",
+    "/images/developments/old-kent-road-london/5.jpg",
+    "/images/developments/old-kent-road-london/6.jpg",
+    "/images/developments/old-kent-road-london/7.jpg",
+    "/images/developments/old-kent-road-london/8.jpg"
+  ]
+}

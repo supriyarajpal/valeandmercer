@@ -1,0 +1,34 @@
+{
+  "name": "Melton Road, Nottingham",
+  "displayName": "Melton Road, Nottingham",
+  "address": "Melton Road, West Bridgford, Nottingham, NG2 7NE",
+  "postcode": "NG2 7NE",
+  "locality": "West Bridgford, Nottingham",
+  "price": "Studio from £149,995 · 1 bed from £168,995",
+  "tenure": "999 year lease",
+  "groundRent": "£250 per annum",
+  "unitMix": [
+    {
+      "type": "Studio",
+      "price": "From £149,995"
+    },
+    {
+      "type": "1 bed",
+      "price": "From £168,995"
+    }
+  ],
+  "description": "A new-build residential development on Melton Road in West Bridgford, Nottingham, offering studio and one bedroom apartments, including penthouses.",
+  "locationNotes": "The development is on Melton Road in West Bridgford, Nottingham, NG2, close to the River Trent and West Bridgford's amenities, with Nottingham city centre a short distance away.",
+  "gallery": [
+    "/images/developments/melton-road-nottingham/1.jpg",
+    "/images/developments/melton-road-nottingham/2.jpg",
+    "/images/developments/melton-road-nottingham/3.jpg",
+    "/images/developments/melton-road-nottingham/4.jpg",
+    "/images/developments/melton-road-nottingham/5.jpg",
+    "/images/developments/melton-road-nottingham/6.jpg",
+    "/images/developments/melton-road-nottingham/7.jpg",
+    "/images/developments/melton-road-nottingham/8.jpg",
+    "/images/developments/melton-road-nottingham/9.jpg",
+    "/images/developments/melton-road-nottingham/10.jpg"
+  ]
+}

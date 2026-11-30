@@ -1,0 +1,20 @@
+# image-selects.txt, melton-road-nottingham (Melton Road, Nottingham)
+# DISPLAY ORDER: hero is the living/drawing room, then the rest of the home,
+# communal interiors, building exteriors last.
+# 10 approved of 38 extracted.
+# EXCLUDED: watercolour/graphic textures, many lifestyle people shots, Nottingham
+# location shots (river, castle, tram), four area maps, a lake aerial graphic,
+# and the cinema render whose screen shows the scheme name. No floor plans,
+# maps or logos.
+# Then: scripts/publish-gallery.sh melton-road-nottingham
+
+10.png
+8.png
+2.png
+9.png
+19.png
+20.png
+3.png
+7.png
+11.png
+38.png
