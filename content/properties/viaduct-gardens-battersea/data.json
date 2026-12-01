@@ -1,0 +1,54 @@
+{
+  "name": "Viaduct Gardens, Battersea",
+  "displayName": "Viaduct Gardens, Battersea",
+  "address": "Viaduct Gardens, Battersea, London, SW11 7BW",
+  "postcode": "SW11 7BW",
+  "locality": "Battersea, London",
+  "price": "Suite from £770,000 · 1 bed from £865,000 · 2 bed from £1,495,000 · 3 bed from £2,115,000",
+  "tenure": "Leasehold, 999 years",
+  "completion": "Q3 to Q4 2028 (estimated)",
+  "serviceCharge": "£12.98 per sq ft per annum (estimated)",
+  "groundRent": "No ground rent payable",
+  "reservationFee": "£5,000 (£10,000 for apartments over £2,000,000)",
+  "paymentStructure": "A 10% deposit, less the reservation fee, payable on exchange of contracts; a further 5% payable 12 months after exchange; and the remaining 85% payable on completion.",
+  "unitMix": [
+    {
+      "type": "Suite",
+      "price": "From £770,000"
+    },
+    {
+      "type": "1 bed",
+      "price": "From £865,000"
+    },
+    {
+      "type": "2 bed",
+      "price": "From £1,495,000"
+    },
+    {
+      "type": "3 bed",
+      "price": "From £2,115,000"
+    }
+  ],
+  "developmentAmenities": [
+    "Residents' lounge and pavilion",
+    "Landscaped gardens"
+  ],
+  "description": "A collection of riverside apartments on Viaduct Gardens in Battersea, south west London, offering studio suites and one, two and three bedroom homes beside the River Thames, with residents' amenities and landscaped gardens.",
+  "locationNotes": "On Viaduct Gardens in Battersea, London SW11, beside the River Thames in the Nine Elms regeneration area, close to Battersea Power Station and the Northern line extension.",
+  "nearestStation": {
+    "name": "Nine Elms"
+  },
+  "gallery": [
+    "/images/developments/viaduct-gardens-battersea/1.jpg",
+    "/images/developments/viaduct-gardens-battersea/2.jpg",
+    "/images/developments/viaduct-gardens-battersea/3.jpg",
+    "/images/developments/viaduct-gardens-battersea/4.jpg",
+    "/images/developments/viaduct-gardens-battersea/5.jpg",
+    "/images/developments/viaduct-gardens-battersea/6.jpg",
+    "/images/developments/viaduct-gardens-battersea/7.jpg",
+    "/images/developments/viaduct-gardens-battersea/8.jpg",
+    "/images/developments/viaduct-gardens-battersea/9.jpg",
+    "/images/developments/viaduct-gardens-battersea/10.jpg",
+    "/images/developments/viaduct-gardens-battersea/11.jpg"
+  ]
+}

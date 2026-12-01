@@ -1,0 +1,33 @@
+{
+  "name": "Royal Crest Avenue, Royal Wharf",
+  "displayName": "Royal Crest Avenue, Royal Wharf",
+  "address": "Royal Crest Avenue, Royal Wharf, London",
+  "locality": "Royal Wharf, London",
+  "price": "1 bed from £547,500 · 3 bed from £840,000",
+  "tenure": "Leasehold, 1,000 years",
+  "groundRent": "No ground rent payable",
+  "paymentStructure": "A 10% deposit, less the reservation deposit, payable on exchange of contracts, with the remaining 90% payable on completion.",
+  "unitMix": [
+    {
+      "type": "1 bed",
+      "price": "From £547,500"
+    },
+    {
+      "type": "3 bed",
+      "price": "From £840,000"
+    }
+  ],
+  "description": "Apartments at Royal Crest Avenue in Royal Wharf, a riverside neighbourhood in the Royal Docks, east London, offering one and three bedroom homes beside the River Thames.",
+  "locationNotes": "On Royal Crest Avenue in Royal Wharf, in the Royal Docks, east London, beside the River Thames, with Pontoon Dock DLR and the Elizabeth line at Custom House nearby.",
+  "gallery": [
+    "/images/developments/royal-crest-avenue-royal-wharf/1.jpg",
+    "/images/developments/royal-crest-avenue-royal-wharf/2.jpg",
+    "/images/developments/royal-crest-avenue-royal-wharf/3.jpg",
+    "/images/developments/royal-crest-avenue-royal-wharf/4.jpg",
+    "/images/developments/royal-crest-avenue-royal-wharf/5.jpg",
+    "/images/developments/royal-crest-avenue-royal-wharf/6.jpg",
+    "/images/developments/royal-crest-avenue-royal-wharf/7.jpg",
+    "/images/developments/royal-crest-avenue-royal-wharf/8.jpg",
+    "/images/developments/royal-crest-avenue-royal-wharf/9.jpg"
+  ]
+}

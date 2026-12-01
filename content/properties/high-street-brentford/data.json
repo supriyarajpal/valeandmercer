@@ -1,0 +1,25 @@
+{
+  "name": "High Street, Brentford",
+  "displayName": "High Street, Brentford",
+  "address": "High Street, Brentford, London, TW8",
+  "locality": "Brentford, London",
+  "price": "From £370,000",
+  "tenure": "Leasehold, 999 years",
+  "completion": "Completed, ready to move in",
+  "groundRent": "No ground rent payable",
+  "paymentStructure": "A 10% deposit, less the reservation deposit, is payable within 35 days of reservation on exchange of contracts, with the remaining 90% payable on completion.",
+  "description": "A collection of completed apartments on the High Street in Brentford, west London, part of a waterside regeneration where the River Brent meets the Thames.",
+  "locationNotes": "On the High Street in Brentford, west London, TW8, by the River Brent and the River Thames, with Brentford station and services to London Waterloo nearby.",
+  "gallery": [
+    "/images/developments/high-street-brentford/1.jpg",
+    "/images/developments/high-street-brentford/2.jpg",
+    "/images/developments/high-street-brentford/3.jpg",
+    "/images/developments/high-street-brentford/4.jpg",
+    "/images/developments/high-street-brentford/5.jpg",
+    "/images/developments/high-street-brentford/6.jpg",
+    "/images/developments/high-street-brentford/7.jpg",
+    "/images/developments/high-street-brentford/8.jpg",
+    "/images/developments/high-street-brentford/9.jpg",
+    "/images/developments/high-street-brentford/10.jpg"
+  ]
+}

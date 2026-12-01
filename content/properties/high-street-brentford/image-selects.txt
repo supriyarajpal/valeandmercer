@@ -1,0 +1,13 @@
+# high-street-brentford (High Street, Brentford), ex The Brentford Project (Ballymore)
+# HERO=living, terrace last. 10 of 12 show-home photos. No floor plans/maps/logos/scheme names.
+
+01-living.jpg
+02-living.jpg
+03-kitchen.jpg
+04-kitchen.jpg
+05-bedroom.jpg
+06-bedroom.jpg
+07-study.jpg
+08-bathroom.jpg
+09-bathroom.jpg
+10-terrace.jpg

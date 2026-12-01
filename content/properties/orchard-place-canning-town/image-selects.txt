@@ -1,0 +1,15 @@
+# orchard-place-canning-town (Orchard Place, Canning Town), ex Goodluck Hope (Ballymore)
+# HERO=living, exterior/terrace last. 10 of 13 show-home photos; excluded a
+# neighbourhood map and near-duplicate kitchen/bedroom frames. No floor plans,
+# maps, logos or scheme names.
+
+01-living.jpg
+02-living.jpg
+03-kitchen.jpg
+04-kitchen.jpg
+05-bedroom.jpg
+06-bedroom.jpg
+07-bedroom.jpg
+08-bathroom.jpg
+09-bathroom.jpg
+10-terrace.jpg

@@ -1,0 +1,44 @@
+{
+  "name": "Orchard Place, Canning Town",
+  "displayName": "Orchard Place, Canning Town",
+  "address": "Orchard Place, Canning Town, London",
+  "locality": "Canning Town, London",
+  "price": "Suite from £394,500 · 1 bed from £417,000 · 2 bed from £808,000 · 3 bed from £802,500",
+  "tenure": "999 year lease",
+  "completion": "Ready to move in",
+  "groundRent": "No ground rent payable",
+  "reservationFee": "£2,000 (£5,000 for penthouses)",
+  "paymentStructure": "A reservation deposit of £2,000 (£5,000 for penthouses), with a 5% deposit payable on exchange of contracts and the remaining 95% payable on completion.",
+  "unitMix": [
+    {
+      "type": "Suite",
+      "price": "From £394,500"
+    },
+    {
+      "type": "1 bed",
+      "price": "From £417,000"
+    },
+    {
+      "type": "2 bed",
+      "price": "From £808,000"
+    },
+    {
+      "type": "3 bed",
+      "price": "From £802,500"
+    }
+  ],
+  "description": "A collection of completed apartments on Orchard Place, on the Leamouth peninsula by Canning Town in east London, offering studio suites and one, two and three bedroom homes where the River Lea meets the River Thames.",
+  "locationNotes": "On Orchard Place on the Leamouth peninsula in east London, by Canning Town, where the River Lea meets the Thames and opposite the Greenwich peninsula. East India DLR and Canning Town (Jubilee line and DLR) are nearby.",
+  "gallery": [
+    "/images/developments/orchard-place-canning-town/1.jpg",
+    "/images/developments/orchard-place-canning-town/2.jpg",
+    "/images/developments/orchard-place-canning-town/3.jpg",
+    "/images/developments/orchard-place-canning-town/4.jpg",
+    "/images/developments/orchard-place-canning-town/5.jpg",
+    "/images/developments/orchard-place-canning-town/6.jpg",
+    "/images/developments/orchard-place-canning-town/7.jpg",
+    "/images/developments/orchard-place-canning-town/8.jpg",
+    "/images/developments/orchard-place-canning-town/9.jpg",
+    "/images/developments/orchard-place-canning-town/10.jpg"
+  ]
+}

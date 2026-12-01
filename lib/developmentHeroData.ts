@@ -136,8 +136,8 @@ export const CURATED_HERO_SLIDES: Record<string, string[]> = {
     '/images/developments/42-44-steelhouse-lane-birmingham/2.jpg',
   ],
   'mill-street-york': [
-    '/images/developments/mill-street-york/1.jpg',
     '/images/developments/mill-street-york/5.jpg',
+    '/images/developments/mill-street-york/1.jpg',
     '/images/developments/mill-street-york/4.jpg',
     '/images/developments/mill-street-york/6.jpg',
     '/images/developments/mill-street-york/7.jpg',

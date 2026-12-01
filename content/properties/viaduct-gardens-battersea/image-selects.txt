@@ -1,0 +1,16 @@
+# viaduct-gardens-battersea (Viaduct Gardens, Battersea), ex The Capston (Ballymore)
+# HERO=living, exteriors last. 11 images. EXCLUDED the other party's "Embassy
+# Gardens Phs1&2" amenity shots (treat only the scheme as the property), plus
+# plan books/floorplans. No floor plans, maps, logos or scheme names.
+
+01-living.jpg
+02-living-terrace.jpg
+03-kitchen.jpg
+04-bedroom.jpg
+05-bathroom.jpg
+06-lounge.jpg
+07-lounge.jpg
+08-exterior.jpg
+09-exterior.jpg
+10-gardens.jpg
+11-garden-entrance.jpg
