@@ -45,7 +45,6 @@ export interface CityLanding {
   cards: DevelopmentCardData[]
   devCount: number
   showFilters: boolean            // bedroom/type chips only at 6+ developments
-  groupCards: boolean             // group the homes grid under real area headings (London only)
 }
 
 // Pin positions in the uk.svg coordinate space (see public/maps/uk.svg viewBox).
@@ -149,13 +148,15 @@ function buildCards(devs: Development[]): DevelopmentCardData[] {
       heroImage: gallery[0] ?? developmentHeroImage(dev.slug),
       hasPhotos: gallery.length > 0 || developmentHasPhotos(dev.slug),
       images: gallery,
-      // The real area for grouping on the city page: the first segment of the
-      // locality ("Battersea, London" -> "Battersea"), or the city itself when
-      // the locality states no finer area ("London" -> "London"). Comes straight
-      // from the property data; no area is invented.
-      area: (dev.locality || '').split(',').map(s => s.trim()).filter(Boolean)[0] || '',
     }
   })
+}
+
+// London shows every property in one flat grid (no area grouping), with
+// provisional listings sorted after confirmed ones. Scoped to London only so
+// no other city page's card order changes.
+function orderForLondon(devs: Development[]): Development[] {
+  return [...devs].sort((a, b) => Number(!!a.provisional) - Number(!!b.provisional))
 }
 
 export function loadCityCopy(slug: string): CityCopy {
@@ -179,11 +180,8 @@ export function buildCityLanding(slug: string, name: string): CityLanding {
     hero: imageIfExists(slug, 'hero'),
     copy,
     around,
-    cards: buildCards(devs),
+    cards: buildCards(slug === 'london' ? orderForLondon(devs) : devs),
     devCount: devs.length,
     showFilters: devs.length >= 6,
-    // London alone spans many real areas, so its cards group under area
-    // headings. Other city pages keep the flat grid (unchanged).
-    groupCards: slug === 'london',
   }
 }

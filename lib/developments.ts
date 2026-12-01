@@ -89,6 +89,10 @@ export interface Development {
   // inferred. There is deliberately no US-style "state" field in this model.
   region?: string
   price?: string
+  // Set when the listing is not yet confirmed for public sale (e.g. "Register
+  // your interest" ahead of launch). Read by city pages that need to sort a
+  // provisional entry after confirmed ones; absent/false otherwise.
+  provisional?: boolean
   tenure?: string
   developer?: string
   completion?: string

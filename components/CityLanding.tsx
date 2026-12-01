@@ -30,7 +30,7 @@ function srcSet(base: string): string {
 }
 
 export default function CityLanding({ data }: { data: CityLandingData }) {
-  const { name, slug, hero, copy, around, cards, devCount, showFilters, groupCards } = data
+  const { name, slug, hero, copy, around, cards, devCount, showFilters } = data
   // Hero and closing headlines are authored per city (the city word renders
   // gold italic); the hero falls back to the templated phrase when none is set.
   const heroHeading = copy.h1 ?? `Find Your Place in ${name}.`
@@ -170,9 +170,8 @@ export default function CityLanding({ data }: { data: CityLandingData }) {
         </section>
       )}
 
-      {/* 5, Homes (shared ListingTile grid, street + city titles). London groups
-          the cards under real area headings; other cities keep the flat grid. */}
-      <CityHomes city={name} cards={cards} devCount={devCount} showFilters={showFilters} groupByArea={groupCards} />
+      {/* 5, Homes (shared ListingTile grid, street + city titles) */}
+      <CityHomes city={name} cards={cards} devCount={devCount} showFilters={showFilters} />
 
       {/* 6, Final heading (city word gold italic), omitted when none is set */}
       {copy.finalHeading && (
