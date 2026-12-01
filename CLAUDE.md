@@ -17,6 +17,11 @@ Keep these in mind on every change. They override defaults.
 - No floor plans, no brochure download links.
 - Gallery order is interior first, exterior last.
 
+## City pages (/new-homes/<city>)
+- Any figure on a city page must come from the data of the properties shown on that page (prices, bedrooms, journey times in a property's data.json), or be removed. The only exception is a clearly city-wide fact in a lifestyle section: it must be true for the whole city, never derived from one property, and verified against an authoritative source (TfL, Royal Parks, gov.uk, Wikipedia as a last resort). Drop any figure you cannot verify.
+- Page-level copy describes the city, not one scheme or area. No per-station or per-scheme detail as page-level text. The London page is guarded by `scripts/check-london-pagelevel.mjs` (prebuild), which fails the build if its page copy mentions Canary Wharf, Isle of Dogs, DLR or Cuba.
+- New or unverified city-page copy is marked PROVISIONAL (a `_provisional` note in the city JSON) for Raghav to approve.
+
 ## Design
 - Palette: `#EFECE6` (surface), `#28231C` (ink), `#A0845C` (gold).
 - Slow easing, no scroll-jacking, no blur backdrops.

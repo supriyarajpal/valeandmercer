@@ -30,7 +30,7 @@ function srcSet(base: string): string {
 }
 
 export default function CityLanding({ data }: { data: CityLandingData }) {
-  const { name, slug, hero, copy, around, cards, devCount, showFilters } = data
+  const { name, slug, hero, copy, around, cards, devCount, showFilters, groupCards } = data
   // Hero and closing headlines are authored per city (the city word renders
   // gold italic); the hero falls back to the templated phrase when none is set.
   const heroHeading = copy.h1 ?? `Find Your Place in ${name}.`
@@ -150,13 +150,16 @@ export default function CityLanding({ data }: { data: CityLandingData }) {
             {copy.why.label && <p style={{ margin: '0 0 40px', fontSize: 12, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--page-gold)' }}>{copy.why.label}</p>}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 'clamp(28px, 4vw, 56px)' }}>
               {copy.why.items.map((it, i) => {
-                // Gold numeral only where the line states a journey time in
-                // minutes, so a street or road name that merely contains digits
-                // (e.g. the M60) does not sprout a spurious figure.
-                const num = (it.text.match(/(\d+)\s*min/) || [])[1]
+                // An explicit city-wide figure (London) renders as-is with no
+                // suffix, the title carrying the unit. Otherwise the gold numeral
+                // is the journey time in minutes parsed from the line, so a street
+                // or road name that merely contains digits (e.g. the M60) does not
+                // sprout a spurious figure.
+                const explicit = typeof it.figure === 'string' && it.figure.length > 0
+                const num = explicit ? it.figure : (it.text.match(/(\d+)\s*min/) || [])[1]
                 return (
                   <div key={it.title} className="vm-why-col" style={{ ['--i' as string]: i }}>
-                    {num && <div style={{ fontFamily: 'var(--font-serif)', fontWeight: 300, color: 'var(--page-gold)', fontSize: 'clamp(46px, 6vw, 72px)', lineHeight: 1 }}>{num}<span style={{ fontSize: 16, marginLeft: 6 }}>min</span></div>}
+                    {num && <div style={{ fontFamily: 'var(--font-serif)', fontWeight: 300, color: 'var(--page-gold)', fontSize: 'clamp(46px, 6vw, 72px)', lineHeight: 1 }}>{num}{!explicit && <span style={{ fontSize: 16, marginLeft: 6 }}>min</span>}</div>}
                     <h3 style={{ margin: '16px 0 8px', fontSize: 13, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--page-gold)' }}>{it.title}</h3>
                     <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.7, color: 'var(--page-muted)' }}>{it.text}</p>
                   </div>
@@ -167,8 +170,9 @@ export default function CityLanding({ data }: { data: CityLandingData }) {
         </section>
       )}
 
-      {/* 5, Homes (shared ListingTile grid, street + city titles) */}
-      <CityHomes city={name} cards={cards} devCount={devCount} showFilters={showFilters} />
+      {/* 5, Homes (shared ListingTile grid, street + city titles). London groups
+          the cards under real area headings; other cities keep the flat grid. */}
+      <CityHomes city={name} cards={cards} devCount={devCount} showFilters={showFilters} groupByArea={groupCards} />
 
       {/* 6, Final heading (city word gold italic), omitted when none is set */}
       {copy.finalHeading && (

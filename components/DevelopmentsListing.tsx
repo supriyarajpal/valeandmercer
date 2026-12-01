@@ -21,6 +21,8 @@ export type DevelopmentCardData = {
   hasPhotos: boolean
   /** Gallery photos for hover-to-cycle preview. */
   images?: string[]
+  /** Real area from the property data, used to group cards on a city page. */
+  area?: string
 }
 
 export function DevelopmentCard({ dev, loading }: { dev: DevelopmentCardData; loading?: 'lazy' | 'eager' }) {

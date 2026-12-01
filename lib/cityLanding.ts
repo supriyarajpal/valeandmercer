@@ -22,7 +22,11 @@ export interface CityImage { base: string } // + "-<w>.webp"
 // minutes badge (only Birmingham states minutes; London/Manchester state a
 // line). The card renders only when its image exists.
 export interface CityAroundItem { place: string; note?: string; minutes?: number; image: CityImage }
-export interface CityWhyItem { title: string; text: string }
+// A numerals item. Other cities state a journey time inside `text` ("4 min") and
+// the big gold numeral is parsed from it. A city-wide figure (London) sets
+// `figure` explicitly, so the numeral is any verified fact (e.g. 8 Royal Parks)
+// and the title carries the unit, with no "min" suffix.
+export interface CityWhyItem { title: string; text: string; figure?: string }
 export interface CityCopy {
   h1?: string                    // hero headline; the city word is rendered gold italic
   intro?: string
@@ -41,6 +45,7 @@ export interface CityLanding {
   cards: DevelopmentCardData[]
   devCount: number
   showFilters: boolean            // bedroom/type chips only at 6+ developments
+  groupCards: boolean             // group the homes grid under real area headings (London only)
 }
 
 // Pin positions in the uk.svg coordinate space (see public/maps/uk.svg viewBox).
@@ -144,6 +149,11 @@ function buildCards(devs: Development[]): DevelopmentCardData[] {
       heroImage: gallery[0] ?? developmentHeroImage(dev.slug),
       hasPhotos: gallery.length > 0 || developmentHasPhotos(dev.slug),
       images: gallery,
+      // The real area for grouping on the city page: the first segment of the
+      // locality ("Battersea, London" -> "Battersea"), or the city itself when
+      // the locality states no finer area ("London" -> "London"). Comes straight
+      // from the property data; no area is invented.
+      area: (dev.locality || '').split(',').map(s => s.trim()).filter(Boolean)[0] || '',
     }
   })
 }
@@ -172,5 +182,8 @@ export function buildCityLanding(slug: string, name: string): CityLanding {
     cards: buildCards(devs),
     devCount: devs.length,
     showFilters: devs.length >= 6,
+    // London alone spans many real areas, so its cards group under area
+    // headings. Other city pages keep the flat grid (unchanged).
+    groupCards: slug === 'london',
   }
 }
