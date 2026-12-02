@@ -12,6 +12,7 @@ import type { Development, SpecSection, LocationCta, FaqItem } from '@/lib/devel
 import type { DevelopmentAssets } from '@/lib/developmentAssets'
 import { SUPPRESS_COMPLETION } from '@/lib/developmentDisplay'
 import { getHeroSlideImages, getHeroStreetName, getHeroPricingLines } from '@/lib/developmentHeroData'
+import { getHeadlinePrice } from '@/lib/price'
 
 // Single-column development detail page. Enquiry is a full-width section in the
 // main flow (no sticky side card). The page title is the address-based title
@@ -72,9 +73,11 @@ export default function DevelopmentDetail({
         <Reveal y={24} amount={0.2}>
           <header style={{ paddingTop: 'clamp(48px, 7vw, 88px)', maxWidth: 900 }}>
             <h1 style={{ color: 'var(--text)', fontSize: 'clamp(30px, 4.4vw, 50px)', lineHeight: 1.08, marginBottom: 20 }}>{title}</h1>
-            {d.price && (
-              <div style={{ fontFamily: 'var(--font-serif)', fontWeight: 300, fontSize: 'clamp(24px, 3.4vw, 36px)', color: 'var(--text)', letterSpacing: '-0.01em', marginBottom: 20 }}>{d.price}</div>
-            )}
+            {/* One headline price, "From £X" rounded down to the nearest £1,000,
+                or "Register your interest"; no per unit type price band (see
+                lib/price.ts). Always shown, so a property keeps one or the
+                other even with no stated price. */}
+            <div style={{ fontFamily: 'var(--font-serif)', fontWeight: 300, fontSize: 'clamp(24px, 3.4vw, 36px)', color: 'var(--text)', letterSpacing: '-0.01em', marginBottom: 20 }}>{getHeadlinePrice(d.price)}</div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
               {d.tenure && <Badge tone="gold">{d.tenure}</Badge>}
               <Badge tone="outline">New Listing</Badge>

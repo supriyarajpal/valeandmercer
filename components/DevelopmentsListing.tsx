@@ -1,6 +1,7 @@
 'use client'
 import { Reveal, Stagger, StaggerItem } from '@/components/Reveal'
 import ListingTile, { type ListingTileDetailPart } from '@/components/ListingTile'
+import { getHeadlinePrice } from '@/lib/price'
 
 // New-homes listing grid on /buy. One card per development, using the shared
 // ListingTile ("Design C"): the same treatment as the lettings cards, with
@@ -24,12 +25,14 @@ export type DevelopmentCardData = {
 }
 
 export function DevelopmentCard({ dev, loading }: { dev: DevelopmentCardData; loading?: 'lazy' | 'eager' }) {
-  const hasPrice = !!dev.price && dev.price.trim() !== 'Register your interest'
-  // Detail line: unit types (if stated) then price, or "Register your interest"
-  // when no figure is stated. Empty parts are dropped by ListingTile.
+  // Detail line: unit types (if stated, e.g. "1-3 bed apartments", never a
+  // price) then ONE headline price, "From £X" rounded down to the nearest
+  // £1,000, or "Register your interest" where no figure is stated. No per
+  // unit type price band is shown (see lib/price.ts); the stored dev.price
+  // value itself is untouched.
   const detail: ListingTileDetailPart[] = []
   if (dev.unitSummary) detail.push({ text: dev.unitSummary })
-  detail.push({ text: hasPrice ? dev.price! : 'Register your interest', gold: true })
+  detail.push({ text: getHeadlinePrice(dev.price), gold: true })
 
   return (
     <ListingTile

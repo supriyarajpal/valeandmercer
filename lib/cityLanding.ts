@@ -13,6 +13,7 @@ import { developments, type Development } from './developments'
 import { developmentIsPublished, developmentHeading, developmentUnitTypes } from './developmentTitle'
 import { getDevelopmentAssets, developmentHeroImage, developmentHasPhotos } from './developmentAssets'
 import { CITY_PAGES } from './cityPages'
+import { formatRoundedPrice, getHeadlinePrice } from './price'
 import type { DevelopmentCardData } from '@/components/DevelopmentsListing'
 
 export const CITY_IMAGE_WIDTHS = [640, 1080, 1920] as const
@@ -121,7 +122,8 @@ function lowestPrice(devs: Development[]): string | null {
     }
   }
   if (amounts.length === 0) return null
-  return '£' + Math.min(...amounts).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+  // Rounded down to the nearest £1,000, same display rule as the card prices.
+  return formatRoundedPrice(Math.min(...amounts))
 }
 
 // One card per city page, ordered by development count (most first) then by
@@ -144,7 +146,9 @@ function buildCards(devs: Development[]): DevelopmentCardData[] {
       slug: dev.slug,
       title: developmentHeading(dev),
       unitSummary: developmentUnitTypes(dev) ?? undefined,
-      price: dev.price,
+      // One headline price only, computed here (server side) so the raw per
+      // unit type breakdown is never serialised into this client card's props.
+      price: getHeadlinePrice(dev.price),
       heroImage: gallery[0] ?? developmentHeroImage(dev.slug),
       hasPhotos: gallery.length > 0 || developmentHasPhotos(dev.slug),
       images: gallery,

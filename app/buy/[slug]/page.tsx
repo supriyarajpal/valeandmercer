@@ -6,11 +6,12 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import DevelopmentDetail from '@/components/DevelopmentDetail'
 import type { DevelopmentCardData } from '@/components/DevelopmentsListing'
-import { SUPPRESS_UNITMIX, SUPPRESS_COMPLETION } from '@/lib/developmentDisplay'
+import { SUPPRESS_COMPLETION } from '@/lib/developmentDisplay'
 import { developments, getDevelopmentBySlug } from '@/lib/developments'
 import { getDevelopmentAssets, developmentHeroImage, developmentHasPhotos } from '@/lib/developmentAssets'
 import { developmentIsPublished, developmentTitle, developmentHeading, developmentUnitTypes } from '@/lib/developmentTitle'
 import { getHeroSlideImages, getHeroStreetName, getHeroPricingLines } from '@/lib/developmentHeroData'
+import { getHeadlinePrice } from '@/lib/price'
 
 const SITE_URL = 'https://valeandmercer.co.uk'
 
@@ -27,6 +28,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const title = developmentTitle(dev)
   const where = dev.locality ? ` in ${dev.locality}` : ''
+  // description/headline are prose, never a stated price (no property's data
+  // states one there), so there is nothing to collapse to the single headline
+  // price here; the on-page headline price itself uses getHeadlinePrice.
   const desc = (dev.description || dev.headline || `New homes${where} from Vale and Mercer.`).slice(0, 180)
   // Prefer the reordered data.json gallery lead image over the raw manifest
   // first image. Under the current photo-order convention the gallery leads with
@@ -61,7 +65,9 @@ function similarFor(slug: string, locality?: string): DevelopmentCardData[] {
       slug: d.slug,
       title: developmentHeading(d),
       unitSummary: developmentUnitTypes(d) ?? undefined,
-      price: d.price,
+      // One headline price only, computed here (server side) so the raw per
+      // unit type breakdown is never serialised into this client card's props.
+      price: getHeadlinePrice(d.price),
       // Prefer a published data.json gallery; fall back to the asset manifest.
       heroImage: gallery[0] ?? developmentHeroImage(d.slug),
       hasPhotos: gallery.length > 0 || developmentHasPhotos(d.slug),
@@ -102,13 +108,20 @@ export default async function DevelopmentPage({ params }: { params: Promise<{ sl
   // in the output (data.json itself is untouched):
   //   • `developer`: not rendered anywhere on /buy (per spec), so it's also
   //     kept out of the client hydration payload.
-  //   • `unitMix` for Fountain Court: its per-type split is disputed
-  //     (SUPPRESS_UNITMIX); only the headline totalUnits ("70 apartments") shows.
+  //   • `unitMix`: a per unit type price table (e.g. "Studio" / "From
+  //     £425,000", "1 bed" / "From £560,000"). Nothing renders it, but it is
+  //     never shipped to the client either, for every property, so the raw
+  //     per unit type prices it carries can't end up in the page's own HTML.
+  //     data.json keeps the field; only this display payload omits it.
+  //   • `price`: collapsed here to the single headline figure, so the raw per
+  //     unit type breakdown is never serialised into the client payload either
+  //     (not just hidden from the rendered text).
   const safeDev = {
     ...dev,
     developer: undefined,
     name: undefined,
-    ...(SUPPRESS_UNITMIX.has(slug) ? { unitMix: undefined } : {}),
+    price: getHeadlinePrice(dev.price),
+    unitMix: undefined,
     // Completion date is disputed across this development's documents: hide it
     // from the payload too (see SUPPRESS_COMPLETION for the conflicting values).
     ...(SUPPRESS_COMPLETION.has(slug) ? { completion: undefined } : {}),

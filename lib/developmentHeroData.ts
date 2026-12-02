@@ -4,6 +4,7 @@
 // - Curated image sequences: exterior, living, kitchen, bedroom, bathroom/communal.
 
 import type { Development } from './developments'
+import { getHeadlinePrice } from './price'
 
 export const HERO_STREET_NAMES: Record<string, string> = {
   'leeds': 'Leeds',
@@ -31,7 +32,19 @@ export function getHeroStreetName(slug: string, dev?: Development): string {
   return dev?.locality || 'New Homes'
 }
 
+// Collapses the LAST line (the designated price slot) to one headline price,
+// "From £X" rounded down to the nearest £1,000, or "Register your interest"
+// (see lib/price.ts); never a per unit type price band. Any line(s) before it
+// are plain unit type labels with no price attached (e.g. "1 bed apartments")
+// and are left exactly as returned.
 export function getHeroPricingLines(slug: string, dev?: Development): string[] {
+  const lines = rawHeroPricingLines(slug, dev)
+  if (lines.length === 0) return lines
+  const priceIndex = lines.length - 1
+  return lines.map((line, i) => (i === priceIndex ? getHeadlinePrice(line) : line))
+}
+
+function rawHeroPricingLines(slug: string, dev?: Development): string[] {
   if (slug === 'nottingham') {
     return ['Student living quarters from £99,995']
   }
