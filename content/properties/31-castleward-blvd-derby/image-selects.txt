@@ -47,3 +47,15 @@ number6.png
 40.png
 41.png
 42.png
+
+# merged from PDF brochure extraction, new images, interiors then exteriors
+new-18.png
+new-19.png
+new-20.png
+new-21.png
+new-22.png
+new-23.png
+new-24.png
+new-25.png
+new-26.png
+new-27.png

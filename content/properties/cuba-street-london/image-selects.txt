@@ -82,3 +82,22 @@
 82.png
 86.png
 89.png
+
+# merged from PDF brochure extraction, new images, interiors then exteriors
+new-79.png
+new-80.png
+new-81.png
+new-82.png
+new-83.png
+new-84.png
+new-85.png
+new-86.png
+new-87.png
+new-88.png
+new-89.png
+new-90.png
+new-91.png
+new-92.png
+new-93.png
+new-94.png
+new-95.png

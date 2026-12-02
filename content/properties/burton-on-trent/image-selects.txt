@@ -15,3 +15,12 @@ number2.png
 13.png
 9.png
 12.png
+
+# merged from PDF brochure extraction, new images, interiors then exteriors
+new-12.png
+new-13.png
+new-14.png
+new-15.png
+new-16.png
+new-17.png
+new-18.png

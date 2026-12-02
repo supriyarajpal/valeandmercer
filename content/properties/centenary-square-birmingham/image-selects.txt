@@ -18,3 +18,6 @@
 3.png
 4.png
 20.png
+
+# merged from PDF brochure extraction, new images, interiors then exteriors
+new-13.png

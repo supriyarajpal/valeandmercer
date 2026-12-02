@@ -12,3 +12,10 @@ e-bedroom.png
 1.png
 3.png
 6.png
+
+# merged from PDF brochure extraction, new images, interiors then exteriors
+new-7.png
+new-8.png
+new-9.png
+new-10.png
+new-11.png
