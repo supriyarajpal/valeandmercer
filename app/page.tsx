@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import FeaturedProperties from '@/components/FeaturedProperties'
+import NewHomesSection from '@/components/NewHomesSection'
+import { getNewHomesCards } from '@/lib/newHomesSection'
 import AreasWeCover from '@/components/AreasWeCover'
 import BuyingSection from '@/components/BuyingSection'
 import ValuationStrip from '@/components/ValuationStrip'
@@ -29,6 +31,7 @@ const webSiteJsonLd = {
 }
 
 export default function Home() {
+  const newHomesCards = getNewHomesCards()
   return (
     <main>
       <script
@@ -39,6 +42,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <FeaturedProperties />
+      <NewHomesSection cards={newHomesCards} />
       <AreasWeCover />
       <BuyingSection />
       <ValuationStrip />
