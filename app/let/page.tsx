@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PageHero, { HeroLine, HeroSubtext } from '@/components/PageHero'
@@ -23,11 +24,16 @@ const breadcrumb = {
   ],
 }
 
-const services = [
+const services: { title: string; body: string; learnMoreHref?: string }[] = [
   { title: 'Tenant sourcing', body: 'We advertise your property to qualified tenants and conduct thorough referencing. You only meet people who have already been vetted.' },
   { title: 'Honest rental pricing', body: 'We set a realistic price that attracts good tenants quickly.' },
   { title: 'Tenancy management', body: 'We handle the paperwork and keep everything on track.' },
   { title: 'Student lets', body: 'Straightforward support for landlords letting to students. No jargon, no surprises.' },
+  {
+    title: 'Rent Guarantee Service',
+    body: 'An optional add-on to Rent Collection or Full Management. Rent protection for eligible tenancies, provided under a policy held in our name, subject to tenant referencing, cover limits and the Rent Guarantee Service terms, which we give you before you sign. This is not an insurance product sold to you. 5% of monthly rent collected plus VAT (6% including VAT), on top of your Rent Collection or Full Management fee. No extra tenant find fee.',
+    learnMoreHref: '/fees#rent-guarantee-service',
+  },
 ]
 
 export default function LetPage() {
@@ -68,11 +74,16 @@ export default function LetPage() {
           <div style={{ maxWidth: 1280, margin: '0 auto' }}>
             <Stagger as="div" stagger={0.1} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 1, background: 'var(--border-strong)', borderRadius: 'var(--radius-lg)', overflow: 'hidden', marginBottom: 80 }}>
               {services.map(s => (
-                <StaggerItem key={s.title} as="div">
+                <StaggerItem key={s.title} as="div" style={s.learnMoreHref ? { gridColumn: '1 / -1' } : undefined}>
                   <div style={{ background: 'var(--surface)', padding: '40px 28px', height: '100%' }}>
                     <div style={{ width: 22, height: 1, background: '#A0845C', marginBottom: 18 }} />
                     <h3 style={{ fontSize: 22, color: 'var(--text)', marginBottom: 12 }}>{s.title}</h3>
-                    <p style={{ fontSize: 14, lineHeight: 1.95, color: 'var(--text-muted)' }}>{s.body}</p>
+                    <p style={{ fontSize: 14, lineHeight: 1.95, color: 'var(--text-muted)', marginBottom: s.learnMoreHref ? 12 : 0, maxWidth: s.learnMoreHref ? 640 : undefined }}>{s.body}</p>
+                    {s.learnMoreHref && (
+                      <Link href={s.learnMoreHref} className="link-underline" style={{ fontSize: 12, color: '#A0845C' }}>
+                        See fee details <span aria-hidden>→</span>
+                      </Link>
+                    )}
                   </div>
                 </StaggerItem>
               ))}

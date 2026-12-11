@@ -66,6 +66,9 @@ export default function Footer() {
       transition={{ duration: 1.4, ease: EASE }}
       style={{ background: '#3E3931', color: '#F2EFE9', transformOrigin: 'center bottom', willChange: 'transform, opacity' }}
     >
+      <style>{`
+        .vm-footer-propertymark-link:focus-visible { outline: 2px solid #A0845C; outline-offset: 3px; }
+      `}</style>
       <div style={{ maxWidth: 1280, margin: '0 auto', padding: '56px 20px 32px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 40 }}>
           <Stagger as="div" stagger={0.08}>
             <StaggerItem>
@@ -102,13 +105,20 @@ export default function Footer() {
                       (11px vertical padding + 22px logo = 44), so the two sit
                       as a matched pair on one baseline. Width scales with the
                       logo's own (wide) aspect ratio. */}
-                  <div style={{ background: '#fff', padding: '11px 14px', display: 'inline-flex', alignItems: 'center' }}>
+                  <a
+                    href="https://www.propertymark.co.uk/professional-standards/rules.html#obligations"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Propertymark conduct and membership rules"
+                    className="vm-footer-propertymark-link"
+                    style={{ background: '#fff', padding: '11px 14px', display: 'inline-flex', alignItems: 'center' }}
+                  >
                     <img
                       src="/images/footer-image.svg"
                       alt="ARLA Propertymark"
                       style={{ height: 22, width: 'auto', display: 'block' }}
                     />
-                  </div>
+                  </a>
                   {/* Same 44px-tall white plate as the other two badges, but a
                       taller logo (32px vs 22px) inside its 6px padding: this is
                       a text-heavy 3-line lockup, so it needs more height to read
