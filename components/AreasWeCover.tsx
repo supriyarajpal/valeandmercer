@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import { useReducedMotion } from 'framer-motion'
 import { Reveal } from '@/components/Reveal'
 import { AREA_MAPS } from '@/components/areaMaps'
@@ -51,14 +52,14 @@ export default function AreasWeCover() {
     // No top padding here: the preceding (transparent) featured section
     // already contributes its full var(--section-y) bottom padding, so adding
     // another full section-y on top stacked into an oversized gap above this
-    // compact module. Bottom padding stays for the normal gap to the next
-    // section.
-    <section style={{ background: 'transparent', padding: '0 0 var(--section-y)' }}>
-      <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 var(--gutter)' }}>
+    // compact module. Bottom padding is var(--section-y) * 1.25 for the
+    // larger gap to the next section.
+    <section style={{ background: 'transparent', padding: '0 0 calc(var(--section-y) * 1.25)' }}>
+      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 var(--gutter)' }}>
         <Reveal y={24} amount={0.3}>
           <div style={{ marginBottom: 'clamp(26px, 3.5vw, 40px)' }}>
-            <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 12 }}>Our neighbourhoods</p>
-            <h2 style={{ color: 'var(--text)' }}>
+            <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 12, fontSize: 12 }}>Our neighbourhoods</p>
+            <h2 style={{ color: 'var(--text)', fontSize: 'clamp(36px, 5.5vw, 68px)' }}>
               Areas we <span style={{ color: '#A0845C', fontStyle: 'italic' }}>cover</span>
             </h2>
           </div>
@@ -67,11 +68,11 @@ export default function AreasWeCover() {
         <Reveal y={24} amount={0.2}>
           <style>{`
             .vm-areas-stage { display: flex; flex-direction: column; gap: 16px; }
-            .vm-areas-tile { position: relative; flex: 1 1 50%; height: 230px; border-radius: var(--radius-lg); overflow: hidden; }
+            .vm-areas-tile { position: relative; flex: 1 1 50%; height: clamp(220px, 58vw, 280px); border-radius: var(--radius-lg); overflow: hidden; }
             .vm-areas-layer { position: absolute; inset: 0; transition: opacity 560ms var(--ease-out-soft); }
             @media (min-width: 760px) {
               .vm-areas-stage { flex-direction: row; gap: clamp(24px, 3vw, 44px); }
-              .vm-areas-tile { height: clamp(240px, 26vw, 296px); }
+              .vm-areas-tile { height: clamp(360px, 39vw, 560px); }
             }
           `}</style>
 
@@ -100,8 +101,11 @@ export default function AreasWeCover() {
           </div>
 
           {/* Manual navigation, one dot per area, matching the site's dot
-              indicators. Clicking jumps directly and resets the timer. */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: 10, marginTop: 24 }}>
+              indicators. Clicking jumps directly and resets the timer. The
+              visible dot size/colour is unchanged; 8px padding (content-box,
+              so it adds to rather than shrinks the dot) brings the tappable
+              area to at least 24x24, the dot itself stays identical. */}
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 10, marginTop: 32 }}>
             {AREAS.map((area, i) => (
               <button
                 key={area.slug}
@@ -112,11 +116,13 @@ export default function AreasWeCover() {
                 style={{
                   width: i === active ? 24 : 8,
                   height: 8,
-                  padding: 0,
+                  padding: 8,
+                  boxSizing: 'content-box',
                   border: 'none',
                   borderRadius: 999,
                   cursor: 'pointer',
                   background: i === active ? '#A0845C' : 'var(--border-strong)',
+                  backgroundClip: 'content-box',
                   transition: 'width 0.4s var(--ease-out-soft), background 0.4s var(--ease-out-soft)',
                 }}
               />
@@ -142,12 +148,14 @@ function AreaPhoto({ image }: { image: string }) {
         <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'rgba(160,132,92,0.6)' }} />
       </div>
       {!failed && (
-        <img
+        <Image
           src={image}
           alt={altFor(image)}
+          fill
           loading="lazy"
+          sizes="(min-width: 760px) 50vw, 86vw"
           onError={() => setFailed(true)}
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+          style={{ objectFit: 'cover' }}
         />
       )}
     </div>
@@ -161,10 +169,10 @@ function AreaPhoto({ image }: { image: string }) {
 
 function AreaPanel({ area }: { area: Area }) {
   return (
-    <div style={{ position: 'absolute', inset: 0, background: area.color, color: '#F2EFE9', display: 'flex', flexDirection: 'column', padding: 'clamp(20px, 2.6vw, 34px)' }}>
+    <div style={{ position: 'absolute', inset: 0, background: area.color, color: '#F2EFE9', display: 'flex', flexDirection: 'column', padding: 'clamp(24px, 3vw, 40px)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <span aria-hidden style={{ width: 22, height: 1, background: '#A0845C', flexShrink: 0 }} />
-        <span style={{ fontSize: 11, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(242,239,233,0.92)' }}>
+        <span style={{ fontSize: 'clamp(11px, 1.1vw, 14px)', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(242,239,233,0.92)' }}>
           {area.name}
         </span>
       </div>
@@ -173,7 +181,7 @@ function AreaPanel({ area }: { area: Area }) {
         <AreaGraphic slug={area.slug} name={area.name} />
       </div>
 
-      <span style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(15px, 1.6vw, 18px)', color: 'rgba(242,239,233,0.82)' }}>
+      <span style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(16px, 1.9vw, 21px)', color: 'rgba(242,239,233,0.82)' }}>
         {area.tagline}
       </span>
     </div>
@@ -195,7 +203,7 @@ function AreaGraphic({ slug, name }: { slug: string; name: string }) {
     <svg
       viewBox={map.viewBox}
       width="100%"
-      style={{ maxWidth: 190, height: 'auto', display: 'block' }}
+      style={{ maxWidth: 240, height: 'auto', display: 'block' }}
       fill="none"
       stroke="rgba(242,239,233,0.72)"
       strokeWidth={1.1}
