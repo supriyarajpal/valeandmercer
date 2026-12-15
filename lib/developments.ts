@@ -111,6 +111,11 @@ export interface Development {
   description?: string
   highlightedFeatures?: string[]
   developmentAmenities?: string[]
+  // Grouped alternative to `developmentAmenities` (e.g. "Residents", "Wellbeing",
+  // "Outdoor", "Connectivity"), same SpecSection shape already used for
+  // `specification`. Takes precedence over the flat list when present; the
+  // flat list remains the default for every property that does not set this.
+  amenitiesGrouped?: SpecSection[]
   specification?: SpecSection[]
   nearestStation?: NearestStation
   locationNotes?: string
