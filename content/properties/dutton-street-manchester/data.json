@@ -1,4 +1,5 @@
 {
+  "_provisional": "PROVISIONAL copy pending Raghav approval: description, developmentAmenities grouping (amenitiesGrouped) and locationNotes rewritten for a professional, fact-only tone. No invented facts, figures or marketing claims; see the before/after in the session report.",
   "name": "Waterhouse Gardens",
   "displayName": "Dutton Street, Manchester",
   "address": "Dutton Street, Manchester",
@@ -20,7 +21,7 @@
     }
   ],
   "headline": "A new pulse in the city",
-  "description": "This residential-led development, with an imposing new landmark, is encircled by independent restaurants, boutiques, and manicured public areas. A private clubhouse with upscale amenities and services is connected to a community of exclusive apartments, duplexes, and penthouses. It is located in the middle of a three-acre estate with five towers housing 556 luxurious residential units.\n\nExplore the benefits and facilities of living here!",
+  "description": "This development is on Dutton Street in central Manchester, postcode M3. It offers a mix of apartments, duplexes and penthouses.\n\nThe scheme spans a three acre estate across five towers, totalling 556 residential homes. A private residents' clubhouse sits alongside the homes, with a range of indoor and outdoor amenities on site, including a swimming pool and spa, a gymnasium and a private podium garden.",
   "highlightedFeatures": [
     "Amenity provision more typical of a London scheme than a Manchester development",
     "Genuinely walkable location, a few minutes or more from both Victoria and Piccadilly mainline stations",
@@ -28,22 +29,42 @@
     "A mix of apartments, duplexes and penthouses, suited to different budgets and life stages",
     "On-site wellness space covering fitness, spa and quiet relaxation in one place"
   ],
-  "developmentAmenities": [
-    "The Club, private residents' clubhouse",
-    "Concierge",
-    "Co-working lounge and adaptable meeting room",
-    "Private dining",
-    "Residents' lounge and games area with table tennis and pool table",
-    "Cinema",
-    "Swimming pool and spa with plunge pool, experience shower, steam room and sauna",
-    "Relaxation suite with vitality pool, lounge area and sunken garden",
-    "2,500 sq. ft gymnasium and fitness studio",
-    "Half-size basketball court and squash court",
-    "Cycle store",
-    "Private podium garden",
-    "Parcel store",
-    "Mailboxes",
-    "Residents' library"
+  "amenitiesGrouped": [
+    {
+      "heading": "Residents",
+      "items": [
+        "Private residents' clubhouse",
+        "Concierge",
+        "Co-working lounge and meeting room",
+        "Private dining",
+        "Residents' lounge and games area with table tennis and pool table",
+        "Cinema",
+        "Parcel store",
+        "Mailboxes",
+        "Residents' library"
+      ]
+    },
+    {
+      "heading": "Wellbeing",
+      "items": [
+        "Swimming pool and spa with plunge pool, experience shower, steam room and sauna",
+        "Relaxation suite with vitality pool, lounge area and sunken garden",
+        "2,500 sq. ft gymnasium and fitness studio",
+        "Half-size basketball court and squash court"
+      ]
+    },
+    {
+      "heading": "Outdoor",
+      "items": [
+        "Private podium garden"
+      ]
+    },
+    {
+      "heading": "Connectivity",
+      "items": [
+        "Cycle store"
+      ]
+    }
   ],
   "specification": [
     {
@@ -74,7 +95,7 @@
       ]
     }
   ],
-  "locationNotes": "This development sits on Dutton Street, moments from Manchester city centre and within easy walking distance of both Manchester Victoria and Manchester Piccadilly stations.\n\nThis gives buyers direct rail connections across the North West and to London in around two hours. The development bridges the fast-growing Greengate and N.O.M.A. neighbourhoods, while the cobbled lanes of the Medieval Quarter and Chetham's are just a short stroll away.\n\nMetrolink trams run nearby, linking residents to Spinningfields, the Northern Quarter and MediaCityUK within minutes. The M60 and M602 are close by for wider Greater Manchester travel. Angel Meadow Park and the River Irwell towpath are both within easy reach too.",
+  "locationNotes": "The development is within easy walking distance of both Manchester Victoria and Manchester Piccadilly stations. Metrolink trams run nearby, linking the development to other parts of central Manchester within minutes.",
   "nearestStation": {
     "name": "Manchester Victoria"
   },
@@ -150,22 +171,15 @@
     "/images/developments/dutton-street-manchester/13.jpg",
     "/images/developments/dutton-street-manchester/number10.jpeg",
     "/images/developments/dutton-street-manchester/14.jpg",
-    "/images/developments/dutton-street-manchester/15.jpg",
-    "/images/developments/dutton-street-manchester/16.jpg",
     "/images/developments/dutton-street-manchester/17.jpg",
     "/images/developments/dutton-street-manchester/18.jpg",
     "/images/developments/dutton-street-manchester/19.jpg",
-    "/images/developments/dutton-street-manchester/20.jpg",
-    "/images/developments/dutton-street-manchester/21.jpg",
     "/images/developments/dutton-street-manchester/22.jpg",
     "/images/developments/dutton-street-manchester/23.jpg",
     "/images/developments/dutton-street-manchester/24.jpg",
     "/images/developments/dutton-street-manchester/25.jpg",
-    "/images/developments/dutton-street-manchester/26.jpg",
-    "/images/developments/dutton-street-manchester/27.jpg",
     "/images/developments/dutton-street-manchester/28.jpg",
     "/images/developments/dutton-street-manchester/29.jpg",
-    "/images/developments/dutton-street-manchester/30.jpg",
     "/images/developments/dutton-street-manchester/31.jpg",
     "/images/developments/dutton-street-manchester/32.jpg",
     "/images/developments/dutton-street-manchester/33.jpg",

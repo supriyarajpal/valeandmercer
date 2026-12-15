@@ -10,21 +10,14 @@
 35.png
 36.png
 37.png
-38.png
-45.png
-32.png
 29.png
 34.png
 40.png
-44.png
 26.png
-27.png
 46.png
 1.png
 
 # merged from PDF brochure extraction, new images, interiors then exteriors
 new-15.png
-new-16.png
 new-17.png
-new-18.png
 new-19.png

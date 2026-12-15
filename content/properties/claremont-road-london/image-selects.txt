@@ -7,12 +7,6 @@
 # neighbourhood sign, text baked in). No floor plans, maps or logos.
 # Then: scripts/publish-gallery.sh claremont-road-london
 
-13.png
-17.png
-14.png
-15.png
-18.png
-16.png
 1.png
 11.png
 2.png
@@ -20,14 +14,11 @@
 
 # merged from PDF brochure extraction, new images, interiors then exteriors
 new-11.png
-new-12.png
 new-13.png
-new-14.png
 new-15.png
 new-16.png
 new-17.png
 new-18.png
 new-19.png
-new-20.png
 new-21.png
 new-22.png

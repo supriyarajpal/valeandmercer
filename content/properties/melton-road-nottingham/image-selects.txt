@@ -10,7 +10,6 @@
 
 10.png
 8.png
-2.png
 9.png
 19.png
 20.png
@@ -23,8 +22,6 @@
 new-11.png
 new-12.png
 new-13.png
-new-14.png
-new-15.png
 new-16.png
 new-17.png
 new-18.png

@@ -6,15 +6,12 @@
 # Evergreens brochure's small vector fragments; no floor plans, maps or logos.
 # Then: scripts/publish-gallery.sh lampton-road-hounslow
 
-2.png
 e-living-terrace.png
-e-bedroom.png
 1.png
 3.png
 6.png
 
 # merged from PDF brochure extraction, new images, interiors then exteriors
-new-7.png
 new-8.png
 new-9.png
 new-10.png
