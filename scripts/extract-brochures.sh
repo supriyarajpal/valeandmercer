@@ -6,7 +6,7 @@
 # folder (recursively), not just the one matched as "brochure", including spec
 # sheets, fact sheets / fact-finds, investor decks, additional brochures, rental
 # letters and floorplan PDFs, and extracts each to a layout-preserving text file
-# under content/properties/extracted/:
+# under content/_generated/brochure-text/:
 #
 #   <slug>/brochure.pdf   ->  extracted/<slug>.txt          (+ embedded images)
 #   <slug>/**/<doc>.pdf   ->  extracted/<slug>-<doc>.txt
@@ -31,7 +31,7 @@ FORCE=0
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 PROPS_DIR="$ROOT/content/properties"
-EXTRACT_DIR="$PROPS_DIR/extracted"
+EXTRACT_DIR="$ROOT/content/_generated/brochure-text"
 
 # --- Ensure poppler-utils (pdftotext + pdfimages) is installed ---------------
 if ! command -v pdftotext >/dev/null 2>&1 || ! command -v pdfimages >/dev/null 2>&1; then

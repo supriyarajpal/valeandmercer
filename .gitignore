@@ -24,6 +24,17 @@
 .DS_Store
 *.pem
 
+# gallery quality audit, removed-but-not-deleted originals, and scratch reports
+/content/_removed-low-quality/
+/scripts/.gallery-audit-report.json
+/scripts/.gallery-cleanup-plan.json
+
+# raw client source material (brochures, zips, supplied photos), grouped by
+# property/city slug, and generated pipeline output (brochure text dumps, QA
+# screenshots, reports). Local only, never committed.
+/content/_source/
+/content/_generated/
+
 # debug
 npm-debug.log*
 yarn-debug.log*
@@ -57,7 +68,6 @@ content/properties/**/*.jpg
 content/properties/**/*.jpeg
 content/properties/**/*.zip
 content/properties/**/*.mp4
-content/properties/extracted/
 
 # City landing source images (originals + credits). Converted to WebP under
 # public/images/cities/ by scripts/build-city-images.mjs, which IS committed.

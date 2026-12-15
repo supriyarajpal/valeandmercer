@@ -1,5 +1,5 @@
-// AUTO-GENERATED from 'Onpage And Technical Suggestions.xlsx' (Missing Alt Text
-// sheet). Maps a public image path to its agreed SEO alt text. Only images
+// AUTO-GENERATED from 'docs/Onpage And Technical Suggestions.xlsx' (Missing Alt
+// Text sheet). Maps a public image path to its agreed SEO alt text. Only images
 // that matched a real file in /public are included; development-exterior URLs
 // using old/removed slugs were reported as unmatched and are intentionally absent.
 // Do not hand-edit: regenerate from the sheet if the source changes.
