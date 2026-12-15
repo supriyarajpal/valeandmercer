@@ -4,7 +4,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PageHero, { HeroLine, HeroSubtext } from '@/components/PageHero'
 import ArrowButton from '@/components/ArrowButton'
-import LettingsListings from '@/components/LettingsListings'
+import EnquireCta from '@/components/EnquireCta'
 import { Reveal, Stagger, StaggerItem } from '@/components/Reveal'
 
 const SITE_URL = 'https://valeandmercer.co.uk'
@@ -64,12 +64,6 @@ export default function LetPage() {
           </div>
         </PageHero>
 
-        {/* Live lettings browse experience (map + available-now grid +
-            coming-soon), merged in from the former standalone /rent route.
-            Shown first, right after the hero, so available rentals lead the
-            page ahead of the landlord-focused content below. */}
-        <LettingsListings />
-
         <section style={{ background: 'var(--surface)', padding: 'var(--section-y) var(--gutter)' }}>
           <div style={{ maxWidth: 1280, margin: '0 auto' }}>
             <Stagger as="div" stagger={0.1} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 1, background: 'var(--border-strong)', borderRadius: 'var(--radius-lg)', overflow: 'hidden', marginBottom: 80 }}>
@@ -88,7 +82,18 @@ export default function LetPage() {
                 </StaggerItem>
               ))}
             </Stagger>
+          </div>
+        </section>
 
+        <EnquireCta
+          heading="Ready to let your property?"
+          body="Tell us about your property and we'll talk you through tenant sourcing, pricing and management."
+          ctaLabel="Discuss Your Property"
+          href="/valuations"
+        />
+
+        <section style={{ background: 'var(--surface)', padding: 'var(--section-y) var(--gutter)' }}>
+          <div style={{ maxWidth: 1280, margin: '0 auto' }}>
             <Reveal y={28} amount={0.25}>
               <div style={{ maxWidth: 720 }}>
                 <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 14 }}>For Landlords</p>

@@ -5,6 +5,7 @@ import Footer from '@/components/Footer'
 import PropertyEnquiryActions from '@/components/PropertyEnquiryActions'
 import PropertyHeroCarousel from '@/components/PropertyHeroCarousel'
 import PropertyLocationMap from '@/components/PropertyLocationMap'
+import EnquiryForm from '@/components/EnquiryForm'
 import { Reveal, Stagger, StaggerItem } from '@/components/Reveal'
 import {
   AGENT_CONTACT,
@@ -194,6 +195,14 @@ function PropertyBody({ property }: { property: Property }) {
           .vm-property-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
         }
       `}</style>
+
+      <section id="enquiry-form" style={{ maxWidth: 1240, margin: '56px auto 0', borderTop: '0.5px solid var(--border)', paddingTop: 42 }}>
+        <Reveal y={24} amount={0.15}>
+          <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 14 }}>Enquiry</p>
+          <h2 style={{ color: 'var(--text)', fontSize: 'clamp(22px, 2.6vw, 30px)', lineHeight: 1.2, marginBottom: 24 }}>Register your interest</h2>
+        </Reveal>
+        <EnquiryForm variant="lettings" propertyTitle={property.title} propertySlug={property.slug} />
+      </section>
     </main>
   )
 }

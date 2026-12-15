@@ -1,5 +1,6 @@
 import CityHomes from '@/components/CityHomes'
 import CityClose from '@/components/CityClose'
+import EnquireCta from '@/components/EnquireCta'
 import { UK_MAP, CITY_PINS, type CityLanding as CityLandingData } from '@/lib/cityLanding'
 
 // Premium city landing page for /new-homes/<city>. Native scroll only: every
@@ -173,6 +174,13 @@ export default function CityLanding({ data }: { data: CityLandingData }) {
       {/* 5, Homes (shared ListingTile grid, street + city titles) */}
       <CityHomes city={name} cards={cards} devCount={devCount} showFilters={showFilters} />
 
+      {/* 5b, Enquiry call to action, scrolls to the form at the end of the page */}
+      <EnquireCta
+        heading={`Interested in a home in ${name}?`}
+        body="Tell us what you're looking for and we'll be in touch with availability and pricing."
+        ctaLabel="Register your interest"
+      />
+
       {/* 6, Final heading (city word gold italic), omitted when none is set */}
       {copy.finalHeading && (
         <section style={{ padding: 'var(--section-y) var(--gutter) 0', textAlign: 'center' }}>
@@ -183,7 +191,7 @@ export default function CityLanding({ data }: { data: CityLandingData }) {
       )}
 
       {/* 7, Enquiry + lazy gallery lightbox (city imagery only) */}
-      <CityClose city={name} galleryImages={cityGallery} />
+      <CityClose city={name} citySlug={slug} galleryImages={cityGallery} />
 
       <style>{CSS}</style>
     </main>

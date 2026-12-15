@@ -177,6 +177,29 @@ export default function DevelopmentHeroSlideshow({
                 {line}
               </span>
             ))}
+            <button
+              type="button"
+              onClick={() => document.getElementById('enquiry-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className="btn-press"
+              style={{
+                marginTop: 10,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 10,
+                fontSize: 11,
+                letterSpacing: '0.18em',
+                textTransform: 'uppercase',
+                color: '#28231C',
+                background: '#A0845C',
+                border: '1px solid #A0845C',
+                padding: '14px 26px',
+                borderRadius: 'var(--radius-pill)',
+                cursor: 'pointer',
+                minHeight: 48,
+              }}
+            >
+              Register your interest <span aria-hidden>→</span>
+            </button>
           </div>
         </>
       )}

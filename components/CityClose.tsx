@@ -12,7 +12,7 @@ const INK = '#28231C'
 const GOLD = '#A0845C'
 const CREAM = '#F2EFE9'
 
-export default function CityClose({ city, galleryImages }: { city: string; galleryImages: string[] }) {
+export default function CityClose({ city, citySlug, galleryImages }: { city: string; citySlug: string; galleryImages: string[] }) {
   const [open, setOpen] = useState(false)
   return (
     <section style={{ background: 'var(--surface)' }}>
@@ -28,7 +28,7 @@ export default function CityClose({ city, galleryImages }: { city: string; galle
         </div>
       )}
 
-      <CityEnquiry city={city} />
+      <CityEnquiry city={city} citySlug={citySlug} />
 
       {open && galleryImages.length > 0 && (
         <DevelopmentLightbox images={galleryImages} name={`${city} gallery`} startIndex={0} onClose={() => setOpen(false)} />

@@ -5,9 +5,9 @@ import DevelopmentHeroSlideshow from '@/components/DevelopmentHeroSlideshow'
 import DevelopmentStory from '@/components/DevelopmentStory'
 import DevelopmentGalleryButton from '@/components/DevelopmentGalleryButton'
 import DevelopmentEnquiryActions from '@/components/DevelopmentEnquiryActions'
+import EnquiryForm from '@/components/EnquiryForm'
+import StickyEnquireCard from '@/components/StickyEnquireCard'
 import { DevelopmentCard, type DevelopmentCardData } from '@/components/DevelopmentsListing'
-import { submitToWeb3Forms } from '@/lib/web3forms'
-import { useFormGuard } from '@/lib/formGuard'
 import type { Development, SpecSection, LocationCta, FaqItem } from '@/lib/developments'
 import type { DevelopmentAssets } from '@/lib/developmentAssets'
 import { SUPPRESS_COMPLETION } from '@/lib/developmentDisplay'
@@ -48,8 +48,11 @@ export default function DevelopmentDetail({
   const leftTitle = heroTitleLeft || getHeroStreetName(d.slug, d)
   const pricing = heroPricingLines && heroPricingLines.length > 0 ? heroPricingLines : getHeroPricingLines(d.slug, d)
 
+  const headlinePrice = getHeadlinePrice(d.price)
+
   return (
     <main style={{ background: 'var(--surface)', paddingBottom: 'var(--section-y)' }}>
+      <StickyEnquireCard label={title} price={headlinePrice} />
       {/* 1, Full-bleed hero slideshow: auto-advancing photos crossfading every ~4-5s
           on a continuous loop with two-sided overlay:
           Left: Street name (or city exception). Right: Starting prices / register interest. */}
@@ -77,7 +80,7 @@ export default function DevelopmentDetail({
                 or "Register your interest"; no per unit type price band (see
                 lib/price.ts). Always shown, so a property keeps one or the
                 other even with no stated price. */}
-            <div style={{ fontFamily: 'var(--font-serif)', fontWeight: 300, fontSize: 'clamp(24px, 3.4vw, 36px)', color: 'var(--text)', letterSpacing: '-0.01em', marginBottom: 20 }}>{getHeadlinePrice(d.price)}</div>
+            <div style={{ fontFamily: 'var(--font-serif)', fontWeight: 300, fontSize: 'clamp(24px, 3.4vw, 36px)', color: 'var(--text)', letterSpacing: '-0.01em', marginBottom: 20 }}>{headlinePrice}</div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
               {d.tenure && <Badge tone="gold">{d.tenure}</Badge>}
               <Badge tone="outline">New Listing</Badge>
@@ -114,8 +117,28 @@ export default function DevelopmentDetail({
           </Section>
         )}
 
-        {/* 11b, Development amenities (renders whenever data.json supplies them) */}
-        {d.developmentAmenities && d.developmentAmenities.length > 0 && (
+        {/* 11b, Development amenities: grouped-under-headings when data.json
+            supplies `amenitiesGrouped`, else the flat list every other
+            property already uses. */}
+        {d.amenitiesGrouped && d.amenitiesGrouped.length > 0 ? (
+          <Section eyebrow="Amenities" title="Development amenities">
+            <div style={{ display: 'grid', gap: 28 }}>
+              {d.amenitiesGrouped.map(group => (
+                <div key={group.heading}>
+                  <h3 style={{ fontSize: 13, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#A0845C', marginBottom: 14 }}>{group.heading}</h3>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 12 }}>
+                    {group.items.map(a => (
+                      <li key={a} style={{ display: 'flex', gap: 14, alignItems: 'flex-start', fontSize: 15, color: 'var(--text)', lineHeight: 1.75 }}>
+                        <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#A0845C', marginTop: 9, flexShrink: 0 }} />
+                        <span>{a}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </Section>
+        ) : d.developmentAmenities && d.developmentAmenities.length > 0 && (
           <Section eyebrow="Amenities" title="Development amenities">
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 12 }}>
               {d.developmentAmenities.map(a => (
@@ -203,7 +226,13 @@ export default function DevelopmentDetail({
         )}
 
         {/* 17, Enquiry form (Web3Forms) */}
-        <EnquiryForm developmentName={title} slug={d.slug} />
+        <section id="enquiry-form" style={{ marginTop: 40, borderTop: '0.5px solid var(--border)', paddingTop: 42 }}>
+          <Reveal y={24} amount={0.15}>
+            <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 14 }}>Enquiry</p>
+            <h2 style={{ color: 'var(--text)', fontSize: 'clamp(22px, 2.6vw, 30px)', lineHeight: 1.2, marginBottom: 24 }}>Register your interest</h2>
+          </Reveal>
+          <EnquiryForm variant="sales" propertyTitle={title} propertySlug={d.slug} />
+        </section>
       </div>
     </main>
   )
@@ -369,117 +398,6 @@ function SpeakToTeam() {
           </div>
         </Reveal>
       </div>
-    </section>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/* 17, Enquiry form (Web3Forms)                                       */
-/* ------------------------------------------------------------------ */
-
-function EnquiryForm({ developmentName, slug }: { developmentName: string; slug: string }) {
-  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', phone: '', message: '', consent: false })
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'rate-limited'>('idle')
-  const [consentError, setConsentError] = useState(false)
-  const { honeypotField, precheck } = useFormGuard()
-
-  const handleSubmit = async () => {
-    if (!form.consent) { setConsentError(true); return }
-    setConsentError(false)
-    setStatus('sending')
-    // Invisible anti-spam gate (honeypot + min-time + server-side rate limit)
-    // runs before any lead is sent. A tripped bot gets a silent fake-success;
-    // a rate-limited IP gets a generic notice. Genuine submits fall through.
-    const verdict = await precheck('New Homes Enquiry')
-    if (verdict === 'spam') { setStatus('sent'); return }
-    if (verdict === 'rate-limited') { setStatus('rate-limited'); return }
-    const fullName = [form.firstName, form.lastName].filter(Boolean).join(' ').trim() || 'Unknown'
-    try {
-      const ok = await submitToWeb3Forms({
-        subject: `New Homes Enquiry: ${developmentName}`,
-        from_name: 'Vale and Mercer Website',
-        replyto: form.email,
-        'Form': 'New Homes Enquiry',
-        'Development': developmentName,
-        'Development slug': slug,
-        'Name': fullName,
-        'Email': form.email,
-        'Phone': form.phone,
-        'Message': form.message,
-        'Consent given': 'Yes (given at submission)',
-      })
-      setStatus(ok ? 'sent' : 'error')
-    } catch (err) {
-      // eslint-disable-next-line no-console
-      console.error('Development enquiry network error', err)
-      setStatus('error')
-    }
-  }
-
-  const inp: React.CSSProperties = { background: 'transparent', border: 'none', borderBottom: '1px solid var(--border-strong)', color: 'var(--text)', fontSize: 15, padding: '12px 0', outline: 'none', width: '100%', fontFamily: 'var(--font-sans)', transition: 'border-color 0.4s var(--ease-out-soft)' }
-  const lab: React.CSSProperties = { fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--text-faint)', marginBottom: 8, display: 'block' }
-  const onFocus = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => { e.currentTarget.style.borderColor = '#A0845C' }
-  const onBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => { e.currentTarget.style.borderColor = 'var(--border-strong)' }
-
-  return (
-    <section id="enquiry-form" style={{ marginTop: 40, borderTop: '0.5px solid var(--border)', paddingTop: 42 }}>
-      <Reveal y={24} amount={0.15}>
-        <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 14 }}>Enquiry</p>
-        <h2 style={{ color: 'var(--text)', fontSize: 'clamp(22px, 2.6vw, 30px)', lineHeight: 1.2, marginBottom: 24 }}>Register your interest</h2>
-      </Reveal>
-
-      {status === 'sent' ? (
-        <Reveal y={20}>
-          <div className="glass-cream" style={{ textAlign: 'center', padding: '64px 32px', borderRadius: 'var(--radius-lg)', maxWidth: 760 }}>
-            <div style={{ fontFamily: 'var(--font-serif)', fontSize: 44, fontWeight: 300, color: 'var(--text)', marginBottom: 14 }}>Thank you</div>
-            <p style={{ fontSize: 15, lineHeight: 1.9, color: 'var(--text-muted)' }}>We have your enquiry and will be in touch shortly.</p>
-          </div>
-        </Reveal>
-      ) : (
-        <div style={{ maxWidth: 720, display: 'flex', flexDirection: 'column', gap: 26 }}>
-          <div className="form-name-row">
-            <div>
-              <label style={lab}>First name</label>
-              <input type="text" style={inp} value={form.firstName} onChange={e => setForm({ ...form, firstName: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
-            </div>
-            <div>
-              <label style={lab}>Last name</label>
-              <input type="text" style={inp} value={form.lastName} onChange={e => setForm({ ...form, lastName: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
-            </div>
-          </div>
-          <div>
-            <label style={lab}>Email address</label>
-            <input type="email" style={inp} value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
-          </div>
-          <div>
-            <label style={lab}>Phone number</label>
-            <input type="tel" style={inp} value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
-          </div>
-          <div>
-            <label style={lab}>Message</label>
-            <textarea rows={4} style={{ ...inp, resize: 'vertical' }} value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
-          </div>
-          {status === 'error' && <p style={{ fontSize: 13, color: '#c0392b' }}>Something went wrong. Please try again.</p>}
-          {status === 'rate-limited' && <p style={{ fontSize: 13, color: '#c0392b' }}>Too many submissions. Please try again in a few minutes.</p>}
-          {honeypotField}
-          <div>
-            <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', cursor: 'pointer' }}>
-              <input type="checkbox" checked={form.consent} onChange={e => { setForm({ ...form, consent: e.target.checked }); if (e.target.checked) setConsentError(false) }} aria-invalid={consentError} style={{ marginTop: 3, width: 16, height: 16, accentColor: '#A0845C', flexShrink: 0, cursor: 'pointer' }} />
-              <span style={{ fontSize: 11, color: 'var(--text-muted)', lineHeight: 1.8, letterSpacing: '0.01em' }}>
-                I agree to Vale and Mercer contacting me about this enquiry and, optionally, with property updates. Unsubscribe anytime.{' '}
-                <a href="/privacy" className="link-underline" style={{ color: '#A0845C' }}>Privacy Notice</a>.
-              </span>
-            </label>
-            {consentError && <p role="alert" style={{ fontSize: 12, color: '#c0392b', marginTop: 8, marginLeft: 28 }}>Please tick the box to consent before submitting.</p>}
-          </div>
-          <button onClick={handleSubmit} disabled={status === 'sending'} className="btn-press" style={{ position: 'relative', background: '#34302B', color: '#F2EFE9', fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', padding: '18px 28px', border: 'none', borderRadius: 'var(--radius-pill)', cursor: status === 'sending' ? 'wait' : 'pointer', overflow: 'hidden', width: '100%' }}>
-            <span style={{ position: 'relative', zIndex: 1, display: 'inline-flex', alignItems: 'center', gap: 12 }}>
-              {status === 'sending' ? 'Sending...' : 'Send Enquiry'}
-              {status !== 'sending' && <span aria-hidden>→</span>}
-            </span>
-          </button>
-        </div>
-      )}
     </section>
   )
 }
