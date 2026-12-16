@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
-import FeaturedProperties from '@/components/FeaturedProperties'
 import NewHomesSection from '@/components/NewHomesSection'
 import { getNewHomesCards } from '@/lib/newHomesSection'
 import AreasWeCover from '@/components/AreasWeCover'
@@ -41,7 +40,6 @@ export default function Home() {
       />
       <Navbar />
       <Hero />
-      <FeaturedProperties />
       <NewHomesSection cards={newHomesCards} />
       <AreasWeCover />
       <BuyingSection />

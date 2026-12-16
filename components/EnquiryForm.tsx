@@ -183,7 +183,7 @@ export default function EnquiryForm({ variant, propertyTitle, propertySlug, head
   const budgetBands = variant === 'sales' ? SALES_BUDGET_BANDS : LETTINGS_BUDGET_BANDS
 
   return (
-    <div style={{ maxWidth: 720 }}>
+    <div className="vm-form" style={{ maxWidth: 720 }}>
       <style>{`
         .vm-ef-step { display: block; }
         @media (min-width: 721px) { .vm-ef-step { display: block !important; } }
@@ -305,7 +305,7 @@ export default function EnquiryForm({ variant, propertyTitle, propertySlug, head
             <div>
               <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', cursor: 'pointer' }}>
                 <input type="checkbox" checked={consent} onChange={e => { setConsent(e.target.checked); if (e.target.checked) setConsentError(false) }} aria-invalid={consentError} style={{ marginTop: 3, width: 18, height: 18, accentColor: '#A0845C', flexShrink: 0, cursor: 'pointer' }} />
-                <span style={{ fontSize: 11, color: 'var(--text-muted)', lineHeight: 1.8, letterSpacing: '0.01em' }}>
+                <span className="vm-form-note" style={{ fontSize: 11, color: 'var(--text-muted)', lineHeight: 1.8, letterSpacing: '0.01em' }}>
                   I agree to Vale and Mercer contacting me about this enquiry and, optionally, with property updates. Unsubscribe anytime.{' '}
                   <a href="/privacy" className="link-underline" style={{ color: '#A0845C' }}>Privacy Notice</a>.
                 </span>

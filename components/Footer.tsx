@@ -159,7 +159,7 @@ export default function Footer() {
                     />
                   </a>
                 </div>
-                <p style={{ fontSize: 10, color: 'rgba(242,239,233,0.25)', lineHeight: 1.8 }}>
+                <p className="vm-footer-text" style={{ fontSize: 10, color: 'rgba(242,239,233,0.25)', lineHeight: 1.8 }}>
                   Member of Property Redress Scheme<br />
                   <span style={{ color: '#A0845C' }}>Membership No: PRS058796</span>
                 </p>
@@ -177,7 +177,7 @@ export default function Footer() {
             <StaggerItem>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {navItems.map(item => (
-                  <Link key={item.label} href={item.href} className="link-underline" style={linkStyle}>
+                  <Link key={item.label} href={item.href} className="link-underline vm-footer-link" style={linkStyle}>
                     {item.label}
                   </Link>
                 ))}
@@ -195,7 +195,7 @@ export default function Footer() {
             <StaggerItem>
               <div style={{ marginBottom: 16 }}>
                 <div style={{ fontSize: 9, textTransform: 'uppercase', color: 'rgba(242,239,233,0.2)', marginBottom: 4 }}>Email</div>
-                <a href="mailto:info@valeandmercer.co.uk" className="link-underline" style={{ fontSize: 11, color: 'rgba(242,239,233,0.4)', letterSpacing: '0.01em' }}>
+                <a href="mailto:info@valeandmercer.co.uk" className="link-underline vm-footer-link" style={{ fontSize: 11, color: 'rgba(242,239,233,0.4)', letterSpacing: '0.01em' }}>
                   info@valeandmercer.co.uk
                 </a>
               </div>
@@ -203,19 +203,19 @@ export default function Footer() {
             <StaggerItem>
               <div>
                 <div style={{ fontSize: 9, textTransform: 'uppercase', color: 'rgba(242,239,233,0.2)', marginBottom: 4 }}>Registered Office</div>
-                <p style={{ fontSize: 11, color: 'rgba(242,239,233,0.35)', lineHeight: 1.7 }}>124 City Road, London EC1V 2NX</p>
+                <p className="vm-footer-text" style={{ fontSize: 11, color: 'rgba(242,239,233,0.35)', lineHeight: 1.7 }}>124 City Road, London EC1V 2NX</p>
               </div>
             </StaggerItem>
           </Stagger>
         </div>
 
       <div style={{ borderTop: '0.5px solid rgba(242,239,233,0.06)', padding: '18px 20px', maxWidth: 1280, margin: '0 auto' }}>
-        <p style={{ fontSize: 9, color: 'rgba(242,239,233,0.18)', marginBottom: 8, lineHeight: 1.9 }}>
+        <p className="vm-footer-text" style={{ fontSize: 9, color: 'rgba(242,239,233,0.18)', marginBottom: 8, lineHeight: 1.9 }}>
           2026 Vale and Mercer Ltd. Company No: 17212434. Registered in England and Wales. ICO No: ZC155397. AML Supervised by HMRC.
         </p>
         <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center' }}>
           {legalItems.map(item => (
-            <Link key={item.label} href={item.href} className="link-underline" style={legalLinkStyle}>
+            <Link key={item.label} href={item.href} className="link-underline vm-footer-link" style={legalLinkStyle}>
               {item.label}
             </Link>
           ))}

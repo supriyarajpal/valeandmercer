@@ -10,7 +10,7 @@ import StickyEnquireCard from '@/components/StickyEnquireCard'
 import { DevelopmentCard, type DevelopmentCardData } from '@/components/DevelopmentsListing'
 import type { Development, SpecSection, LocationCta, FaqItem } from '@/lib/developments'
 import type { DevelopmentAssets } from '@/lib/developmentAssets'
-import { SUPPRESS_COMPLETION } from '@/lib/developmentDisplay'
+import { SUPPRESS_COMPLETION, SUPPRESS_TOTAL_UNITS } from '@/lib/developmentDisplay'
 import { getHeroSlideImages, getHeroStreetName, getHeroPricingLines } from '@/lib/developmentHeroData'
 import { getHeadlinePrice } from '@/lib/price'
 
@@ -282,7 +282,7 @@ function PropertyInformation({ development }: { development: Development }) {
   // the value remains in data.json.
   // Completion hidden where the source documents disagree on the date.
   if (d.completion && !SUPPRESS_COMPLETION.has(d.slug)) rows.push({ label: 'Completion', value: String(d.completion) })
-  if (d.totalUnits != null) rows.push({ label: 'Total units', value: String(d.totalUnits) })
+  if (d.totalUnits != null && !SUPPRESS_TOTAL_UNITS.has(d.slug)) rows.push({ label: 'Total units', value: String(d.totalUnits) })
   if (d.serviceCharge) rows.push({ label: 'Service charge', value: d.serviceCharge })
   if (d.groundRent) rows.push({ label: 'Ground rent', value: d.groundRent })
   if (d.reservationFee) rows.push({ label: 'Reservation fee', value: d.reservationFee })
@@ -358,10 +358,10 @@ function ShareRow({ name, slug }: { name: string; slug: string }) {
     <Reveal y={16} amount={0.2}>
       <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginTop: 28 }}>
         <span style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-faint)' }}>Share</span>
-        <button type="button" onClick={copy} style={{ ...chipStyle, cursor: 'pointer' }} onMouseEnter={chipOn} onMouseLeave={chipOff}>{copied ? 'Link copied' : 'Copy link'}</button>
-        <a href={`https://wa.me/?text=${encodeURIComponent(`${name}, ${shareUrl()}`)}`} target="_blank" rel="noopener noreferrer" style={chipStyle} onMouseEnter={chipOn} onMouseLeave={chipOff}>WhatsApp</a>
-        <a href={`mailto:?subject=${encodeURIComponent(name)}&body=${encodeURIComponent(shareUrl())}`} style={chipStyle} onMouseEnter={chipOn} onMouseLeave={chipOff}>Email</a>
-        <button type="button" onClick={nativeShare} style={{ ...chipStyle, cursor: 'pointer' }} onMouseEnter={chipOn} onMouseLeave={chipOff}>Share…</button>
+        <button type="button" onClick={copy} className="vm-chip" style={{ ...chipStyle, cursor: 'pointer' }} onMouseEnter={chipOn} onMouseLeave={chipOff}>{copied ? 'Link copied' : 'Copy link'}</button>
+        <a href={`https://wa.me/?text=${encodeURIComponent(`${name}, ${shareUrl()}`)}`} target="_blank" rel="noopener noreferrer" className="vm-chip" style={chipStyle} onMouseEnter={chipOn} onMouseLeave={chipOff}>WhatsApp</a>
+        <a href={`mailto:?subject=${encodeURIComponent(name)}&body=${encodeURIComponent(shareUrl())}`} className="vm-chip" style={chipStyle} onMouseEnter={chipOn} onMouseLeave={chipOff}>Email</a>
+        <button type="button" onClick={nativeShare} className="vm-chip" style={{ ...chipStyle, cursor: 'pointer' }} onMouseEnter={chipOn} onMouseLeave={chipOff}>Share…</button>
       </div>
     </Reveal>
   )

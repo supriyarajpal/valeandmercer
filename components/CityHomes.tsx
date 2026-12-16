@@ -60,7 +60,7 @@ export default function CityHomes({ city, cards, devCount, showFilters }: { city
 function Chip({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
   return (
     <button
-      type="button" onClick={onClick} aria-pressed={active}
+      type="button" onClick={onClick} aria-pressed={active} className="btn-press"
       style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', cursor: 'pointer', padding: '9px 16px', borderRadius: 'var(--radius-pill)', border: `1px solid ${active ? GOLD : 'var(--border)'}`, background: active ? GOLD : 'var(--surface-2)', color: active ? '#28231C' : 'var(--text)' }}
     >
       {label}

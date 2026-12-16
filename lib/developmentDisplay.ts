@@ -36,3 +36,8 @@ export const SUPPRESS_COMPLETION = new Set<string>([
   // (March 2026) has now passed; keep the value for record but hide it.
   '56-60-london-road-staines',
 ])
+
+// Developments whose TOTAL UNITS figure is suppressed at the display layer.
+// 42-44 Steelhouse Lane, Birmingham, per request, do not display this figure
+// on the property page. data.json keeps the value intact.
+export const SUPPRESS_TOTAL_UNITS = new Set<string>(['42-44-steelhouse-lane-birmingham'])

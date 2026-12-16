@@ -83,7 +83,7 @@ export default function GetInTouch() {
   }
 
   return (
-    <section style={{ background: 'transparent', padding: 'var(--section-y) var(--gutter)', position: 'relative' }}>
+    <section className="vm-form" style={{ background: 'transparent', padding: 'var(--section-y) var(--gutter)', position: 'relative' }}>
       {/* Warmth wash, soft radial glow that says "you have arrived" */}
       <div aria-hidden style={{
         position: 'absolute',
@@ -237,7 +237,7 @@ function ConsentCheckbox({ checked, onChange, error }: { checked: boolean; onCha
             cursor: 'pointer',
           }}
         />
-        <span style={{ fontSize: 11, color: 'var(--text-muted)', lineHeight: 1.8, letterSpacing: '0.01em' }}>
+        <span className="vm-form-note" style={{ fontSize: 11, color: 'var(--text-muted)', lineHeight: 1.8, letterSpacing: '0.01em' }}>
           I agree to Vale &amp; Mercer contacting me about this enquiry and, optionally, with property updates. Unsubscribe anytime.{' '}
           <a href="/privacy" className="link-underline" style={{ color: '#A0845C' }}>Privacy Notice</a>.
         </span>

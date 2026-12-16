@@ -457,3 +457,90 @@ a { color: inherit; text-decoration: none; }
   .vm-h-screen-dvh { min-height: 100dvh; }
   .vm-h-90-dvh     { min-height: 90dvh; }
 }
+
+/* Same dvh-with-fallback pattern as above but for a fixed `height` (not
+   `min-height`), full-bleed media heroes that must exactly fill the
+   viewport rather than grow with content. Without this, `height: 100vh`
+   on mobile Safari/Chrome sizes to the browser chrome collapsed, so part
+   of the hero sits under the address/tab bar on first paint. */
+.vm-h-fill-dvh { height: 100vh; }
+@supports (height: 100dvh) {
+  .vm-h-fill-dvh { height: 100dvh; }
+}
+
+/* ---- Mobile-only accessibility/legibility floor (<768px) -------------
+   Desktop and tablet (>=768px) are untouched, everything here lives
+   inside this single media query. Raises body-reading text to >=16px
+   and interactive controls to a >=44px tap target on narrow viewports,
+   without changing any copy, palette, or desktop layout. `!important`
+   is necessary throughout: the components below set these properties
+   via inline `style` objects (to vary by state/variant), which always
+   beat an external class in the cascade regardless of specificity. */
+@media (max-width: 767px) {
+  /* Footer nav/legal columns + contact block: fine-print sizes that are
+     still real navigation/contact content, not decorative micro-labels. */
+  .vm-footer-link {
+    font-size: 16px !important;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .vm-footer-text { font-size: 13px !important; }
+
+  /* Legal pages + fees + instant-valuation: body prose, list items and
+     data tables. `.eyebrow` elements are excluded, that's the site's
+     established micro-label convention (section dividers), not reading
+     content, and stays at its one fixed size everywhere. */
+  .prose-mobile p:not(.eyebrow),
+  .prose-mobile li,
+  .prose-mobile table,
+  .prose-mobile th,
+  .prose-mobile td,
+  .prose-mobile a:not(.eyebrow) {
+    font-size: 16px !important;
+  }
+
+  /* Enquiry/valuation/contact forms: input font below 16px triggers
+     iOS Safari's zoom-on-focus, and field labels at 9px are hard to
+     read. Radios/checkboxes are excluded (left at their native size,
+     their actual tap target is the big label/pill that wraps them). */
+  .vm-form input:not([type='checkbox']):not([type='radio']),
+  .vm-form select,
+  .vm-form textarea {
+    font-size: 16px !important;
+    min-height: 44px;
+  }
+  .vm-form label, .vm-form legend { font-size: 14px !important; }
+  .vm-form-note { font-size: 14px !important; }
+
+  /* Any button/control opted into the site's press-feedback utility, or
+     the share chips / map toggle (no .btn-press today). min-height/
+     min-width only ever raises the floor, so anything already >=44px
+     (the 48-56px CTAs) is untouched; a few 33-43px controls reach 44. */
+  .btn-press, .vm-chip, .vm-map-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* AreasWeCover dot nav: the visible dot stays its tiny size (padding
+     is content-box and background-clip: content-box), only the invisible
+     tappable padding grows from 8px (24x24 target) to 44x44. */
+  .vm-areas-dot { padding: 18px !important; }
+
+  /* Navbar wordmark: an inline <a> ignores min-height, so it also needs
+     block-level layout for the 44px tap target to take effect; the main
+     row already centres it, so this doesn't shift its visible position. */
+  .vm-navbar-logo {
+    display: inline-flex !important;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* Leaflet's own default zoom control buttons (property map), sized by
+     the plugin's stylesheet at 26x26. */
+  .leaflet-control-zoom a {
+    width: 44px !important;
+    height: 44px !important;
+    line-height: 44px !important;
+  }
+}

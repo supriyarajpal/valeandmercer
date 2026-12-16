@@ -60,7 +60,7 @@ export default function BuyPage() {
               <p style={{ fontSize: 15, lineHeight: 1.95, color: 'var(--text-muted)', maxWidth: 560, marginBottom: 24 }}>
                 A curated selection of new-build developments. Register your interest and we&rsquo;ll keep you ahead of each release, with pricing, availability and floor plans as they land.
               </p>
-              <ArrowButton href="/register" label="Register Your Interest" variant="dark" />
+              <ArrowButton href="/register" label="Enquire now" variant="dark" />
             </div>
           </Reveal>
 

@@ -141,7 +141,7 @@ export default function ValuationsPage() {
           </div>
         </section>
 
-        <section style={{ background: 'var(--surface)', padding: 'var(--section-y) var(--gutter)' }}>
+        <section className="vm-form" style={{ background: 'var(--surface)', padding: 'var(--section-y) var(--gutter)' }}>
           <div style={{ maxWidth: 900, margin: '0 auto' }}>
             {status === 'sent' ? (
               <Reveal y={24}>
@@ -303,7 +303,7 @@ function ConsentCheckbox({ checked, onChange, error }: { checked: boolean; onCha
             cursor: 'pointer',
           }}
         />
-        <span style={{ fontSize: 11, color: 'var(--text-muted)', lineHeight: 1.8, letterSpacing: '0.01em' }}>
+        <span className="vm-form-note" style={{ fontSize: 11, color: 'var(--text-muted)', lineHeight: 1.8, letterSpacing: '0.01em' }}>
           I agree to Vale &amp; Mercer contacting me about this enquiry and, optionally, with property updates. Unsubscribe anytime.{' '}
           <a href="/privacy" className="link-underline" style={{ color: '#A0845C' }}>Privacy Notice</a>.
         </span>

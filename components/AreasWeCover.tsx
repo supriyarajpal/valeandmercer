@@ -113,6 +113,7 @@ export default function AreasWeCover() {
                 onClick={() => setActive(i)}
                 aria-label={`Show ${area.name}`}
                 aria-current={i === active}
+                className="vm-areas-dot"
                 style={{
                   width: i === active ? 24 : 8,
                   height: 8,

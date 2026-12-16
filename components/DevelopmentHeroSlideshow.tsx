@@ -40,10 +40,10 @@ export default function DevelopmentHeroSlideshow({
   return (
     <section
       aria-label={`${alt} gallery hero`}
+      className="vm-h-fill-dvh"
       style={{
         position: 'relative',
         width: '100%',
-        height: '100vh',
         overflow: 'hidden',
         background: '#28231C',
       }}

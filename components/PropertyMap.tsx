@@ -497,6 +497,7 @@ export default function PropertyMap({ properties, onMarkerFocus, height, initial
           type="button"
           onClick={toggleFullscreen}
           aria-label={isFullscreen ? 'Exit fullscreen map' : 'Open fullscreen map'}
+          className="vm-map-btn"
           style={{
             position: 'absolute',
             top: 14,

@@ -20,7 +20,7 @@ export default function DevelopmentHeroMedia({ videoSrc, image, alt, title }: { 
   const media: React.CSSProperties = { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }
 
   return (
-    <section style={{ position: 'relative', width: '100%', height: '100vh', overflow: 'hidden', background: '#28231C' }}>
+    <section className="vm-h-fill-dvh" style={{ position: 'relative', width: '100%', overflow: 'hidden', background: '#28231C' }}>
       {videoSrc ? (
         <video ref={videoRef} autoPlay muted loop playsInline preload="auto" poster={image} aria-label={alt} style={media}>
           <source src={videoSrc} type="video/mp4" />

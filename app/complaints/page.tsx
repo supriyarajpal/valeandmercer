@@ -20,7 +20,7 @@ export default function ComplaintsPage() {
   return (
     <>
       <Navbar />
-      <main style={{background:'var(--surface)',paddingTop:'120px',paddingBottom:'80px'}}>
+      <main className="prose-mobile" style={{background:'var(--surface)',paddingTop:'120px',paddingBottom:'80px'}}>
         <div style={{maxWidth:'780px',margin:'0 auto',padding:'0 20px'}}>
 
           <p style={{fontSize:'10px',letterSpacing:'0.28em',textTransform:'uppercase',color:'#A0845C',marginBottom:'12px'}}>Legal</p>
