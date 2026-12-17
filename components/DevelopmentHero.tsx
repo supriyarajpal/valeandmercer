@@ -58,7 +58,9 @@ export default function DevelopmentHero({
   // Full-bleed media band. Matches the /let hero exactly: a min-height: 72vh
   // container (was a fixed clamp(420px,66vh,760px) height) so the sharp,
   // object-fit:contain photo shows at its TRUE aspect ratio with no crop.
-  const bandStyle: React.CSSProperties = { position: 'relative', width: '100%', minHeight: '72vh', overflow: 'hidden', background: 'var(--surface-3)' }
+  // min-height comes from the vm-h-72-dvh className (dvh with a vh
+  // fallback), not inline, see components/Hero.tsx for the same pattern.
+  const bandStyle: React.CSSProperties = { position: 'relative', width: '100%', overflow: 'hidden', background: 'var(--surface-3)' }
 
   return (
     <section style={{ background: 'var(--surface)', padding: '140px 0 0' }}>
@@ -93,7 +95,7 @@ export default function DevelopmentHero({
       {/* Full-bleed media band */}
       {tab === 'gallery' && images.length > 0 && (
         <>
-          <div style={bandStyle}>
+          <div className="vm-h-72-dvh" style={bandStyle}>
             {/* Blurred object-fit:cover backfill so any gap around the photo is a
                 soft glow of the image itself (not a flat band), identical to the
                 /let hero. */}
@@ -133,7 +135,7 @@ export default function DevelopmentHero({
       )}
 
       {tab === 'location' && (locationNotes || hasStation) && (
-        <div style={{ ...bandStyle, background: 'var(--surface-2)', display: 'flex', alignItems: 'center' }}>
+        <div className="vm-h-72-dvh" style={{ ...bandStyle, background: 'var(--surface-2)', display: 'flex', alignItems: 'center' }}>
           <div style={{ ...CONTAINER, width: '100%' }}>
             <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 16 }}>Location</p>
             {locationNotes && <p style={{ fontSize: 'clamp(15px, 1.7vw, 18px)', lineHeight: 1.9, color: 'var(--text)', opacity: 0.85, maxWidth: 820 }}>{locationNotes}</p>}

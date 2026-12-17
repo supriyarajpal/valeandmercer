@@ -6,6 +6,7 @@ import Footer from '@/components/Footer'
 import { Reveal, Stagger, StaggerItem } from '@/components/Reveal'
 import { submitToWeb3Forms } from '@/lib/web3forms'
 import { useFormGuard } from '@/lib/formGuard'
+import { useIsMobile } from '@/components/useDepthParallax'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -17,9 +18,11 @@ export default function ValuationsPage() {
 
   const heroRef = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
+  const isMobile = useIsMobile()
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%'])
   const bgScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.12])
+  const skipParallax = reduce || isMobile
 
   const handleSubmit = async () => {
     if (!form.consent) {
@@ -92,19 +95,26 @@ export default function ValuationsPage() {
       <main>
         <section
           ref={heroRef}
+          className="vm-h-60-dvh"
           style={{
             background: '#34302B',
             padding: '160px 20px 100px',
             position: 'relative',
             overflow: 'hidden',
-            minHeight: '60vh',
             display: 'flex',
             alignItems: 'center',
           }}
         >
-          <motion.div style={{ position: 'absolute', inset: '-5%', y: reduce ? 0 : bgY, scale: reduce ? 1 : bgScale }}>
+          <motion.div style={{ position: 'absolute', inset: '-5%', y: skipParallax ? 0 : bgY, scale: skipParallax ? 1 : bgScale }}>
             <img
               src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=2000&q=85"
+              srcSet="
+                https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80 800w,
+                https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=82 1200w,
+                https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=85 1600w,
+                https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=2000&q=85 2000w
+              "
+              sizes="100vw"
               alt="London residence"
               loading="eager"
               fetchPriority="high"
@@ -166,19 +176,19 @@ export default function ValuationsPage() {
                     <Stagger as="div" stagger={0.06} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 32 }}>
                       <StaggerItem>
                         <label style={lab}>First name</label>
-                        <input type="text" placeholder="James" style={inp} value={form.firstName} onChange={e => setForm({ ...form, firstName: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
+                        <input type="text" autoComplete="given-name" placeholder="James" style={inp} value={form.firstName} onChange={e => setForm({ ...form, firstName: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
                       </StaggerItem>
                       <StaggerItem>
                         <label style={lab}>Last name</label>
-                        <input type="text" placeholder="Sutton" style={inp} value={form.lastName} onChange={e => setForm({ ...form, lastName: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
+                        <input type="text" autoComplete="family-name" placeholder="Sutton" style={inp} value={form.lastName} onChange={e => setForm({ ...form, lastName: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
                       </StaggerItem>
                       <StaggerItem>
                         <label style={lab}>Email address</label>
-                        <input type="email" placeholder="your@email.com" style={inp} value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
+                        <input type="email" inputMode="email" autoComplete="email" placeholder="your@email.com" style={inp} value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
                       </StaggerItem>
                       <StaggerItem>
                         <label style={lab}>Phone number</label>
-                        <input type="tel" placeholder="+44 7700 000000" style={inp} value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
+                        <input type="tel" inputMode="tel" autoComplete="tel" placeholder="+44 7700 000000" style={inp} value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
                       </StaggerItem>
                     </Stagger>
                   </div>
@@ -191,12 +201,12 @@ export default function ValuationsPage() {
                       <StaggerItem>
                         <div style={{ gridColumn: 'span 2' }}>
                           <label style={lab}>Property address</label>
-                          <input type="text" placeholder="14 Carlyle Square" style={inp} value={form.address} onChange={e => setForm({ ...form, address: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
+                          <input type="text" autoComplete="street-address" placeholder="14 Carlyle Square" style={inp} value={form.address} onChange={e => setForm({ ...form, address: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
                         </div>
                       </StaggerItem>
                       <StaggerItem>
                         <label style={lab}>Postcode</label>
-                        <input type="text" placeholder="SW3 4LU" style={inp} value={form.postcode} onChange={e => setForm({ ...form, postcode: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
+                        <input type="text" autoComplete="postal-code" placeholder="SW3 4LU" style={inp} value={form.postcode} onChange={e => setForm({ ...form, postcode: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
                       </StaggerItem>
                       <StaggerItem>
                         <label style={lab}>Property type</label>

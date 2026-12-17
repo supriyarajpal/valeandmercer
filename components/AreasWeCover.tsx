@@ -122,9 +122,9 @@ export default function AreasWeCover() {
                   border: 'none',
                   borderRadius: 999,
                   cursor: 'pointer',
-                  background: i === active ? '#A0845C' : 'var(--border-strong)',
+                  backgroundColor: i === active ? '#A0845C' : 'var(--border-strong)',
                   backgroundClip: 'content-box',
-                  transition: 'width 0.4s var(--ease-out-soft), background 0.4s var(--ease-out-soft)',
+                  transition: 'width 0.4s var(--ease-out-soft), background-color 0.4s var(--ease-out-soft)',
                 }}
               />
             ))}

@@ -78,12 +78,29 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => {
-    if (menuOpen) {
-      document.documentElement.style.overflow = 'hidden'
-    } else {
+    if (!menuOpen) return
+    // `overflow: hidden` alone is not enough: with it set on <html>, the
+    // CSSOM-View spec makes <body> the scrollingElement instead, so the
+    // page kept scrolling behind the open menu (background content moved
+    // under touch/wheel while the overlay sat still). Pinning body to the
+    // viewport with position:fixed (restoring the saved scroll offset on
+    // close) locks both elements and leaves the page exactly where it was.
+    const y = window.scrollY
+    document.documentElement.style.overflow = 'hidden'
+    document.body.style.position = 'fixed'
+    document.body.style.top = `-${y}px`
+    document.body.style.left = '0'
+    document.body.style.right = '0'
+    document.body.style.width = '100%'
+    return () => {
       document.documentElement.style.overflow = ''
+      document.body.style.position = ''
+      document.body.style.top = ''
+      document.body.style.left = ''
+      document.body.style.right = ''
+      document.body.style.width = ''
+      window.scrollTo(0, y)
     }
-    return () => { document.documentElement.style.overflow = '' }
   }, [menuOpen])
 
   useEffect(() => setMenuOpen(false), [pathname])
@@ -182,6 +199,8 @@ export default function Navbar() {
     <>
       <motion.nav
         ref={navRef}
+        className="vm-navbar"
+        data-scrolled={scrolled}
         initial={reduce ? false : { y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, delay: reduce ? 0 : firstLoad ? 0.85 : 0, ease: [0.22, 1, 0.36, 1] }}
@@ -345,6 +364,7 @@ export default function Navbar() {
         {mobile && menuOpen && (
           <motion.div
             key="mobile-menu"
+            className="vm-mobile-menu"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

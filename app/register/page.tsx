@@ -110,24 +110,24 @@ export default function RegisterPage() {
           ) : (
             <Stagger as="div" stagger={0.07} amount={0.1} style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
               <StaggerItem>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 22 }}>
+                <div className="form-name-row">
                   <div>
                     <label style={lab}>First name</label>
-                    <input type="text" style={inp} value={form.firstName} onChange={e => setForm({ ...form, firstName: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
+                    <input type="text" autoComplete="given-name" style={inp} value={form.firstName} onChange={e => setForm({ ...form, firstName: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
                   </div>
                   <div>
                     <label style={lab}>Last name</label>
-                    <input type="text" style={inp} value={form.lastName} onChange={e => setForm({ ...form, lastName: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
+                    <input type="text" autoComplete="family-name" style={inp} value={form.lastName} onChange={e => setForm({ ...form, lastName: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
                   </div>
                 </div>
               </StaggerItem>
               <StaggerItem>
                 <label style={lab}>Email address</label>
-                <input type="email" style={inp} value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
+                <input type="email" inputMode="email" autoComplete="email" style={inp} value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
               </StaggerItem>
               <StaggerItem>
                 <label style={lab}>Phone number</label>
-                <input type="tel" style={inp} value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
+                <input type="tel" inputMode="tel" autoComplete="tel" style={inp} value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
               </StaggerItem>
               <StaggerItem>
                 <label style={lab}>I am looking for</label>

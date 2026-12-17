@@ -45,6 +45,13 @@ export default function ValuationStrip() {
         <div className="vm-ken-burns" style={{ position: 'absolute', inset: '-6%' }}>
           <img
             src="https://images.unsplash.com/photo-1573424334948-83945a5b2fa0?w=2000&q=85"
+            srcSet="
+              https://images.unsplash.com/photo-1573424334948-83945a5b2fa0?w=800&q=80 800w,
+              https://images.unsplash.com/photo-1573424334948-83945a5b2fa0?w=1200&q=82 1200w,
+              https://images.unsplash.com/photo-1573424334948-83945a5b2fa0?w=1600&q=85 1600w,
+              https://images.unsplash.com/photo-1573424334948-83945a5b2fa0?w=2000&q=85 2000w
+            "
+            sizes="100vw"
             alt="London Docklands Riverside Waterfront View"
             loading="lazy"
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', opacity: 0.45 }}

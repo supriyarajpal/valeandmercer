@@ -162,6 +162,14 @@ html {
   /* Smooth the light/dark flip on the root surfaces. Individual sections
      that reference var(--surface) inherit this feel via their own bg. */
   transition: background-color 0.4s var(--ease-apple);
+  /* body alone had overflow-x:hidden. Per the CSSOM-View scrollingElement
+     algorithm, once body's overflow isn't 'visible' in both axes it stops
+     being eligible as the scrollingElement, so documentElement (this
+     element) takes over, and without its own overflow-x:hidden it was
+     still horizontally scrollable (e.g. decorative absolutely-positioned
+     glows with a negative inset on pages like /about). Matching the rule
+     here closes that off on whichever element ends up as the scroller. */
+  overflow-x: hidden;
 }
 
 body {
@@ -453,9 +461,15 @@ a { color: inherit; text-decoration: none; }
    min-height:auto (= its content height), which collapses the hero. */
 .vm-h-screen-dvh { min-height: 100vh; }
 .vm-h-90-dvh     { min-height: 90vh; }
+.vm-h-72-dvh     { min-height: 72vh; }
+.vm-h-70-dvh     { min-height: 70vh; }
+.vm-h-60-dvh     { min-height: 60vh; }
 @supports (min-height: 100dvh) {
   .vm-h-screen-dvh { min-height: 100dvh; }
   .vm-h-90-dvh     { min-height: 90dvh; }
+  .vm-h-72-dvh     { min-height: 72dvh; }
+  .vm-h-70-dvh     { min-height: 70dvh; }
+  .vm-h-60-dvh     { min-height: 60dvh; }
 }
 
 /* Same dvh-with-fallback pattern as above but for a fixed `height` (not
@@ -543,4 +557,33 @@ a { color: inherit; text-decoration: none; }
     height: 44px !important;
     line-height: 44px !important;
   }
+
+  /* Navbar + mobile menu: drop the blur entirely on mobile (perf + the
+     "no blur backdrops" rule) and raise the fill opacity so the bar/menu
+     still read cleanly over any hero photo without it. Desktop's frosted
+     glass (>=768px) is untouched. Write ONLY the standard `backdrop-filter`
+     here, see the "Liquid glass utilities" note above on why hand-writing
+     `-webkit-backdrop-filter` alongside it makes lightningcss drop both. */
+  .vm-navbar {
+    backdrop-filter: none !important;
+  }
+  .vm-navbar[data-scrolled='true'] {
+    background: rgba(31,27,22,0.94) !important;
+  }
+  .vm-mobile-menu {
+    backdrop-filter: none !important;
+    background: rgba(31,27,22,0.97) !important;
+  }
+
+  /* Gallery lightbox (components/DevelopmentLightbox.tsx): the desktop
+     padding formula clamps to a 56px/120px-wide horizontal gutter so the
+     prev/next arrows never sit on top of the photo, but on a narrow phone
+     viewport that min alone ate over a quarter of the screen each side,
+     shrinking the image to a small centred box with dead space all round.
+     Mobile arrows already float semi-transparently over the photo in most
+     lightboxes, so a much smaller gutter reads fine here too. */
+  .vm-lightbox-figure {
+    padding: 20px 14px !important;
+  }
 }
+/* touch 1797505859 */

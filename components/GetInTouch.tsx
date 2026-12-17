@@ -148,14 +148,14 @@ export default function GetInTouch() {
                     <div className="form-name-row">
                       <div>
                         <label style={lab}>First name</label>
-                        <input type="text" placeholder="James" style={inp} value={form.firstName}
+                        <input type="text" autoComplete="given-name" placeholder="James" style={inp} value={form.firstName}
                           onChange={e => setForm({ ...form, firstName: e.target.value })}
                           onFocus={e => focusOn(e.currentTarget)}
                           onBlur={e => focusOff(e.currentTarget)} />
                       </div>
                       <div>
                         <label style={lab}>Last name</label>
-                        <input type="text" placeholder="Sutton" style={inp} value={form.lastName}
+                        <input type="text" autoComplete="family-name" placeholder="Sutton" style={inp} value={form.lastName}
                           onChange={e => setForm({ ...form, lastName: e.target.value })}
                           onFocus={e => focusOn(e.currentTarget)}
                           onBlur={e => focusOff(e.currentTarget)} />

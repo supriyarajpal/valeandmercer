@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { Reveal, Stagger, StaggerItem } from '@/components/Reveal'
+import { useIsMobile } from '@/components/useDepthParallax'
 
 const principles = [
   { icon: '01', title: 'We listen first', body: 'Before we show you anything, we want to understand what you are actually looking for. Not just the number of bedrooms. What does your day-to-day look like? What matters most? We work from there.' },
@@ -15,9 +16,11 @@ const principles = [
 export default function AboutPage() {
   const heroRef = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
+  const isMobile = useIsMobile()
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%'])
   const bgScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.12])
+  const skipParallax = reduce || isMobile
 
   return (
     <>
@@ -25,9 +28,9 @@ export default function AboutPage() {
       <main>
         <section
           ref={heroRef}
+          className="vm-h-70-dvh"
           style={{
             background: '#34302B',
-            minHeight: '70vh',
             display: 'flex',
             alignItems: 'center',
             position: 'relative',
@@ -35,9 +38,16 @@ export default function AboutPage() {
             padding: '160px 20px 100px',
           }}
         >
-          <motion.div style={{ position: 'absolute', inset: '-5%', y: reduce ? 0 : bgY, scale: reduce ? 1 : bgScale }}>
+          <motion.div style={{ position: 'absolute', inset: '-5%', y: skipParallax ? 0 : bgY, scale: skipParallax ? 1 : bgScale }}>
             <img
               src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=2000&q=85"
+              srcSet="
+                https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80 800w,
+                https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=82 1200w,
+                https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=85 1600w,
+                https://images.unsplash.com/photo-1486325212027-8081e485255e?w=2000&q=85 2000w
+              "
+              sizes="100vw"
               alt="London townhouse street"
               loading="eager"
               fetchPriority="high"

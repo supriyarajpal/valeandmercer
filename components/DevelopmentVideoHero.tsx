@@ -32,7 +32,7 @@ export default function DevelopmentVideoHero({ src, title, poster }: { src: stri
   }
 
   return (
-    <section style={{ position: 'relative', width: '100%', minHeight: '72vh', overflow: 'hidden', background: '#28231C' }}>
+    <section className="vm-h-72-dvh" style={{ position: 'relative', width: '100%', overflow: 'hidden', background: '#28231C' }}>
       <video
         ref={videoRef}
         autoPlay

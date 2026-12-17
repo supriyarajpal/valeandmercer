@@ -1,5 +1,6 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { motion, type PanInfo } from 'framer-motion'
 import { getImageLabel } from '@/lib/imageLabels'
 
 // Full-screen gallery lightbox for the /buy development pages. Opened from the
@@ -109,9 +110,24 @@ export default function DevelopmentLightbox({
           The sides are just the overlay's own dark backdrop. */}
       {(() => {
         const roomLabel = getImageLabel(images[idx])
+        // Touch swipe left/right to navigate, mirrors the arrow buttons.
+        // Framer's drag is elastic (dragConstraints 0) so the image always
+        // snaps back to centre, the gesture only ever decides direction,
+        // it never leaves the photo visibly offset.
+        const onDragEnd = (_: unknown, info: PanInfo) => {
+          const SWIPE_DISTANCE = 60
+          const SWIPE_VELOCITY = 400
+          if (info.offset.x < -SWIPE_DISTANCE || info.velocity.x < -SWIPE_VELOCITY) next()
+          else if (info.offset.x > SWIPE_DISTANCE || info.velocity.x > SWIPE_VELOCITY) prev()
+        }
         return (
-          <figure
+          <motion.figure
+            className="vm-lightbox-figure"
             onClick={e => e.stopPropagation()}
+            drag={multi ? 'x' : false}
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.6}
+            onDragEnd={onDragEnd}
             style={{
               position: 'relative',
               margin: 0,
@@ -121,6 +137,12 @@ export default function DevelopmentLightbox({
               alignItems: 'center',
               justifyContent: 'center',
               padding: 'clamp(48px, 8vh, 96px) clamp(56px, 10vw, 120px)',
+              // pan-y (not the default `auto`) stops the browser's own
+              // horizontal swipe-to-navigate-back gesture from competing
+              // with the drag handler above; pinch-zoom is named
+              // explicitly so it stays available, `pan-y` alone would
+              // implicitly drop it.
+              touchAction: multi ? 'pan-y pinch-zoom' : 'auto',
             }}
           >
             <div style={{ position: 'relative', maxWidth: '100%', maxHeight: '100%', display: 'inline-flex' }}>
@@ -155,7 +177,7 @@ export default function DevelopmentLightbox({
                 </span>
               )}
             </div>
-          </figure>
+          </motion.figure>
         )
       })()}
 

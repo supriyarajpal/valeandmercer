@@ -105,9 +105,9 @@ export default function PropertyHeroCarousel(props: PropertyHeroCarouselProps) {
 
   return (
     <section
+      className="vm-h-72-dvh"
       style={{
         background: '#28231C',
-        minHeight: '72vh',
         position: 'relative',
         overflow: 'hidden',
         padding: '160px var(--gutter) 64px',
@@ -130,7 +130,18 @@ export default function PropertyHeroCarousel(props: PropertyHeroCarouselProps) {
               and uncropped, this is what the viewer actually reads.
           The frame-0 dim (0.7) and crossfade both live on the wrapper so
           the two layers always move together. */}
-      <div style={{ position: 'absolute', inset: 0 }}>
+      <motion.div
+        style={{ position: 'absolute', inset: 0 }}
+        drag={multi && galleryOpen ? 'x' : false}
+        dragConstraints={{ left: 0, right: 0 }}
+        dragElastic={0.6}
+        onDragEnd={(_, info) => {
+          const SWIPE_DISTANCE = 60
+          const SWIPE_VELOCITY = 400
+          if (info.offset.x < -SWIPE_DISTANCE || info.velocity.x < -SWIPE_VELOCITY) next()
+          else if (info.offset.x > SWIPE_DISTANCE || info.velocity.x > SWIPE_VELOCITY) prev()
+        }}
+      >
         {images.map((img, i) => {
           const isCurrent = i === idx
           return (
@@ -201,7 +212,7 @@ export default function PropertyHeroCarousel(props: PropertyHeroCarouselProps) {
             </div>
           )
         })}
-      </div>
+      </motion.div>
 
       {/* Scrim strategy:
             - Slide 0 (whether initial load or navigated back to it):

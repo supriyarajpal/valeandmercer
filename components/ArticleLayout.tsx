@@ -1,6 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { Reveal } from '@/components/Reveal'
+import { unsplashSrcSet } from '@/lib/responsiveImage'
 
 type Section = { h: string; p: string }
 
@@ -45,6 +46,8 @@ export default function ArticleLayout({ category, title, meta, image, imageAlt, 
           <div className="img-zoom" style={{ height: 440, overflow: 'hidden', marginBottom: 56, borderRadius: 'var(--radius-lg)' }}>
             <img
               src={image}
+              srcSet={unsplashSrcSet(image, [640, 1080, 1400])}
+              sizes="(min-width: 800px) 760px, 100vw"
               alt={imageAlt}
               loading="eager"
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}

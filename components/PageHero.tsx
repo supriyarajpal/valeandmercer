@@ -1,6 +1,8 @@
 'use client'
 import { useRef, type ReactNode } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
+import { useIsMobile } from '@/components/useDepthParallax'
+import { unsplashSrcSet } from '@/lib/responsiveImage'
 
 type PageHeroProps = {
   eyebrow: string
@@ -16,16 +18,20 @@ const ENTER_DELAY = 1.0
 export default function PageHero({ eyebrow, image, imageAlt, children, minHeight = '70vh' }: PageHeroProps) {
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
+  const isMobile = useIsMobile()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%'])
   const bgScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.12])
+  const skipParallax = reduce || isMobile
+  const srcSet = unsplashSrcSet(image)
 
   return (
     <section
       ref={ref}
+      className={minHeight === '70vh' ? 'vm-h-70-dvh' : undefined}
       style={{
         background: '#34302B',
-        minHeight,
+        minHeight: minHeight === '70vh' ? undefined : minHeight,
         display: 'flex',
         alignItems: 'center',
         position: 'relative',
@@ -33,9 +39,11 @@ export default function PageHero({ eyebrow, image, imageAlt, children, minHeight
         padding: '160px 20px 100px',
       }}
     >
-      <motion.div style={{ position: 'absolute', inset: '-5%', y: reduce ? 0 : bgY, scale: reduce ? 1 : bgScale }}>
+      <motion.div style={{ position: 'absolute', inset: '-5%', y: skipParallax ? 0 : bgY, scale: skipParallax ? 1 : bgScale }}>
         <img
           src={image}
+          srcSet={srcSet}
+          sizes={srcSet ? '100vw' : undefined}
           alt={imageAlt}
           loading="eager"
           fetchPriority="high"

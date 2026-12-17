@@ -206,17 +206,17 @@ export default function EnquiryForm({ variant, propertyTitle, propertySlug, head
           <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
             <div>
               <label style={lab}>Full name</label>
-              <input type="text" style={inp} value={form.name} onChange={e => set('name', e.target.value)} onFocus={onFocus} onBlur={onBlur} aria-invalid={!!errors.name} />
+              <input type="text" autoComplete="name" style={inp} value={form.name} onChange={e => set('name', e.target.value)} onFocus={onFocus} onBlur={onBlur} aria-invalid={!!errors.name} />
               {errors.name && <p role="alert" style={errorStyle}>{errors.name}</p>}
             </div>
             <div>
               <label style={lab}>Email address</label>
-              <input type="email" style={inp} value={form.email} onChange={e => set('email', e.target.value)} onFocus={onFocus} onBlur={onBlur} aria-invalid={!!errors.email} />
+              <input type="email" inputMode="email" autoComplete="email" style={inp} value={form.email} onChange={e => set('email', e.target.value)} onFocus={onFocus} onBlur={onBlur} aria-invalid={!!errors.email} />
               {errors.email && <p role="alert" style={errorStyle}>{errors.email}</p>}
             </div>
             <div>
               <label style={lab}>Phone number</label>
-              <input type="tel" style={inp} placeholder="07xxx xxx xxx" value={form.phone} onChange={e => set('phone', e.target.value)} onFocus={onFocus} onBlur={onBlur} aria-invalid={!!errors.phone} />
+              <input type="tel" inputMode="tel" autoComplete="tel" style={inp} placeholder="07xxx xxx xxx" value={form.phone} onChange={e => set('phone', e.target.value)} onFocus={onFocus} onBlur={onBlur} aria-invalid={!!errors.phone} />
               {errors.phone && <p role="alert" style={errorStyle}>{errors.phone}</p>}
             </div>
             <div>
