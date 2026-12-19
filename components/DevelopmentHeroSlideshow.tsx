@@ -82,26 +82,56 @@ export default function DevelopmentHeroSlideshow({
         )
       })}
 
-      {/* Two-sided overlay */}
+      {/* Two-sided overlay.
 
-      {/* Left overlay: Scrim + Street / City name */}
+          Desktop/tablet: street name sits bottom-left, pricing + Register
+          button bottom-right, each in its own absolutely-positioned block
+          over its own corner scrim. On mobile the two blocks would overlap
+          (the wide button runs across the street name), so the `vm-dvh-*`
+          classes collapse them into one left-aligned stacked column, name
+          then pricing then button, via a `@media (max-width: 767px)` block
+          in globals.css. The `.vm-dvh-cluster` wrapper is `display: contents`
+          at >=768px, so desktop layout is byte-identical. */}
+
+      {/* Corner scrims stay direct children so their positions are untouched. */}
       {titleLeft && (
-        <>
+        <div
+          aria-hidden
+          style={{
+            position: 'absolute',
+            left: 0,
+            bottom: 0,
+            width: 'min(64%, 620px)',
+            height: 'min(46%, 340px)',
+            zIndex: 2,
+            pointerEvents: 'none',
+            background:
+              'radial-gradient(115% 115% at 0% 100%, rgba(20,17,14,0.65) 0%, rgba(20,17,14,0.22) 40%, rgba(20,17,14,0) 70%)',
+          }}
+        />
+      )}
+      {pricingLines && pricingLines.length > 0 && (
+        <div
+          aria-hidden
+          style={{
+            position: 'absolute',
+            right: 0,
+            bottom: 0,
+            width: 'min(64%, 620px)',
+            height: 'min(46%, 340px)',
+            zIndex: 2,
+            pointerEvents: 'none',
+            background:
+              'radial-gradient(115% 115% at 100% 100%, rgba(20,17,14,0.65) 0%, rgba(20,17,14,0.22) 40%, rgba(20,17,14,0) 70%)',
+          }}
+        />
+      )}
+
+      <div className="vm-dvh-cluster">
+        {/* Left: Street / City name */}
+        {titleLeft && (
           <div
-            aria-hidden
-            style={{
-              position: 'absolute',
-              left: 0,
-              bottom: 0,
-              width: 'min(64%, 620px)',
-              height: 'min(46%, 340px)',
-              zIndex: 2,
-              pointerEvents: 'none',
-              background:
-                'radial-gradient(115% 115% at 0% 100%, rgba(20,17,14,0.65) 0%, rgba(20,17,14,0.22) 40%, rgba(20,17,14,0) 70%)',
-            }}
-          />
-          <div
+            className="vm-dvh-title"
             style={{
               position: 'absolute',
               left: 'clamp(20px, 4vw, 48px)',
@@ -126,27 +156,12 @@ export default function DevelopmentHeroSlideshow({
               {titleLeft}
             </span>
           </div>
-        </>
-      )}
+        )}
 
-      {/* Right overlay: Scrim + Pricing / Interest lines */}
-      {pricingLines && pricingLines.length > 0 && (
-        <>
+        {/* Right: Pricing / Interest lines + Register button */}
+        {pricingLines && pricingLines.length > 0 && (
           <div
-            aria-hidden
-            style={{
-              position: 'absolute',
-              right: 0,
-              bottom: 0,
-              width: 'min(64%, 620px)',
-              height: 'min(46%, 340px)',
-              zIndex: 2,
-              pointerEvents: 'none',
-              background:
-                'radial-gradient(115% 115% at 100% 100%, rgba(20,17,14,0.65) 0%, rgba(20,17,14,0.22) 40%, rgba(20,17,14,0) 70%)',
-            }}
-          />
-          <div
+            className="vm-dvh-pricing"
             style={{
               position: 'absolute',
               right: 'clamp(20px, 4vw, 48px)',
@@ -201,8 +216,8 @@ export default function DevelopmentHeroSlideshow({
               Register your interest <span aria-hidden>→</span>
             </button>
           </div>
-        </>
-      )}
+        )}
+      </div>
     </section>
   )
 }

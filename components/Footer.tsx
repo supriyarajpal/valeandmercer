@@ -215,7 +215,7 @@ export default function Footer() {
         </p>
         <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center' }}>
           {legalItems.map(item => (
-            <Link key={item.label} href={item.href} className="link-underline vm-footer-link" style={legalLinkStyle}>
+            <Link key={item.label} href={item.href} className="link-underline vm-footer-link vm-footer-legal" style={legalLinkStyle}>
               {item.label}
             </Link>
           ))}

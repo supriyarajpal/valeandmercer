@@ -147,7 +147,7 @@ function FeaturedCard({ property, image, large }: { property: Property; image: s
       className={`vm-feat-card card-lift${large ? ' vm-feat-lg' : ''}`}
       aria-label={`${property.title}, ${property.area}`}
     >
-      <img className="vm-feat-img" src={image} alt={altFor(image, `${property.title}, ${property.area}`)} loading="lazy" />
+      <img className="vm-feat-img" src={image} alt={altFor(image, `${property.title}, ${property.area}`)} loading="lazy" decoding="async" />
 
       {/* Minimal bottom-only scrim, just enough for the resting name to read,
           not the heavy double vignette used elsewhere. */}

@@ -82,21 +82,31 @@ export function Reveal({
   className,
 }: RevealProps) {
   const reduce = useReducedMotion()
-  const Comp = motion[as] as typeof motion.div
+  const Comp: React.ElementType = as
   const { ref, inView } = useInViewSafe<HTMLElement>(amount, once)
 
   if (reduce) {
-    const Static = as as keyof React.JSX.IntrinsicElements
-    return <Static style={style} className={className}>{children}</Static>
+    return <Comp style={style} className={className}>{children}</Comp>
   }
 
+  // Driven by a native CSS transition (opacity + transform) instead of a
+  // framer-motion animation. Same from/to, duration, delay and easing
+  // (cubic-bezier(0.22, 1, 0.36, 1)), so it looks identical, but the
+  // opacity/transform transition is composited off the main thread, so
+  // the dozen-plus reveals that enter the viewport together on the first
+  // scroll no longer mount framer-motion controllers and tick per frame
+  // on the main thread (the cause of the one-off first-scroll stutter).
+  // Reveal is a leaf reveal; Stagger/StaggerItem keep framer-motion because
+  // they rely on its parent/child orchestration.
   return (
     <Comp
       ref={ref as never}
-      initial={{ opacity: 0, y }}
-      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y }}
-      transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
-      style={style}
+      style={{
+        ...style,
+        opacity: inView ? 1 : 0,
+        transform: inView ? 'none' : `translateY(${y}px)`,
+        transition: `opacity ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, transform ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s`,
+      }}
       className={className}
     >
       {children}

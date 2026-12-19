@@ -53,6 +53,7 @@ export default function BlogPage() {
                       src={post.image}
                       alt={post.title}
                       loading="lazy"
+                      decoding="async"
                       style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.9s var(--ease-out-soft)', willChange: 'transform' }}
                     />
                   </div>

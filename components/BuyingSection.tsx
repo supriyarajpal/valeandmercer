@@ -54,6 +54,7 @@ export default function BuyingSection() {
               src="https://images.unsplash.com/photo-1448630360428-65456885c650?w=1400&q=85"
               alt="London street"
               loading="lazy"
+              decoding="async"
               style={{ width: '100%', height: '120%', objectFit: 'cover', objectPosition: 'center' }}
             />
           </motion.div>

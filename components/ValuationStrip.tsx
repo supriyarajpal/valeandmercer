@@ -54,6 +54,7 @@ export default function ValuationStrip() {
             sizes="100vw"
             alt="London Docklands Riverside Waterfront View"
             loading="lazy"
+            decoding="async"
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', opacity: 0.45 }}
           />
         </div>

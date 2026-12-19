@@ -157,6 +157,7 @@ export default function ListingTile({ href, image, imageAlt, images, badge, eyeb
                 src={src}
                 alt={altFor(src, isCover ? imageAlt : '')}
                 loading={isCover ? loading : 'eager'}
+                decoding="async"
                 aria-hidden={!isCover}
                 style={{
                   position: 'absolute',
