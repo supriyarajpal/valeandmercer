@@ -2,7 +2,6 @@
 import Link from 'next/link'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Stagger, StaggerItem, useInViewSafe } from '@/components/Reveal'
-import { LOGO_FALLBACKS } from '@/lib/logoFallbacks'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -140,7 +139,9 @@ export default function Footer() {
                     display-only; the CMP certificate links to its PDF. */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', marginBottom: 14 }}>
                   <img
-                    src={LOGO_FALLBACKS.certificate1}
+                    src="/images/accreditations/certificate1.png"
+                    width={1234}
+                    height={410}
                     alt="Certified and accredited by Propertymark"
                     style={{ height: 44, width: 'auto', display: 'block', borderRadius: 3 }}
                   />
@@ -153,7 +154,9 @@ export default function Footer() {
                     style={{ display: 'inline-flex' }}
                   >
                     <img
-                      src={LOGO_FALLBACKS.certificate3}
+                      src="/images/accreditations/certificate3.png"
+                      width={692}
+                      height={388}
                       alt="Propertymark Client Money Protection (CMP)"
                       style={{ height: 44, width: 'auto', display: 'block', borderRadius: 3 }}
                     />

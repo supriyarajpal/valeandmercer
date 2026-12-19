@@ -30,18 +30,17 @@ export default function CityHomes({ city, cards, devCount, showFilters }: { city
     const next = new Set(set); next.has(v) ? next.delete(v) : next.add(v); setFn(next)
   }
 
-  // The flat 1400px placeholder this used to carry was tuned for cities with
-  // a handful of developments. Cities with a dozen-plus (e.g. London) render
-  // far taller than that off-screen, so the real height could land several
-  // thousand px below the hint, this section's layout then snaps to its true
-  // size in one step as it nears the viewport, a visible pop mid-scroll.
-  // Scaling the hint with devCount (at a 2-up assumption, a middle ground
-  // between mobile's single column and desktop's multi-column grid) keeps
-  // the gap small in both cases without removing the content-visibility
-  // deferral itself.
-  const estimatedRows = Math.max(1, Math.ceil(devCount / 2))
+  // This grid is rendered normally (no `content-visibility: auto`). The
+  // deferral it used to carry made the browser report an *estimated* height
+  // (`contain-intrinsic-size`) for the off-screen grid until it scrolled into
+  // view, then snap to the true height, so the document height (and the
+  // scrollbar) grew shortly after load. An estimate can never match the real
+  // grid height exactly (it depends on card content, wrapping and image
+  // ratios), so the full height is reserved from first paint by just laying
+  // the grid out. No visual change; only the (invisible) render-skipping hint
+  // is dropped.
   return (
-    <section id="homes" style={{ background: 'transparent', padding: 'var(--section-y) var(--gutter)', contentVisibility: 'auto', containIntrinsicSize: `1px ${estimatedRows * 420}px` }}>
+    <section id="homes" style={{ background: 'transparent', padding: 'var(--section-y) var(--gutter)' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginBottom: 24 }}>
           <h2 style={{ fontFamily: 'var(--font-serif)', fontWeight: 300, fontSize: 'clamp(28px, 4vw, 48px)', color: 'var(--page-fg, var(--text))', margin: 0 }}>Homes in {city}</h2>

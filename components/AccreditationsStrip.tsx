@@ -1,7 +1,5 @@
 import { Reveal } from '@/components/Reveal'
 
-import { LOGO_FALLBACKS } from '@/lib/logoFallbacks'
-
 // Homepage trust strip. The same seven footer logos (accreditations,
 // Propertymark certificates and portal partners) reproduced as a seamless,
 // slow right-to-left marquee. All the treatment lives in globals.css (.acc-*):
@@ -36,28 +34,36 @@ const LOGO_ITEMS: React.ReactNode[] = [
   <img
     key="zoopla"
     className="acc-logo"
-    src={LOGO_FALLBACKS.zoopla}
+    src="/images/accreditations/zoopla.jpg"
+    width={800}
+    height={144}
     alt="Zoopla"
     style={{ height: 20, width: 'auto', display: 'block' }}
   />,
   <img
     key="otm"
     className="acc-logo"
-    src={LOGO_FALLBACKS.onthemarket}
+    src="/images/accreditations/onthemarket.jpg"
+    width={1600}
+    height={390}
     alt="OnTheMarket"
     style={{ height: 20, width: 'auto', display: 'block' }}
   />,
   <img
     key="cert1"
     className="acc-logo"
-    src={LOGO_FALLBACKS.certificate1}
+    src="/images/accreditations/certificate1.png"
+    width={1234}
+    height={410}
     alt="Certified and accredited by Propertymark"
     style={{ height: 36, width: 'auto', display: 'block' }}
   />,
   <img
     key="cert3"
     className="acc-logo"
-    src={LOGO_FALLBACKS.certificate3}
+    src="/images/accreditations/certificate3.png"
+    width={692}
+    height={388}
     alt="Propertymark Client Money Protection (CMP)"
     style={{ height: 36, width: 'auto', display: 'block' }}
   />,
