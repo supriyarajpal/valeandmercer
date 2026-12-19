@@ -36,11 +36,15 @@ declare module 'three' {
   export const CanvasTexture: any
   export const Vector2: any
   export const Vector3: any
+  export const Quaternion: any
+  export const Box3: any
   export const Color: any
   export const Fog: any
   export const QuadraticBezierCurve3: any
   export const CatmullRomCurve3: any
   export const AdditiveBlending: any
+  export const NormalBlending: any
+  export const ACESFilmicToneMapping: any
   export const MathUtils: any
 }
 declare module 'three/examples/jsm/postprocessing/UnrealBloomPass.js' {

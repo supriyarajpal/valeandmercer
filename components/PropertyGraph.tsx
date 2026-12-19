@@ -23,19 +23,38 @@ const GOLD = '#A0845C'
 const GOLD_BRIGHT = '#D8B37C'
 const SERIF = 'Cormorant Garamond, Georgia, serif'
 const BG_HEX = 0x251a11
-const NODE_COLOR: Record<string, string> = { root: '#F2E4C4', branch: GOLD_BRIGHT, city: '#C49E6B', property: GOLD }
+const ROOT_COLOR = '#F5E6C8'      // ivory-gold centre
+const LETTINGS_COLOR = '#9A7B4F'  // cooler umber gold, a distinct group
+const NODE_COLOR: Record<string, string> = { root: ROOT_COLOR, branch: GOLD_BRIGHT, city: GOLD_BRIGHT, property: GOLD }
 const NODE_RADIUS: Record<string, number> = { root: 9, branch: 5.6, city: 4, property: 2.3 }
-const LABEL_HEIGHT: Record<string, number> = { root: 7, branch: 6, city: 5, property: 3.4 }
+const LABEL_HEIGHT: Record<string, number> = { root: 8, branch: 6.6, city: 5.6, property: 3.7 }
+function nodeColor(node: GraphNode): string {
+  if (node.kind === 'property') return node.subtype === 'lettings' ? LETTINGS_COLOR : GOLD
+  return NODE_COLOR[node.kind] ?? GOLD
+}
 // Intro reveal time (seconds) by level; scaled by the chosen intro length.
 const REVEAL_AT: Record<string, number> = { root: 0, branch: 0.16, city: 0.32, property: 0.52 }
 
 type BedBucket = '1' | '2' | '3+'
 type Stage = 'live' | 'intro' | 'tour'
 
+interface TrackballLike {
+  target: THREE.Vector3
+  minDistance: number
+  maxDistance: number
+  rotateSpeed: number
+  zoomSpeed: number
+  panSpeed: number
+  staticMoving: boolean
+  dynamicDampingFactor: number
+  noRoll?: boolean
+  update: () => void
+}
 interface FGMethods {
-  controls: () => { autoRotate: boolean; autoRotateSpeed: number }
+  controls: () => TrackballLike
   scene: () => THREE.Scene
   camera: () => THREE.PerspectiveCamera
+  renderer: () => { toneMapping: number; toneMappingExposure: number }
   postProcessingComposer: () => { addPass: (p: unknown) => void } | undefined
   cameraPosition: (pos: { x: number; y: number; z: number }, lookAt?: { x: number; y: number; z: number }, ms?: number) => void
   zoomToFit: (ms?: number, px?: number) => void
@@ -128,6 +147,8 @@ export default function PropertyGraph({ data }: { data: GraphData }) {
   const clockRef = useRef(0)
   const introStartRef = useRef(0)
   const sceneReadyRef = useRef(false)
+  const flyingUntilRef = useRef(0)   // suppress idle auto-rotate during camera tweens
+  const lastInteractRef = useRef(0)  // last user camera interaction
 
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [hoverId, setHoverId] = useState<string | null>(null)
@@ -259,11 +280,60 @@ export default function PropertyGraph({ data }: { data: GraphData }) {
     else if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search)
   }, [selectedId])
 
-  /* --------- scene setup (bg, fog, glow, bloom) once ready --------- */
-  const applyControls = useCallback(() => {
-    const c = fgRef.current?.controls()
-    if (c) { c.autoRotate = autoRotate && !reduced && stageRef.current === 'live'; c.autoRotateSpeed = 0.42 }
-  }, [autoRotate, reduced])
+  /* --------- camera controller (trackball: free orbit + roll + dolly) --------- */
+  const configControls = useCallback(() => {
+    const c = fgRef.current?.controls(); if (!c) return
+    c.minDistance = 40; c.maxDistance = 650
+    c.rotateSpeed = 1.1; c.zoomSpeed = 1.1; c.panSpeed = 0.5
+    c.staticMoving = false; c.dynamicDampingFactor = 0.12
+    if ('noRoll' in c) c.noRoll = false
+  }, [])
+
+  // Centroid of the laid-out graph (the "centre of the graph", never a hub).
+  const graphCentre = useCallback(() => {
+    let x = 0, y = 0, z = 0, n = 0
+    for (const nd of graph.nodes as Array<{ x?: number; y?: number; z?: number }>) { if (nd.x != null) { x += nd.x; y += nd.y ?? 0; z += nd.z ?? 0; n++ } }
+    return n ? { x: x / n, y: y / n, z: z / n } : { x: 0, y: 0, z: 0 }
+  }, [graph])
+
+  // Low-level camera ops used by the on-screen pad (operate on the live camera
+  // + trackball target; free in all axes, with the controls' damping).
+  const cam = useMemo(() => ({
+    orbit(dAz: number, dPol: number) {
+      const fg = fgRef.current; if (!fg) return
+      const c = fg.camera(), ctr = fg.controls(), t = ctr.target
+      const offset = c.position.clone().sub(t)
+      const dir = offset.clone().normalize()
+      const right = dir.clone().cross(c.up).normalize()
+      const q = new THREE.Quaternion().setFromAxisAngle(c.up.clone().normalize(), dAz).multiply(new THREE.Quaternion().setFromAxisAngle(right, dPol))
+      offset.applyQuaternion(q); c.up.applyQuaternion(new THREE.Quaternion().setFromAxisAngle(right, dPol))
+      c.position.copy(t).add(offset); c.lookAt(t); ctr.update()
+      lastInteractRef.current = performance.now()
+    },
+    roll(d: number) {
+      const fg = fgRef.current; if (!fg) return
+      const c = fg.camera(), ctr = fg.controls()
+      const dir = ctr.target.clone().sub(c.position).normalize()
+      c.up.applyQuaternion(new THREE.Quaternion().setFromAxisAngle(dir, d)); c.lookAt(ctr.target); ctr.update()
+      lastInteractRef.current = performance.now()
+    },
+    dolly(factor: number) {
+      const fg = fgRef.current; if (!fg) return
+      const c = fg.camera(), ctr = fg.controls()
+      const offset = c.position.clone().sub(ctr.target)
+      const len = Math.max(ctr.minDistance || 40, Math.min(ctr.maxDistance || 650, offset.length() * factor))
+      offset.setLength(len); c.position.copy(ctr.target).add(offset); ctr.update()
+      lastInteractRef.current = performance.now()
+    },
+  }), [])
+
+  // Fit the whole graph with ~15% margin, looking at the graph centre.
+  const fitView = useCallback((ms = 900) => {
+    const fg = fgRef.current; if (!fg) return
+    flyingUntilRef.current = performance.now() + ms + 250
+    const pad = Math.round(Math.min(window.innerWidth, window.innerHeight) * 0.12)
+    fg.zoomToFit(ms, pad)
+  }, [])
 
   useEffect(() => {
     if (dims.w === 0 || sceneReadyRef.current) return
@@ -278,23 +348,28 @@ export default function PropertyGraph({ data }: { data: GraphData }) {
       const scene = fg.scene()
       scene.background = new THREE.Color(BG_HEX)
       scene.fog = new THREE.Fog(BG_HEX, 190, 620)
-      // Umber glow behind the centre (in-scene so it blooms + parallaxes).
-      const bg = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color: '#6B4E34', transparent: true, opacity: 0.0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }))
+      // Tone mapping compresses highlights so colours never clip to white.
+      try { const r = fg.renderer(); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05 } catch { /* keep default */ }
+      // Faint umber glow behind the centre (in-scene so it parallaxes). Kept low
+      // so it reads as depth, not as a flare.
+      const bg = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color: '#5A4128', transparent: true, opacity: 0.0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }))
       bg.scale.set(620, 620, 1); bg.position.set(0, 0, -60); scene.add(bg); bgGlowRef.current = bg
-      // Soft bloom on the gold nodes/links.
+      // Very soft bloom with a high luminance threshold: only the brightest
+      // things (the ivory centre, and a hovered/selected node) glow. Gold
+      // properties and cities stay below the threshold and do not bloom.
       try {
         const composer = fg.postProcessingComposer()
         if (composer) {
-          const strength = lowPower ? 0.5 : 0.85
-          const bloom = new UnrealBloomPass(new THREE.Vector2(dims.w, dims.h), strength, 0.7, 0.05)
+          const strength = lowPower ? 0.22 : 0.32
+          const bloom = new UnrealBloomPass(new THREE.Vector2(dims.w, dims.h), strength, 0.32, 0.82)
           composer.addPass(bloom)
           composer.addPass(new OutputPass())
           bloomRef.current = { strength }
         }
       } catch { /* bloom is optional; the additive glow sprites still read as glow */ }
-      applyControls()
+      configControls()
       if (stageRef.current === 'intro') startIntro()
-      else fg.zoomToFit(600, 80)
+      else fitView(700)
     }
     wait()
     return () => cancelAnimationFrame(raf)
@@ -313,21 +388,23 @@ export default function PropertyGraph({ data }: { data: GraphData }) {
   const nodeThreeObject = useCallback((node: GraphNode) => {
     const existing = nodeObjs.current.get(node.id); if (existing) return existing.group
     const group = new THREE.Group()
-    const r = NODE_RADIUS[node.kind] ?? 2.3, color = NODE_COLOR[node.kind] ?? GOLD
-    const sphere = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 16), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 1, fog: true }))
+    const r = NODE_RADIUS[node.kind] ?? 2.3, color = nodeColor(node)
+    const sphere = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 16), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 1, fog: true, toneMapped: true }))
     group.add(sphere)
     const obj: NodeObj = { group, sphere, kind: node.kind, dim: 1 }
+    // Thin halo ring on the centre / hubs / cities (gold, not bright enough to bloom).
     if (node.kind !== 'property') {
-      const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTexture(), color: GOLD_BRIGHT, transparent: true, opacity: 0.45, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }))
-      halo.scale.set(r * 3.1, r * 3.1, 1); group.add(halo); obj.halo = halo
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTexture(), color: GOLD_BRIGHT, transparent: true, opacity: 0.4, depthWrite: false, blending: THREE.NormalBlending, fog: false }))
+      halo.scale.set(r * 3.1, r * 3.1, 1); halo.renderOrder = 1; group.add(halo); obj.halo = halo
     }
-    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color: node.kind === 'root' ? '#F2E4C4' : GOLD_BRIGHT, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }))
-    glow.scale.set(r * 5, r * 5, 1); group.add(glow); obj.glow = glow
+    // Soft glow: only the centre, and (on demand) a hovered/selected node, glow.
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color: node.kind === 'root' ? ROOT_COLOR : GOLD_BRIGHT, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }))
+    glow.scale.set(r * 4, r * 4, 1); glow.renderOrder = 1; group.add(glow); obj.glow = glow
     // ripple (only animated when selected)
-    const ripple = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTexture(), color: GOLD_BRIGHT, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }))
-    ripple.scale.set(r * 3, r * 3, 1); group.add(ripple); obj.ripple = ripple
+    const ripple = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTexture(), color: GOLD_BRIGHT, transparent: true, opacity: 0, depthWrite: false, blending: THREE.NormalBlending, fog: false }))
+    ripple.scale.set(r * 3, r * 3, 1); ripple.renderOrder = 2; group.add(ripple); obj.ripple = ripple
     const { sprite, redraw } = makeLabelSprite(node.name, node.kind)
-    sprite.position.set(0, r + (LABEL_HEIGHT[node.kind] ?? 3.4) * 0.72, 0); group.add(sprite); obj.label = sprite; obj.redrawLabel = redraw
+    sprite.position.set(0, r + (LABEL_HEIGHT[node.kind] ?? 3.4) * 0.72, 0); sprite.renderOrder = 30; group.add(sprite); obj.label = sprite; obj.redrawLabel = redraw
     nodeObjs.current.set(node.id, obj)
     return group
   }, [])
@@ -442,7 +519,8 @@ export default function PropertyGraph({ data }: { data: GraphData }) {
       const t = clockRef.current
       const cam = fgRef.current?.camera(); if (!cam) return
       if (starfieldRef.current && particlesRef.current) starfieldRef.current.rotation.y += 0.00022
-      if (bgGlowRef.current) { const m = bgGlowRef.current.material as THREE.SpriteMaterial; m.opacity += ((reducedRef.current ? 0.42 : 0.4 + 0.08 * Math.sin(t * 0.5)) - m.opacity) * 0.05 }
+      if (bgGlowRef.current) { const m = bgGlowRef.current.material as THREE.SpriteMaterial; m.opacity += (0.2 - m.opacity) * 0.05 }
+      const pulse = reducedRef.current ? 0 : Math.sin(t * 1.0)
 
       const hid = hoverRef.current, sid = selectRef.current, focus = hid ?? sid
       const stg = stageRef.current
@@ -462,17 +540,25 @@ export default function PropertyGraph({ data }: { data: GraphData }) {
         const target = base * reveal
         o.dim += (target - o.dim) * (inIntro ? 0.1 : 0.15)
         ;(o.sphere.material as THREE.MeshBasicMaterial).opacity = o.dim
-        o.sphere.scale.setScalar(inIntro ? 0.4 + 0.6 * reveal : 1)
-        if (o.halo) (o.halo.material as THREE.SpriteMaterial).opacity = 0.42 * o.dim
+        // Subtle centre pulse: scale only, no brightness flare.
+        const rootPulse = o.kind === 'root' && !inIntro ? 1 + pulse * 0.035 : 1
+        o.sphere.scale.setScalar((inIntro ? 0.4 + 0.6 * reveal : 1) * rootPulse)
+        if (o.halo) {
+          const hm = o.halo.material as THREE.SpriteMaterial
+          hm.opacity = 0.4 * o.dim
+          const hb = (NODE_RADIUS[o.kind] ?? 2.3) * 3.1
+          o.halo.scale.setScalar(o.kind === 'root' ? hb * (1 + pulse * 0.08) : hb)
+        }
 
         o.group.getWorldPosition(vec)
         const dist = cam.position.distanceTo(vec)
 
         if (o.glow) {
           const gm = o.glow.material as THREE.SpriteMaterial
-          if (o.kind === 'root') gm.opacity = (reducedRef.current ? 0.5 : 0.42 + 0.22 * Math.sin(t * 1.1)) * Math.max(o.dim, inIntro ? reveal : 0)
-          else if (o.kind === 'property') { const on = id === hid || id === sid; gm.opacity += ((on ? 0.7 : 0) - gm.opacity) * 0.2 }
-          else gm.opacity = 0.12 * o.dim
+          // Only the centre (constant, no flare) and a hovered/selected node glow.
+          if (o.kind === 'root') gm.opacity = 0.3 * Math.max(o.dim, inIntro ? reveal : 0)
+          else if (o.kind === 'property') { const on = id === hid || id === sid; gm.opacity += ((on ? 0.55 : 0) - gm.opacity) * 0.2 }
+          else { const on = id === hid || id === sid; gm.opacity += ((on ? 0.5 : 0) - gm.opacity) * 0.2 }
         }
         // ripple on the selected node
         if (o.ripple) {
@@ -489,8 +575,8 @@ export default function PropertyGraph({ data }: { data: GraphData }) {
           const close = dist < 150
           let show = labelsEnabled && isActive
           if (o.kind === 'property') show = labelsEnabled && isActive && (id === hid || id === sid || (focus ? !!neighbors.get(focus)?.has(id) : false) || close)
-          const distFade = THREE.MathUtils.clamp(1 - (dist - 120) / 480, 0, 1)
-          const targetOp = show ? distFade * Math.max(o.dim, 0.25) : 0
+          const distFade = THREE.MathUtils.clamp(1 - (dist - 260) / 760, 0.1, 1)
+          const targetOp = show ? distFade * Math.max(o.dim, 0.35) : 0
           lm.opacity += (targetOp - lm.opacity) * 0.2
           o.label.visible = lm.opacity > 0.02
         }
@@ -565,7 +651,7 @@ export default function PropertyGraph({ data }: { data: GraphData }) {
       <div aria-hidden className="vm-g-vignette" />
 
       {/* wordmark + hint */}
-      <div style={{ position: 'absolute', top: 'clamp(16px,3vw,26px)', left: 'clamp(16px,4vw,34px)', zIndex: 6, pointerEvents: 'none', opacity: overlayActive ? 0 : 1, transition: 'opacity 0.8s cubic-bezier(0.22,1,0.36,1)' }}>
+      <div style={{ position: 'absolute', top: 'clamp(24px,3vw,30px)', left: 'clamp(24px,4vw,36px)', zIndex: 6, pointerEvents: 'none', opacity: overlayActive ? 0 : 1, transition: 'opacity 0.8s cubic-bezier(0.22,1,0.36,1)' }}>
         <div style={{ fontFamily: 'var(--font-serif)', fontWeight: 300, fontSize: 'clamp(18px,2.3vw,25px)', letterSpacing: '0.02em', color: IVORY }}>Vale <span style={{ color: GOLD_BRIGHT, fontStyle: 'italic' }}>&amp;</span> Mercer</div>
         <div style={{ fontSize: 10, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(245,240,232,0.5)', marginTop: 6 }}>Portfolio map</div>
         <div className="vm-g-hint" style={{ opacity: interacted ? 0 : 1 }}>Drag to orbit, scroll or pinch to zoom, tap a node to open it.</div>
@@ -578,7 +664,7 @@ export default function PropertyGraph({ data }: { data: GraphData }) {
 
       {/* legend */}
       <div className="vm-g-legend" aria-hidden style={{ opacity: overlayActive ? 0 : 1, transition: 'opacity 0.8s cubic-bezier(0.22,1,0.36,1)' }}>
-        {[['#F2E4C4', 'Centre'], ['#C49E6B', 'City'], ['#A0845C', 'Property'], [GOLD_BRIGHT, 'Lettings']].map(([c, l]) => (
+        {[[ROOT_COLOR, 'Centre'], [GOLD_BRIGHT, 'City'], [GOLD, 'Property'], [LETTINGS_COLOR, 'Lettings']].map(([c, l]) => (
           <span key={l} style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}><span style={{ width: 9, height: 9, borderRadius: '50%', background: c as string, boxShadow: `0 0 8px ${c}` }} />{l}</span>
         ))}
       </div>
@@ -842,7 +928,7 @@ const CSS = `
 .vm-g-grain { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0.05; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); background-repeat: repeat; }
 .vm-g-vignette { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(120% 120% at 50% 45%, rgba(0,0,0,0) 54%, rgba(16,11,7,0.6) 100%); }
 .vm-g-hint { font-size: 11px; letter-spacing: 0.06em; color: rgba(245,240,232,0.42); margin-top: 10px; max-width: 240px; line-height: 1.6; transition: opacity 1.1s cubic-bezier(0.22,1,0.36,1); }
-.vm-g-legend { position: absolute; left: clamp(14px,4vw,34px); bottom: clamp(14px,3vw,26px); z-index: 6; display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; letter-spacing: 0.04em; color: rgba(245,240,232,0.62); pointer-events: none; }
+.vm-g-legend { position: absolute; left: 50%; transform: translateX(-50%); bottom: max(24px, env(safe-area-inset-bottom)); z-index: 6; display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 48px); font-size: 11px; letter-spacing: 0.04em; color: rgba(245,240,232,0.68); pointer-events: none; }
 
 /* controls */
 .vm-g-controls { position: absolute; top: clamp(14px,3vw,24px); right: clamp(14px,3vw,24px); z-index: 7; width: 248px; max-width: calc(100vw - 28px); color: #F5F0E8; font-family: var(--font-sans); }
