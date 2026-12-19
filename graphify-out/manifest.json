@@ -1,0 +1,668 @@
+{
+  "content/city-pages/birmingham.json": {
+    "mtime": 1795132213.0013552,
+    "seen": 1797448826.9175858,
+    "ast_hash": "c73fb4b2397be3b22b6f41c0b3d1db3a",
+    "semantic_hash": "c73fb4b2397be3b22b6f41c0b3d1db3a"
+  },
+  "content/city-pages/derby.json": {
+    "mtime": 1796080835.635256,
+    "seen": 1797448826.917588,
+    "ast_hash": "b0cd15da27b79815c5a49b2f62957a7e",
+    "semantic_hash": "b0cd15da27b79815c5a49b2f62957a7e"
+  },
+  "content/city-pages/leeds.json": {
+    "mtime": 1796080835.6353436,
+    "seen": 1797448826.917588,
+    "ast_hash": "df4e7fd433124a27158c93a1605b1f72",
+    "semantic_hash": "df4e7fd433124a27158c93a1605b1f72"
+  },
+  "content/city-pages/london.json": {
+    "mtime": 1796154481.285138,
+    "seen": 1797448826.917589,
+    "ast_hash": "cdfbd93296bea6a6d1cc6f5bc8fb29ce",
+    "semantic_hash": "cdfbd93296bea6a6d1cc6f5bc8fb29ce"
+  },
+  "content/city-pages/manchester.json": {
+    "mtime": 1795132213.0015922,
+    "seen": 1797448826.917589,
+    "ast_hash": "d583e52d43fe0d6782b442e0c0b2b005",
+    "semantic_hash": "d583e52d43fe0d6782b442e0c0b2b005"
+  },
+  "content/city-pages/nottingham.json": {
+    "mtime": 1796080835.6354809,
+    "seen": 1797448826.91759,
+    "ast_hash": "7eee34a59aa3e4e53f044fb5028919f7",
+    "semantic_hash": "7eee34a59aa3e4e53f044fb5028919f7"
+  },
+  "content/city-pages/york.json": {
+    "mtime": 1796080835.635649,
+    "seen": 1797448826.917591,
+    "ast_hash": "017dc56678ab341d6c322f0a1f0e7a83",
+    "semantic_hash": "017dc56678ab341d6c322f0a1f0e7a83"
+  },
+  "content/properties/31-castleward-blvd-derby/data.json": {
+    "mtime": 1797362375.6494865,
+    "seen": 1797448826.917592,
+    "ast_hash": "4486bf7c361f01fc5e6ee00d589c8ccc",
+    "semantic_hash": "4486bf7c361f01fc5e6ee00d589c8ccc"
+  },
+  "content/properties/42-44-steelhouse-lane-birmingham/data.json": {
+    "mtime": 1797362375.6548285,
+    "seen": 1797448826.917593,
+    "ast_hash": "474942d6e67140bdf1c1c93e123315d3",
+    "semantic_hash": "474942d6e67140bdf1c1c93e123315d3"
+  },
+  "content/properties/5-steelhouse-ln-birmingham/data.json": {
+    "mtime": 1797362375.6424072,
+    "seen": 1797448826.917593,
+    "ast_hash": "131ea1672c720956805eef06cb6c045d",
+    "semantic_hash": "131ea1672c720956805eef06cb6c045d"
+  },
+  "content/properties/56-60-london-road-staines/data.json": {
+    "mtime": 1797362375.6325538,
+    "seen": 1797448826.9175942,
+    "ast_hash": "4b815d188266a32108530f20ff3c4bc2",
+    "semantic_hash": "4b815d188266a32108530f20ff3c4bc2"
+  },
+  "content/properties/burton-on-trent/data.json": {
+    "mtime": 1797362375.6374412,
+    "seen": 1797448826.9175942,
+    "ast_hash": "4bdd12fcf15766f0a8bebcd342c16fb6",
+    "semantic_hash": "4bdd12fcf15766f0a8bebcd342c16fb6"
+  },
+  "content/properties/centenary-square-birmingham/data.json": {
+    "mtime": 1797362375.6352046,
+    "seen": 1797448826.9175942,
+    "ast_hash": "fa43b24340f76171814009798d52964b",
+    "semantic_hash": "fa43b24340f76171814009798d52964b"
+  },
+  "content/properties/claremont-road-london/data.json": {
+    "mtime": 1797362375.6366854,
+    "seen": 1797448826.917595,
+    "ast_hash": "9f37b2edd3e1932845e6fe15928d5c7c",
+    "semantic_hash": "9f37b2edd3e1932845e6fe15928d5c7c"
+  },
+  "content/properties/cuba-street-london/data.json": {
+    "mtime": 1797362375.6411588,
+    "seen": 1797448826.917595,
+    "ast_hash": "9c37a7df41c54e9ea9fe11f2fdc5c34c",
+    "semantic_hash": "9c37a7df41c54e9ea9fe11f2fdc5c34c"
+  },
+  "content/properties/dutton-street-manchester/data.json": {
+    "mtime": 1797362869.3154967,
+    "seen": 1797448826.9175959,
+    "ast_hash": "a5ac8bb5abdbea127d716d53f83e27bf",
+    "semantic_hash": "a5ac8bb5abdbea127d716d53f83e27bf"
+  },
+  "content/properties/goulden-street-manchester/data.json": {
+    "mtime": 1797362375.6430357,
+    "seen": 1797448826.9175959,
+    "ast_hash": "6885fd84415270f6fdbcd447638bf585",
+    "semantic_hash": "6885fd84415270f6fdbcd447638bf585"
+  },
+  "content/properties/great-ducie-street-manchester/data.json": {
+    "mtime": 1797362375.6526346,
+    "seen": 1797448826.9175959,
+    "ast_hash": "bc45e3050f6a1a5fb3891c934b5c747f",
+    "semantic_hash": "bc45e3050f6a1a5fb3891c934b5c747f"
+  },
+  "content/properties/high-street-brentford/data.json": {
+    "mtime": 1797362375.6453362,
+    "seen": 1797448826.9175968,
+    "ast_hash": "00e818c2c61160134c7252387786783c",
+    "semantic_hash": "00e818c2c61160134c7252387786783c"
+  },
+  "content/properties/kensington-high-street-london/data.json": {
+    "mtime": 1797362375.6464498,
+    "seen": 1797448826.9175968,
+    "ast_hash": "cdbe5b2969b54208389a0046ed78a188",
+    "semantic_hash": "cdbe5b2969b54208389a0046ed78a188"
+  },
+  "content/properties/lampton-road-hounslow/data.json": {
+    "mtime": 1797362375.647148,
+    "seen": 1797448826.9175968,
+    "ast_hash": "bd2a15a77be6dfeb6f100de076e1483b",
+    "semantic_hash": "bd2a15a77be6dfeb6f100de076e1483b"
+  },
+  "content/properties/leeds/data.json": {
+    "mtime": 1797362375.6340652,
+    "seen": 1797448826.917598,
+    "ast_hash": "37591c2432773f372ec79d69628e072d",
+    "semantic_hash": "37591c2432773f372ec79d69628e072d"
+  },
+  "content/properties/london-road-staines/data.json": {
+    "mtime": 1797362375.6476374,
+    "seen": 1797448826.917598,
+    "ast_hash": "fb329de1777231b3d3efa2ed882f64b1",
+    "semantic_hash": "fb329de1777231b3d3efa2ed882f64b1"
+  },
+  "content/properties/melton-road-nottingham/data.json": {
+    "mtime": 1797362375.6483827,
+    "seen": 1797448826.917599,
+    "ast_hash": "792b7aaceb1d89474c3bdb3d291ec48b",
+    "semantic_hash": "792b7aaceb1d89474c3bdb3d291ec48b"
+  },
+  "content/properties/mill-street-york/data.json": {
+    "mtime": 1797362375.6574008,
+    "seen": 1797448826.917599,
+    "ast_hash": "07e9437514d49ef816a50cc2dff4d06c",
+    "semantic_hash": "07e9437514d49ef816a50cc2dff4d06c"
+  },
+  "content/properties/nottingham/data.json": {
+    "mtime": 1797362375.64412,
+    "seen": 1797448826.917599,
+    "ast_hash": "dea704e3950a372311ce5d729535b90b",
+    "semantic_hash": "dea704e3950a372311ce5d729535b90b"
+  },
+  "content/properties/old-kent-road-london/data.json": {
+    "mtime": 1797362375.6509705,
+    "seen": 1797448826.9176,
+    "ast_hash": "8284bef3af9d1b96356b252d7cb760bd",
+    "semantic_hash": "8284bef3af9d1b96356b252d7cb760bd"
+  },
+  "content/properties/orchard-place-canning-town/data.json": {
+    "mtime": 1797362375.6538126,
+    "seen": 1797448826.9176,
+    "ast_hash": "07cfe644c06ca39074f643b410d2a376",
+    "semantic_hash": "07cfe644c06ca39074f643b410d2a376"
+  },
+  "content/properties/royal-crest-avenue-royal-wharf/data.json": {
+    "mtime": 1797362375.6562781,
+    "seen": 1797448826.9176,
+    "ast_hash": "b1c92d3ec449d55016a9b768010da12d",
+    "semantic_hash": "b1c92d3ec449d55016a9b768010da12d"
+  },
+  "content/properties/st-johns-hill-london/data.json": {
+    "mtime": 1797362375.656751,
+    "seen": 1797448826.917601,
+    "ast_hash": "0bb7e39f5eaac90ee4c4a212cb6d7fd5",
+    "semantic_hash": "0bb7e39f5eaac90ee4c4a212cb6d7fd5"
+  },
+  "content/properties/store-street-manchester/data.json": {
+    "mtime": 1797362375.6542616,
+    "seen": 1797448826.917601,
+    "ast_hash": "4f3f633e12148026136951f293899674",
+    "semantic_hash": "4f3f633e12148026136951f293899674"
+  },
+  "content/properties/viaduct-gardens-battersea/data.json": {
+    "mtime": 1797362375.6587353,
+    "seen": 1797448826.917602,
+    "ast_hash": "7a6ad268b02f3a8dee03bdcf4b6e0c3d",
+    "semantic_hash": "7a6ad268b02f3a8dee03bdcf4b6e0c3d"
+  },
+  "content/properties/western-gateway-london/data.json": {
+    "mtime": 1797362375.6610174,
+    "seen": 1797448826.917602,
+    "ast_hash": "7e5bfdc541a9ae591b4ab70925db93b6",
+    "semantic_hash": "7e5bfdc541a9ae591b4ab70925db93b6"
+  },
+  "content/properties/york-road-london/data.json": {
+    "mtime": 1797362375.661332,
+    "seen": 1797448826.917602,
+    "ast_hash": "a1bf65c3b995af4a86526973f4eda833",
+    "semantic_hash": "a1bf65c3b995af4a86526973f4eda833"
+  },
+  "content/_generated/gaps.md": {
+    "mtime": 1795132213.0021687,
+    "seen": 1797448826.917603,
+    "ast_hash": "7256b3e624481a752afcb636aca55612",
+    "semantic_hash": "7256b3e624481a752afcb636aca55612"
+  },
+  "content/blog-drafts/e14-docklands-buyer-guide.md": {
+    "mtime": 1790975893.3638673,
+    "seen": 1797448826.917603,
+    "ast_hash": "bcaba3accc23c0e69eff840bdb24af6d",
+    "semantic_hash": "bcaba3accc23c0e69eff840bdb24af6d"
+  },
+  "content/blog-drafts/renting-east-london-landlord-guide.md": {
+    "mtime": 1790975893.3640814,
+    "seen": 1797448826.9176042,
+    "ast_hash": "1eaf703887743a2e9a1e9a2ee58a491b",
+    "semantic_hash": "1eaf703887743a2e9a1e9a2ee58a491b"
+  },
+  "content/properties/31-castleward-blvd-derby/extracted-images/contact-sheet.html": {
+    "mtime": 1789071044.3621306,
+    "seen": 1797448826.9176042,
+    "ast_hash": "5429dd60c120c30ef50064d52325a7e8",
+    "semantic_hash": "5429dd60c120c30ef50064d52325a7e8"
+  },
+  "content/properties/31-castleward-blvd-derby/image-selects.txt": {
+    "mtime": 1796249898.180635,
+    "seen": 1797448826.9176042,
+    "ast_hash": "57e5fed590c13b98ad761724ef8ddfa6",
+    "semantic_hash": "57e5fed590c13b98ad761724ef8ddfa6"
+  },
+  "content/properties/42-44-steelhouse-lane-birmingham/extracted-images/contact-sheet.html": {
+    "mtime": 1789071044.3168406,
+    "seen": 1797448826.9176052,
+    "ast_hash": "689d140e9c0cce9dd972e3a1f0236ea2",
+    "semantic_hash": "689d140e9c0cce9dd972e3a1f0236ea2"
+  },
+  "content/properties/42-44-steelhouse-lane-birmingham/image-selects.txt": {
+    "mtime": 1789071044.3085341,
+    "seen": 1797448826.9176052,
+    "ast_hash": "1b1be30e3d41da44b7b9de3add85bb0f",
+    "semantic_hash": "1b1be30e3d41da44b7b9de3add85bb0f"
+  },
+  "content/properties/5-steelhouse-ln-birmingham/extracted-images/contact-sheet.html": {
+    "mtime": 1789071044.1975057,
+    "seen": 1797448826.9176052,
+    "ast_hash": "5c39443d7cbe333df87fa0a193159e23",
+    "semantic_hash": "5c39443d7cbe333df87fa0a193159e23"
+  },
+  "content/properties/5-steelhouse-ln-birmingham/image-selects.txt": {
+    "mtime": 1796249898.181061,
+    "seen": 1797448826.9176059,
+    "ast_hash": "930edbfbe76ed61cd5a9ce4facb5be22",
+    "semantic_hash": "930edbfbe76ed61cd5a9ce4facb5be22"
+  },
+  "content/properties/56-60-london-road-staines/INGEST-NOTES.md": {
+    "mtime": 1796080835.63578,
+    "seen": 1797448826.9176059,
+    "ast_hash": "33bd3116d805dbbf7122b5cae5592a56",
+    "semantic_hash": "33bd3116d805dbbf7122b5cae5592a56"
+  },
+  "content/properties/burton-on-trent/extracted-images/contact-sheet.html": {
+    "mtime": 1789071044.2609074,
+    "seen": 1797448826.9176068,
+    "ast_hash": "656689ff8e5889781eaafa76372823de",
+    "semantic_hash": "656689ff8e5889781eaafa76372823de"
+  },
+  "content/properties/centenary-square-birmingham/INGEST-NOTES.md": {
+    "mtime": 1796080835.6360686,
+    "seen": 1797448826.9176068,
+    "ast_hash": "5d47de69e0b0074f20ac16ea03cddd6f",
+    "semantic_hash": "5d47de69e0b0074f20ac16ea03cddd6f"
+  },
+  "content/properties/centenary-square-birmingham/extracted-images/contact-sheet.html": {
+    "mtime": 1796078319.0180984,
+    "seen": 1797448826.9176068,
+    "ast_hash": "169b0d30f81a7f716d096cbf4f320473",
+    "semantic_hash": "169b0d30f81a7f716d096cbf4f320473"
+  },
+  "content/properties/centenary-square-birmingham/image-selects.txt": {
+    "mtime": 1797362375.6356218,
+    "seen": 1797448826.917608,
+    "ast_hash": "6860fb0892b517cbfec762b1b8503185",
+    "semantic_hash": "6860fb0892b517cbfec762b1b8503185"
+  },
+  "content/properties/claremont-road-london/INGEST-NOTES.md": {
+    "mtime": 1796080835.636412,
+    "seen": 1797448826.917608,
+    "ast_hash": "9561ceaab15d96729024963dad591d65",
+    "semantic_hash": "9561ceaab15d96729024963dad591d65"
+  },
+  "content/properties/claremont-road-london/extracted-images/contact-sheet.html": {
+    "mtime": 1796073574.8544543,
+    "seen": 1797448826.917609,
+    "ast_hash": "c40218e130ee6ca4c47ec9274aad8b81",
+    "semantic_hash": "c40218e130ee6ca4c47ec9274aad8b81"
+  },
+  "content/properties/cuba-street-london/INGEST-NOTES.md": {
+    "mtime": 1794050642.7401445,
+    "seen": 1797448826.917609,
+    "ast_hash": "687999db0f97c17265ab5ec3f08c1e01",
+    "semantic_hash": "687999db0f97c17265ab5ec3f08c1e01"
+  },
+  "content/properties/cuba-street-london/extracted-images/contact-sheet.html": {
+    "mtime": 1794053302.3858163,
+    "seen": 1797448826.917609,
+    "ast_hash": "99854b429cc3a1f388790bf51c2a7b62",
+    "semantic_hash": "99854b429cc3a1f388790bf51c2a7b62"
+  },
+  "content/properties/cuba-street-london/image-selects.txt": {
+    "mtime": 1797362375.6413832,
+    "seen": 1797448826.91761,
+    "ast_hash": "e335e7afe2ce6c6f9eed6fd6bc8e524f",
+    "semantic_hash": "e335e7afe2ce6c6f9eed6fd6bc8e524f"
+  },
+  "content/properties/dutton-street-manchester/content-refresh.md": {
+    "mtime": 1795132213.0025024,
+    "seen": 1797448826.91761,
+    "ast_hash": "7404ef69fe10f4aa236c4e5ae6c46fcd",
+    "semantic_hash": "7404ef69fe10f4aa236c4e5ae6c46fcd"
+  },
+  "content/properties/dutton-street-manchester/image-selects.txt": {
+    "mtime": 1796249898.18326,
+    "seen": 1797448826.91761,
+    "ast_hash": "b4ea8c70ee9b57879eb78653bd031d0b",
+    "semantic_hash": "b4ea8c70ee9b57879eb78653bd031d0b"
+  },
+  "content/properties/goulden-street-manchester/INGEST-NOTES.md": {
+    "mtime": 1796080835.6367524,
+    "seen": 1797448826.9176111,
+    "ast_hash": "6d0b513a4bcfc0eb874166fefe42a975",
+    "semantic_hash": "6d0b513a4bcfc0eb874166fefe42a975"
+  },
+  "content/properties/goulden-street-manchester/image-selects.txt": {
+    "mtime": 1797362375.643213,
+    "seen": 1797448826.9176111,
+    "ast_hash": "ad83ef27b6e61ab9e819bb3cd251a5e9",
+    "semantic_hash": "ad83ef27b6e61ab9e819bb3cd251a5e9"
+  },
+  "content/properties/great-ducie-street-manchester/extracted-images/contact-sheet.html": {
+    "mtime": 1789071044.2402656,
+    "seen": 1797448826.9176111,
+    "ast_hash": "4a8e060398a0703c5817f2e041ec6435",
+    "semantic_hash": "4a8e060398a0703c5817f2e041ec6435"
+  },
+  "content/properties/great-ducie-street-manchester/image-selects.txt": {
+    "mtime": 1797362375.6532304,
+    "seen": 1797448826.917612,
+    "ast_hash": "f34643b1f70d2a73de712f6e4296a383",
+    "semantic_hash": "f34643b1f70d2a73de712f6e4296a383"
+  },
+  "content/properties/high-street-brentford/INGEST-NOTES.md": {
+    "mtime": 1796151586.7652383,
+    "seen": 1797448826.917612,
+    "ast_hash": "5a05974fd1dbe3285c205171f330d144",
+    "semantic_hash": "5a05974fd1dbe3285c205171f330d144"
+  },
+  "content/properties/high-street-brentford/image-selects.txt": {
+    "mtime": 1797362375.645473,
+    "seen": 1797448826.917613,
+    "ast_hash": "af993e37be67556aa8cdd15f76c60b4a",
+    "semantic_hash": "af993e37be67556aa8cdd15f76c60b4a"
+  },
+  "content/properties/kensington-high-street-london/INGEST-NOTES.md": {
+    "mtime": 1796080835.6370893,
+    "seen": 1797448826.917613,
+    "ast_hash": "ee0e580d43e587c2c8a52fbf8f5d6186",
+    "semantic_hash": "ee0e580d43e587c2c8a52fbf8f5d6186"
+  },
+  "content/properties/kensington-high-street-london/extracted-images/contact-sheet.html": {
+    "mtime": 1796075038.7029927,
+    "seen": 1797448826.917613,
+    "ast_hash": "c21f83c5d3ce75df864c2bb787e583f2",
+    "semantic_hash": "c21f83c5d3ce75df864c2bb787e583f2"
+  },
+  "content/properties/kensington-high-street-london/image-selects.txt": {
+    "mtime": 1797362375.6466484,
+    "seen": 1797448826.917614,
+    "ast_hash": "4380a632bfa9dd183476cb2a7828328b",
+    "semantic_hash": "4380a632bfa9dd183476cb2a7828328b"
+  },
+  "content/properties/lampton-road-hounslow/INGEST-NOTES.md": {
+    "mtime": 1796080835.6375241,
+    "seen": 1797448826.917614,
+    "ast_hash": "c65cbe479ab61d575bb48b9c03d093aa",
+    "semantic_hash": "c65cbe479ab61d575bb48b9c03d093aa"
+  },
+  "content/properties/lampton-road-hounslow/extracted-images/contact-sheet.html": {
+    "mtime": 1796074621.597302,
+    "seen": 1797448826.917614,
+    "ast_hash": "7cd81dad202fe79cda0e992463269617",
+    "semantic_hash": "7cd81dad202fe79cda0e992463269617"
+  },
+  "content/properties/lampton-road-hounslow/image-selects.txt": {
+    "mtime": 1797362375.6473048,
+    "seen": 1797448826.9176152,
+    "ast_hash": "e0935a52e8fcf6f6549f8617edb5dd5e",
+    "semantic_hash": "e0935a52e8fcf6f6549f8617edb5dd5e"
+  },
+  "content/properties/leeds/extracted-images/contact-sheet.html": {
+    "mtime": 1789071044.5625367,
+    "seen": 1797448826.9176152,
+    "ast_hash": "c56b3422acddb1d46831ead57bd6e768",
+    "semantic_hash": "c56b3422acddb1d46831ead57bd6e768"
+  },
+  "content/properties/leeds/image-selects.txt": {
+    "mtime": 1796249898.185078,
+    "seen": 1797448826.9176152,
+    "ast_hash": "621e0dc66f6e228cb34e4454f2f19002",
+    "semantic_hash": "621e0dc66f6e228cb34e4454f2f19002"
+  },
+  "content/properties/london-road-staines/INGEST-NOTES.md": {
+    "mtime": 1796080835.637805,
+    "seen": 1797448826.9176161,
+    "ast_hash": "87b95fbbdfe0599aff39c99e1704a409",
+    "semantic_hash": "87b95fbbdfe0599aff39c99e1704a409"
+  },
+  "content/properties/london-road-staines/image-selects.txt": {
+    "mtime": 1797362375.6478105,
+    "seen": 1797448826.9176161,
+    "ast_hash": "952f6d805314c16acc6660f7edb000af",
+    "semantic_hash": "952f6d805314c16acc6660f7edb000af"
+  },
+  "content/properties/melton-road-nottingham/INGEST-NOTES.md": {
+    "mtime": 1796080835.638108,
+    "seen": 1797448826.9176168,
+    "ast_hash": "6b27fee497169408e7b600cbc356aaf2",
+    "semantic_hash": "6b27fee497169408e7b600cbc356aaf2"
+  },
+  "content/properties/melton-road-nottingham/extracted-images/contact-sheet.html": {
+    "mtime": 1796075474.9558513,
+    "seen": 1797448826.9176168,
+    "ast_hash": "c640b2e4e62102adebdff33d064fd025",
+    "semantic_hash": "c640b2e4e62102adebdff33d064fd025"
+  },
+  "content/properties/melton-road-nottingham/image-selects.txt": {
+    "mtime": 1797362375.648597,
+    "seen": 1797448826.9176168,
+    "ast_hash": "fb4174546a84908bb507b8185f896a4e",
+    "semantic_hash": "fb4174546a84908bb507b8185f896a4e"
+  },
+  "content/properties/mill-street-york/extracted-images/contact-sheet.html": {
+    "mtime": 1789071045.1645324,
+    "seen": 1797448826.917618,
+    "ast_hash": "a4bd539d906973926ecd6c49a291c1c7",
+    "semantic_hash": "a4bd539d906973926ecd6c49a291c1c7"
+  },
+  "content/properties/mill-street-york/image-selects.txt": {
+    "mtime": 1796249898.1857884,
+    "seen": 1797448826.917618,
+    "ast_hash": "6f42e51039e354dd15e882c9aca3ff05",
+    "semantic_hash": "6f42e51039e354dd15e882c9aca3ff05"
+  },
+  "content/properties/nottingham/extracted-images/contact-sheet.html": {
+    "mtime": 1789071044.6009738,
+    "seen": 1797448826.917618,
+    "ast_hash": "19bd5679b69577f65975924a65d38873",
+    "semantic_hash": "19bd5679b69577f65975924a65d38873"
+  },
+  "content/properties/nottingham/image-selects.txt": {
+    "mtime": 1797362375.6445162,
+    "seen": 1797448826.917619,
+    "ast_hash": "0795aa688f065d26e3d4d0fd7e67b55a",
+    "semantic_hash": "0795aa688f065d26e3d4d0fd7e67b55a"
+  },
+  "content/properties/old-kent-road-london/INGEST-NOTES.md": {
+    "mtime": 1796080835.6385176,
+    "seen": 1797448826.917619,
+    "ast_hash": "ffde180cba5790f92ced99b65043f567",
+    "semantic_hash": "ffde180cba5790f92ced99b65043f567"
+  },
+  "content/properties/old-kent-road-london/image-selects.txt": {
+    "mtime": 1797362375.6511765,
+    "seen": 1797448826.91762,
+    "ast_hash": "4ddc87a1a128d771913f1f74f3e24c2e",
+    "semantic_hash": "4ddc87a1a128d771913f1f74f3e24c2e"
+  },
+  "content/properties/orchard-place-canning-town/INGEST-NOTES.md": {
+    "mtime": 1796151586.7660377,
+    "seen": 1797448826.91762,
+    "ast_hash": "c0ed86f9dcacd6fab14fc392e19c038d",
+    "semantic_hash": "c0ed86f9dcacd6fab14fc392e19c038d"
+  },
+  "content/properties/orchard-place-canning-town/image-selects.txt": {
+    "mtime": 1797362375.6539986,
+    "seen": 1797448826.91762,
+    "ast_hash": "6700f112cf9b91cb9f1e775f28425b83",
+    "semantic_hash": "6700f112cf9b91cb9f1e775f28425b83"
+  },
+  "content/properties/royal-crest-avenue-royal-wharf/INGEST-NOTES.md": {
+    "mtime": 1796151586.7665281,
+    "seen": 1797448826.917621,
+    "ast_hash": "57514fc56e16a0225f44e8a5264d7581",
+    "semantic_hash": "57514fc56e16a0225f44e8a5264d7581"
+  },
+  "content/properties/royal-crest-avenue-royal-wharf/image-selects.txt": {
+    "mtime": 1797362375.6564376,
+    "seen": 1797448826.917621,
+    "ast_hash": "f19df90023e02c0f57f1b845d86bf18d",
+    "semantic_hash": "f19df90023e02c0f57f1b845d86bf18d"
+  },
+  "content/properties/st-johns-hill-london/INGEST-NOTES.md": {
+    "mtime": 1796080835.6388505,
+    "seen": 1797448826.917622,
+    "ast_hash": "dd03dafa3b9cecb335588b2bd773a8c7",
+    "semantic_hash": "dd03dafa3b9cecb335588b2bd773a8c7"
+  },
+  "content/properties/st-johns-hill-london/extracted-images/contact-sheet.html": {
+    "mtime": 1796078252.746506,
+    "seen": 1797448826.917622,
+    "ast_hash": "4c441e5bb8e37ced535a4c0fc99c5649",
+    "semantic_hash": "4c441e5bb8e37ced535a4c0fc99c5649"
+  },
+  "content/properties/st-johns-hill-london/image-selects.txt": {
+    "mtime": 1797362375.6569433,
+    "seen": 1797448826.9176261,
+    "ast_hash": "fab6ca230caf080df65765552210d61b",
+    "semantic_hash": "fab6ca230caf080df65765552210d61b"
+  },
+  "content/properties/store-street-manchester/extracted-images/contact-sheet.html": {
+    "mtime": 1789071044.442476,
+    "seen": 1797448826.9176269,
+    "ast_hash": "f1f70630e34b33d9337d47a5c4d2c84b",
+    "semantic_hash": "f1f70630e34b33d9337d47a5c4d2c84b"
+  },
+  "content/properties/store-street-manchester/image-selects.txt": {
+    "mtime": 1790187947.0629587,
+    "seen": 1797448826.9176269,
+    "ast_hash": "5dbaa0010f22386cd90068199adac1e0",
+    "semantic_hash": "5dbaa0010f22386cd90068199adac1e0"
+  },
+  "content/properties/viaduct-gardens-battersea/INGEST-NOTES.md": {
+    "mtime": 1796151586.767013,
+    "seen": 1797448826.9176269,
+    "ast_hash": "c867dafc0a3af3207997912e3730d865",
+    "semantic_hash": "c867dafc0a3af3207997912e3730d865"
+  },
+  "content/properties/viaduct-gardens-battersea/image-selects.txt": {
+    "mtime": 1797362375.658922,
+    "seen": 1797448826.9176278,
+    "ast_hash": "ab0823a0a884da3bd192d8d42a9d2fb9",
+    "semantic_hash": "ab0823a0a884da3bd192d8d42a9d2fb9"
+  },
+  "content/properties/western-gateway-london/INGEST-NOTES.md": {
+    "mtime": 1796080835.639289,
+    "seen": 1797448826.9176278,
+    "ast_hash": "22e26a4e3f89ffcd982ad8bd13eda9ed",
+    "semantic_hash": "22e26a4e3f89ffcd982ad8bd13eda9ed"
+  },
+  "content/properties/western-gateway-london/extracted-images/contact-sheet.html": {
+    "mtime": 1796078288.5098493,
+    "seen": 1797448826.9176278,
+    "ast_hash": "269fddbedf25c3405dc05f92eb63dc0e",
+    "semantic_hash": "269fddbedf25c3405dc05f92eb63dc0e"
+  },
+  "content/properties/western-gateway-london/image-selects.txt": {
+    "mtime": 1797362375.6611404,
+    "seen": 1797448826.917629,
+    "ast_hash": "e89679dbe3e12a7e3d39c9d64309a835",
+    "semantic_hash": "e89679dbe3e12a7e3d39c9d64309a835"
+  },
+  "content/properties/york-road-london/INGEST-NOTES.md": {
+    "mtime": 1796080835.6395729,
+    "seen": 1797448826.917629,
+    "ast_hash": "00837d2da61b1e9feb048c0b2a0fea41",
+    "semantic_hash": "00837d2da61b1e9feb048c0b2a0fea41"
+  },
+  "content/properties/york-road-london/extracted-images/contact-sheet.html": {
+    "mtime": 1796073971.8962054,
+    "seen": 1797448826.917629,
+    "ast_hash": "a1c1022f4f3f896f41cc8fbb2e5c892e",
+    "semantic_hash": "a1c1022f4f3f896f41cc8fbb2e5c892e"
+  },
+  "content/properties/york-road-london/image-selects.txt": {
+    "mtime": 1797362375.6614738,
+    "seen": 1797448826.91763,
+    "ast_hash": "9dc18bb031bc6ce36082d6886f035643",
+    "semantic_hash": "9dc18bb031bc6ce36082d6886f035643"
+  },
+  "content/_source/marsh-wall-2bed-4050/New rental in Marsh Wall - \u00a34,050pcm - 2 bedrooms, 2 bathrooms.pdf": {
+    "mtime": 1784196005.0399816,
+    "seen": 1797448826.917631,
+    "ast_hash": "315675e0b3c3957599fbb3b47cf035e6",
+    "semantic_hash": "315675e0b3c3957599fbb3b47cf035e6"
+  },
+  "content/properties/goulden-street-manchester/zip-source/Peelers Yard - Manchester__Drone__COURTYARD VIEW 15.JPG": {
+    "mtime": 1796157026.5561333,
+    "seen": 1797448826.917631,
+    "ast_hash": "91906f972145dc58f017b2e746151a3d",
+    "semantic_hash": "91906f972145dc58f017b2e746151a3d"
+  },
+  "content/properties/goulden-street-manchester/zip-source/Peelers Yard - Manchester__Drone__DJI_20260731123610_0008_V.JPG": {
+    "mtime": 1796157026.5581417,
+    "seen": 1797448826.917632,
+    "ast_hash": "3d0867f8fb91210d7aa34c185ab1edc1",
+    "semantic_hash": "3d0867f8fb91210d7aa34c185ab1edc1"
+  },
+  "content/properties/goulden-street-manchester/zip-source/Peelers Yard - Manchester__Drone__DJI_20260731123633_0014_V.JPG": {
+    "mtime": 1796157026.5649297,
+    "seen": 1797448826.917632,
+    "ast_hash": "74a27a8ce010329375e7ce1f0aeba75b",
+    "semantic_hash": "74a27a8ce010329375e7ce1f0aeba75b"
+  },
+  "content/properties/goulden-street-manchester/zip-source/Peelers Yard - Manchester__Drone__DJI_20260731123635_0015_V.JPG": {
+    "mtime": 1796157026.567104,
+    "seen": 1797448826.917632,
+    "ast_hash": "9f913db9bfcce5c7850cd71a44307b84",
+    "semantic_hash": "9f913db9bfcce5c7850cd71a44307b84"
+  },
+  "content/properties/goulden-street-manchester/zip-source/Peelers Yard - Manchester__Drone__DJI_20260731123725_0018_V.JPG": {
+    "mtime": 1796157026.5826285,
+    "seen": 1797448826.917633,
+    "ast_hash": "4e55bbb3bce943d349c2542127c1b075",
+    "semantic_hash": "4e55bbb3bce943d349c2542127c1b075"
+  },
+  "content/properties/goulden-street-manchester/zip-source/Peelers Yard - Manchester__Drone__DJI_20260731124351_0053_V.JPG": {
+    "mtime": 1796157026.5844631,
+    "seen": 1797448826.917633,
+    "ast_hash": "c82ebae74e982b4e04f7c91372302321",
+    "semantic_hash": "c82ebae74e982b4e04f7c91372302321"
+  },
+  "content/properties/goulden-street-manchester/zip-source/Peelers Yard - Manchester__Drone__DJI_20260731124352_0054_V.JPG": {
+    "mtime": 1796157026.5863485,
+    "seen": 1797448826.917633,
+    "ast_hash": "88faaa38d1789cd5ca7847d38d52e7cc",
+    "semantic_hash": "88faaa38d1789cd5ca7847d38d52e7cc"
+  },
+  "content/properties/goulden-street-manchester/zip-source/Peelers Yard - Manchester__Drone__PICCADILLY STATION 2.JPG": {
+    "mtime": 1796157026.6001933,
+    "seen": 1797448826.917634,
+    "ast_hash": "457b6df917e2440ed219cf7dac819162",
+    "semantic_hash": "457b6df917e2440ed219cf7dac819162"
+  },
+  "content/properties/goulden-street-manchester/zip-source/Peelers Yard - Manchester__Drone__SOUTH VIEW OF PEELERS.JPG": {
+    "mtime": 1796157026.6109016,
+    "seen": 1797448826.917634,
+    "ast_hash": "ceb4347d2ed48f4c8de876c51c6799de",
+    "semantic_hash": "ceb4347d2ed48f4c8de876c51c6799de"
+  },
+  "content/properties/goulden-street-manchester/zip-source/Peelers Yard - Manchester__Drone__VICTORIA STATION 1.JPG": {
+    "mtime": 1796157026.6118138,
+    "seen": 1797448826.917634,
+    "ast_hash": "394582ce89e1e1917263b1e170d51f5d",
+    "semantic_hash": "394582ce89e1e1917263b1e170d51f5d"
+  },
+  "content/properties/goulden-street-manchester/zip-source/Peelers Yard - Manchester__Drone__VICTORIA STATION 2.JPG": {
+    "mtime": 1796157026.6133587,
+    "seen": 1797448826.917635,
+    "ast_hash": "ac3efbc4865228c8d46f65f553a56cf8",
+    "semantic_hash": "ac3efbc4865228c8d46f65f553a56cf8"
+  },
+  "content/properties/goulden-street-manchester/zip-source/Peelers Yard - Manchester__Drone__WEST VIEW OF PEELERS.JPG": {
+    "mtime": 1796157026.626883,
+    "seen": 1797448826.917635,
+    "ast_hash": "a21d0f47ec718d55c8b51c492454b07a",
+    "semantic_hash": "a21d0f47ec718d55c8b51c492454b07a"
+  },
+  "content/properties/royal-crest-avenue-royal-wharf/zip-source/Riverscape - Agent Pack__Show Home__Photography__ST7AC4~1.JPG": {
+    "mtime": 1796157026.802314,
+    "seen": 1797448826.917635,
+    "ast_hash": "21dbae2ff62f6f8fea368e7c7b212f11",
+    "semantic_hash": "21dbae2ff62f6f8fea368e7c7b212f11"
+  }
+}

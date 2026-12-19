@@ -9,7 +9,7 @@ The "VALE & MERCER" wordmark in components/Navbar.tsx has scroll-aware colour th
 when over a dark hero image and dark when over a light background. On mobile, after
 scrolling past the hero into a light/cream section (background colour ~#EFECE6, the
 --c-bg token), the wordmark is still rendering in a light/gold tone and is nearly
-invisible against the light background — see attached screenshot for exact symptom
+invisible against the light background, see attached screenshot for exact symptom
 (text visible but extremely low contrast against cream background while menu/burger
 icon stays visibly dark, meaning the two elements are using inconsistent colour logic).
 
@@ -28,22 +28,21 @@ homepage. If the current implementation hardcodes per-page assumptions about whe
 dark/light sections are, make it more robust (e.g. driven by actual scroll position
 relative to known section boundaries, or a CSS-based contrast solution like mix-blend-mode:
 difference, whichever fits better with the existing MotionProvider/AtmosphereLayer
-scroll-tied colour system already in place — check how AtmosphereLayer.tsx ties colour
+scroll-tied colour system already in place, check how AtmosphereLayer.tsx ties colour
 to scrollYProgress and consider reusing that same source of truth so the navbar and
 background never disagree).
 
 === BUG 2: Hamburger icon misaligned on mobile nav ===
 
 On mobile viewport widths, the hamburger menu icon in Navbar.tsx is visually
-misaligned relative to the logo — see attached screenshot. Fix the hamburger icon's
+misaligned relative to the logo, see attached screenshot. Fix the hamburger icon's
 alignment (vertical centering relative to the logo, consistent right-edge padding/
 gutter matching the existing --gutter token) so it sits cleanly balanced in the bar.
 
 Constraints:
 - Do NOT change the logo's position, size, or alignment
 - Only adjust the hamburger icon's own positioning/spacing
-- Test that this fix does not break the navbar layout on tablet or desktop widths —
-  the hamburger is likely mobile-only (check the breakpoint it's hidden/shown at) but
+- Test that this fix does not break the navbar layout on tablet or desktop widths,   the hamburger is likely mobile-only (check the breakpoint it's hidden/shown at) but
   confirm the fix is scoped correctly and doesn't leak into other breakpoints
 - Check both the closed state and the open/expanded mobile menu state for consistency
 
