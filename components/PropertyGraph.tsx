@@ -34,6 +34,9 @@ function nodeColor(node: GraphNode): string {
 }
 // Intro reveal time (seconds) by level; scaled by the chosen intro length.
 const REVEAL_AT: Record<string, number> = { root: 0, branch: 0.16, city: 0.32, property: 0.52 }
+// Idle auto-rotate speed, radians per frame. TrackballControls has no built-in
+// autoRotate, so the animation loop spins the camera by this much each frame.
+const AUTO_ROTATE_SPEED = 0.0008
 
 type BedBucket = '1' | '2' | '3+'
 type Stage = 'live' | 'intro' | 'tour'
@@ -244,6 +247,7 @@ export default function PropertyGraph({ data }: { data: GraphData }) {
   const labelsRef = useRef(labelsOn); labelsRef.current = labelsOn
   const particlesRef = useRef(particlesOn && !reduced); particlesRef.current = particlesOn && !reduced
   const reducedRef = useRef(reduced); reducedRef.current = reduced
+  const autoRotateRef = useRef(autoRotate); autoRotateRef.current = autoRotate
   const stageRef = useRef(stage); stageRef.current = stage
   const introLenRef = useRef(7)
 
@@ -430,7 +434,8 @@ export default function PropertyGraph({ data }: { data: GraphData }) {
     const fg = fgRef.current; if (!fg) return
     introStartRef.current = performance.now()
     const len = introLenRef.current
-    const c = fg.controls(); if (c) c.autoRotate = false
+    // Auto-rotate is gated to the live stage in the animation loop, so the
+    // intro stage already suppresses it; no control flag to clear here.
     fg.cameraPosition({ x: 0, y: 0, z: 46 }, { x: 0, y: 0, z: 0 }, 0)
     // glide the camera back out as the graph blooms open
     setTimeout(() => fgRef.current?.cameraPosition({ x: 0, y: 36, z: 330 }, { x: 0, y: 0, z: 0 }, len * 1000), 60)
@@ -442,11 +447,11 @@ export default function PropertyGraph({ data }: { data: GraphData }) {
     if (stageRef.current !== 'intro') return
     if (toTour) { startTourRef.current?.() ; return }
     setStage('live')
-    const fg = fgRef.current
-    fg?.zoomToFit(1100, 80)
-    setTimeout(() => { const c = fgRef.current?.controls(); if (c) { c.autoRotate = autoRotate && !reduced; c.autoRotateSpeed = 0.42 } }, 1150)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoRotate, reduced])
+    fgRef.current?.zoomToFit(1100, 80)
+    // Let the fit tween settle before the idle auto-rotate resumes (the loop
+    // reads the live autoRotate/reduced state via refs).
+    flyingUntilRef.current = performance.now() + 1100 + 250
+  }, [])
 
   // skip intro with any click/key
   useEffect(() => {
@@ -473,7 +478,7 @@ export default function PropertyGraph({ data }: { data: GraphData }) {
   const startTour = useCallback(() => {
     if (tourCities.length === 0) { finishIntro(false); return }
     setSelectedId(null); setStage('tour'); setTourIndex(0); setTourPaused(false)
-    const c = fgRef.current?.controls(); if (c) c.autoRotate = false
+    // Tour stage suppresses idle auto-rotate (gated to the live stage in the loop).
     setTimeout(() => goToTourCity(0), 60)
   }, [tourCities, finishIntro, goToTourCity])
   startTourRef.current = startTour
@@ -482,8 +487,9 @@ export default function PropertyGraph({ data }: { data: GraphData }) {
     if (tourTimer.current) { clearTimeout(tourTimer.current); tourTimer.current = null }
     setStage('live')
     fgRef.current?.zoomToFit(1100, 80)
-    setTimeout(() => { const c = fgRef.current?.controls(); if (c) { c.autoRotate = autoRotate && !reduced; c.autoRotateSpeed = 0.42 } }, 1150)
-  }, [autoRotate, reduced])
+    // Let the fit tween settle before the idle auto-rotate resumes.
+    flyingUntilRef.current = performance.now() + 1100 + 250
+  }, [])
 
   // advance the tour on a timer (unless paused)
   useEffect(() => {
@@ -518,6 +524,23 @@ export default function PropertyGraph({ data }: { data: GraphData }) {
       clockRef.current += 0.016
       const t = clockRef.current
       const cam = fgRef.current?.camera(); if (!cam) return
+      // Idle auto-rotate. TrackballControls has no autoRotate property, so spin
+      // the camera about its own up axis (which preserves free rotation in all
+      // directions, including roll) when enabled, in the live stage, outside
+      // reduced motion, and not during a camera tween or shortly after the user
+      // moved the view.
+      if (autoRotateRef.current && !reducedRef.current && stageRef.current === 'live') {
+        const now = performance.now()
+        if (now > flyingUntilRef.current && now - lastInteractRef.current > 1200) {
+          const ctr = fgRef.current?.controls()
+          if (ctr) {
+            const off = cam.position.clone().sub(ctr.target)
+            off.applyQuaternion(new THREE.Quaternion().setFromAxisAngle(cam.up.clone().normalize(), AUTO_ROTATE_SPEED))
+            cam.position.copy(ctr.target).add(off)
+            ctr.update()
+          }
+        }
+      }
       if (starfieldRef.current && particlesRef.current) starfieldRef.current.rotation.y += 0.00022
       if (bgGlowRef.current) { const m = bgGlowRef.current.material as THREE.SpriteMaterial; m.opacity += (0.2 - m.opacity) * 0.05 }
       const pulse = reducedRef.current ? 0 : Math.sin(t * 1.0)
@@ -688,13 +711,13 @@ export default function PropertyGraph({ data }: { data: GraphData }) {
           linkDirectionalParticleSpeed={0.006}
           linkDirectionalParticleColor={(() => 'rgba(242,228,196,0.9)') as never}
           enableNodeDrag={false}
-          controlType="orbit"
+          controlType="trackball"
           warmupTicks={0}
           cooldownTime={reduced ? 1500 : (lowPower ? 4000 : 5200)}
           onNodeClick={onNodeClick as never}
           onNodeHover={onNodeHover as never}
           onBackgroundClick={(() => { if (stageRef.current === 'intro') finishIntro(false); else setSelectedId(null) }) as never}
-          onEngineStop={() => { if (stageRef.current === 'live') fgRef.current?.zoomToFit(800, 80); applyControls() }}
+          onEngineStop={() => { if (stageRef.current === 'live') { fgRef.current?.zoomToFit(800, 80); flyingUntilRef.current = performance.now() + 800 + 250 } configControls() }}
         />
       )}
 

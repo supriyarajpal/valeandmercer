@@ -1,56 +1,21 @@
-We previously completed 6 phases of fixes on this codebase (see PROJECT_OVERVIEW.md
-Section 10 for full history). Two new visual bugs found via screenshots on mobile Safari
-(iPhone). Fix both.
+Add 2 lettings properties from the zips in the repo root. Show these 2 on /let (older listings stay hidden, home page unchanged), with their own property pages and on /graph. Change nothing else.
 
-=== BUG 1: Navbar wordmark becomes unreadable on scroll ===
+Images: from each zip, use all property photos at the highest resolution, interior first, exterior last, no floor plans. Then move both zips to content/_source/ so they are never committed.
+Titles and slugs: street plus city only. Never show a flat number or building name. No em or en dashes. Use "Vale and Mercer".
 
-The "VALE & MERCER" wordmark in components/Navbar.tsx has scroll-aware colour theming
-(the `darkHeroPages` logic mentioned in the project audit) intended to keep it light
-when over a dark hero image and dark when over a light background. On mobile, after
-scrolling past the hero into a light/cream section (background colour ~#EFECE6, the
---c-bg token), the wordmark is still rendering in a light/gold tone and is nearly
-invisible against the light background, see attached screenshot for exact symptom
-(text visible but extremely low contrast against cream background while menu/burger
-icon stays visibly dark, meaning the two elements are using inconsistent colour logic).
+1. "30 barking road.zip": Barking Road, London (E16 1GR)
+£1,900 pcm (£438 pw), deposit £2,192. 1 bed, 1 bath, 1 reception, 538 sq ft (50 sqm). Furnished, available now, leasehold, EPC C (77), council tax B, max 2 occupants, tenant pays utilities and council tax, no parking.
+Key features: large bedroom with two wardrobes; bath; all white goods; community heating; double glazed; smart electricity meter; communal grounds.
+Description: "A furnished one-bedroom flat of 50 sqm (538 sq ft) on Barking Road in Canning Town. The bedroom is large and comes with two wardrobes, so storage is already taken care of. There is a reception room, and the kitchen includes all white goods. The bathroom has a bath. Heating and hot water come from a community scheme; the windows are fully double glazed, and the flat has a smart electricity meter. The building has communal grounds. There is no parking. Canning Town station, on the Jubilee line and DLR, is close by, and Canary Wharf is one Jubilee line stop from there."
+Stations (miles): Canning Town 0.2, Star Lane 0.4, Royal Victoria 0.6, Royal Docks 0.7.
+Schools (miles): St Luke's Primary 0.2, Rokeby 0.3, Star Primary 0.4, Hallsville Primary 0.4.
 
-Investigate:
-- How Navbar.tsx currently decides text colour (scroll position threshold? page-based
-  darkHeroPages list? both?)
-- Why this particular page/section triggers the wrong colour, or whether this happens
-  site-wide
-- Whether the colour switch is keyed off scroll Y position, or off which page you're on,
-  or some combination, and whether that logic actually matches where light vs dark
-  background sections actually are on each page
+2. "Flat 141 The Sphere.zip": Hallsville Road, London (E16)
+£2,300 pcm (£531 pw), deposit £2,563. 2 bed, 2 bath, 1 reception, 818 sq ft. Furnished, available now, leasehold, EPC C, council tax D.
+Key features: three private balconies; ensuite shower room; 24 hour concierge; full fibre broadband.
+Description: "This spacious 818 sq ft apartment has private balconies accessible from both bedrooms and the living area. Each bedroom is designed with comfort in mind, with access to outdoor space for fresh air and natural light. The apartment is let furnished, with two bathrooms, one of which is an ensuite shower room. The layout makes the most of the space while keeping a sense of openness, and the living area is the central hub for entertaining or unwinding. Canning Town station, with Jubilee line and DLR connections, is a short walk away, and Canary Wharf is about 12 minutes by public transport."
+Stations (miles): Canning Town 0.1, Royal Victoria 0.4, Royal Docks 0.5, Star Lane 0.6.
+Schools (miles): St Luke's Primary 0.1, Hallsville Primary 0.3, Faraday 0.3, Rokeby 0.4.
 
-Fix it so the wordmark colour always has sufficient contrast against whatever is
-actually behind it at the current scroll position, on every page, not just the
-homepage. If the current implementation hardcodes per-page assumptions about where
-dark/light sections are, make it more robust (e.g. driven by actual scroll position
-relative to known section boundaries, or a CSS-based contrast solution like mix-blend-mode:
-difference, whichever fits better with the existing MotionProvider/AtmosphereLayer
-scroll-tied colour system already in place, check how AtmosphereLayer.tsx ties colour
-to scrollYProgress and consider reusing that same source of truth so the navbar and
-background never disagree).
-
-=== BUG 2: Hamburger icon misaligned on mobile nav ===
-
-On mobile viewport widths, the hamburger menu icon in Navbar.tsx is visually
-misaligned relative to the logo, see attached screenshot. Fix the hamburger icon's
-alignment (vertical centering relative to the logo, consistent right-edge padding/
-gutter matching the existing --gutter token) so it sits cleanly balanced in the bar.
-
-Constraints:
-- Do NOT change the logo's position, size, or alignment
-- Only adjust the hamburger icon's own positioning/spacing
-- Test that this fix does not break the navbar layout on tablet or desktop widths,   the hamburger is likely mobile-only (check the breakpoint it's hidden/shown at) but
-  confirm the fix is scoped correctly and doesn't leak into other breakpoints
-- Check both the closed state and the open/expanded mobile menu state for consistency
-
-=== GENERAL ===
-
-- Test both fixes across the actual page sections where light and dark backgrounds
-  occur (homepage hero -> light section, and any interior page like /about, /let,
-  /fees that use PageHero.tsx) to make sure the contrast fix holds everywhere, not
-  just the one screenshot
-- Summarize what you changed and why
-- Update PROJECT_OVERVIEW.md Section 10 changelog with these two fixes
+Both pages: note that distances are straight line, and add this disclaimer:
+"These particulars are for general guidance only and do not form part of any contract or tenancy agreement. Vale and Mercer has not tested any services, equipment, or appliances, and all measurements, floor plans, and areas are approximate; prospective buyers and tenants should verify all details independently. Photographs are for illustration only, may be taken with a wide-angle lens, and may include items not included in the sale or let. Tenancy applicants are subject to referencing and Right to Rent checks (Immigration Act 2014), with deposits protected in a government-approved scheme within 30 days."
