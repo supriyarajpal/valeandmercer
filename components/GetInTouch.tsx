@@ -35,7 +35,7 @@ export default function GetInTouch() {
     try {
       const ok = await submitToWeb3Forms({
         subject: 'New Enquiry from Website: ' + fullName,
-        from_name: 'Vale and Mercer Website',
+        from_name: 'Vale & Mercer Website',
         replyto: form.email,
         'Form': 'Homepage Enquiry',
         'Name': fullName,

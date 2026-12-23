@@ -45,7 +45,7 @@ export default function ValuationsPage() {
     try {
       const ok = await submitToWeb3Forms({
         subject: 'Valuation Request: ' + addressLine,
-        from_name: 'Vale and Mercer Website',
+        from_name: 'Vale & Mercer Website',
         replyto: form.email,
         'Form': 'Valuation Request',
         'Name': fullName,
@@ -163,7 +163,7 @@ export default function ValuationsPage() {
                   <div className="glass-cream" style={{ position: 'relative', zIndex: 1, textAlign: 'center', padding: '96px 40px', borderRadius: 'var(--radius-lg)' }}>
                     <div style={{ fontFamily: 'var(--font-serif)', fontSize: 56, fontWeight: 300, color: 'var(--text)', marginBottom: 20 }}>Request received</div>
                     <p style={{ fontSize: 15, lineHeight: 1.9, color: 'var(--text-muted)', maxWidth: 440, margin: '0 auto' }}>
-                      Thank you for booking a valuation with Vale and Mercer. One of our senior agents will be in touch within 24 hours to confirm your appointment.
+                      Thank you for booking a valuation with Vale & Mercer. One of our senior agents will be in touch within 24 hours to confirm your appointment.
                     </p>
                   </div>
                 </div>

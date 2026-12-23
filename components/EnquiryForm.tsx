@@ -113,7 +113,7 @@ export default function EnquiryForm({ variant, propertyTitle, propertySlug, head
 
     const fields: Record<string, unknown> = {
       subject: `${formTypeLabel}: ${propertyTitle} (Ref ${propertySlug})`,
-      from_name: 'Vale and Mercer Website',
+      from_name: 'Vale & Mercer Website',
       replyto: form.email,
       'Form': formTypeLabel,
       'Property': propertyTitle,
@@ -306,7 +306,7 @@ export default function EnquiryForm({ variant, propertyTitle, propertySlug, head
               <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', cursor: 'pointer' }}>
                 <input type="checkbox" checked={consent} onChange={e => { setConsent(e.target.checked); if (e.target.checked) setConsentError(false) }} aria-invalid={consentError} style={{ marginTop: 3, width: 18, height: 18, accentColor: '#A0845C', flexShrink: 0, cursor: 'pointer' }} />
                 <span className="vm-form-note" style={{ fontSize: 11, color: 'var(--text-muted)', lineHeight: 1.8, letterSpacing: '0.01em' }}>
-                  I agree to Vale and Mercer contacting me about this enquiry and, optionally, with property updates. Unsubscribe anytime.{' '}
+                  I agree to Vale & Mercer contacting me about this enquiry and, optionally, with property updates. Unsubscribe anytime.{' '}
                   <a href="/privacy" className="link-underline" style={{ color: '#A0845C' }}>Privacy Notice</a>.
                 </span>
               </label>

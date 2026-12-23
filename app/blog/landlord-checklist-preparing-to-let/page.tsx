@@ -11,7 +11,7 @@ const IMAGE = 'https://images.unsplash.com/photo-1595846519845-68e298c2edd8?w=14
 const IMAGE_ALT = 'A well-staged residential lounge ready for viewings'
 const DATE_PUBLISHED = '2026-07-08'
 const TITLE       = "Getting Your Property Ready to Let: A Landlord's Checklist"
-const DESCRIPTION = 'A practical landlord checklist from Vale and Mercer. Photography, staging, compliance paperwork, pricing, and what a good letting agent should be doing on your behalf before your property goes to market.'
+const DESCRIPTION = 'A practical landlord checklist from Vale & Mercer. Photography, staging, compliance paperwork, pricing, and what a good letting agent should be doing on your behalf before your property goes to market.'
 
 export const metadata: Metadata = {
   title: 'Landlord Checklist: Preparing Your Property to Let',
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: SLUG },
   openGraph: {
     type: 'article',
-    title: TITLE + ' | Vale and Mercer',
+    title: TITLE + ' | Vale & Mercer',
     description: DESCRIPTION,
     url: SLUG,
     images: [IMAGE],
@@ -34,7 +34,7 @@ const articleJsonLd = {
   description: DESCRIPTION,
   image: IMAGE,
   datePublished: DATE_PUBLISHED,
-  author: { '@type': 'Organization', name: 'Vale and Mercer', url: SITE_URL },
+  author: { '@type': 'Organization', name: 'Vale & Mercer', url: SITE_URL },
   publisher: { '@id': SITE_URL + '/#organization' },
 }
 
@@ -100,7 +100,7 @@ export default function LandlordChecklistPost() {
         image={IMAGE}
         imageAlt={IMAGE_ALT}
         sections={sections}
-        signoff="Written by the Vale and Mercer team  ·  July 2026"
+        signoff="Written by the Vale & Mercer team  ·  July 2026"
       />
       <Footer />
     </>

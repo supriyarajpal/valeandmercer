@@ -35,7 +35,7 @@ export default function AboutStrip() {
               <span style={{ color: '#A0845C', fontStyle: 'italic' }}>We help write the next chapter.</span>
             </h2>
             <p style={{ fontSize: 15, lineHeight: 2, color: 'var(--text)', opacity: 0.78, marginBottom: 14 }}>
-              We started Vale and Mercer because London deserved an agency that actually listened.
+              We started Vale & Mercer because London deserved an agency that actually listened.
             </p>
             <p style={{ fontSize: 15, lineHeight: 2, color: 'var(--text)', opacity: 0.78, marginBottom: 28 }}>
               Small enough that nothing falls through the cracks. Experienced enough that nothing needs to.

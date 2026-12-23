@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
     title,
     alternates: { canonical: `/new-homes/${slug}` },
     openGraph: {
-      title: `${title} | Vale and Mercer`,
+      title: `${title} | Vale & Mercer`,
       url: `${SITE_URL}/new-homes/${slug}`,
       type: 'website',
       ...(hero ? { images: [{ url: SITE_URL + hero, alt: title }] } : {}),

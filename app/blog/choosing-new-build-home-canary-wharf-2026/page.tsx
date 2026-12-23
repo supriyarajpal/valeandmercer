@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: SLUG },
   openGraph: {
     type: 'article',
-    title: TITLE + ' | Vale and Mercer',
+    title: TITLE + ' | Vale & Mercer',
     description: DESCRIPTION,
     url: SLUG,
     images: [IMAGE],
@@ -34,7 +34,7 @@ const articleJsonLd = {
   description: DESCRIPTION,
   image: IMAGE,
   datePublished: DATE_PUBLISHED,
-  author: { '@type': 'Organization', name: 'Vale and Mercer', url: SITE_URL },
+  author: { '@type': 'Organization', name: 'Vale & Mercer', url: SITE_URL },
   publisher: { '@id': SITE_URL + '/#organization' },
 }
 
@@ -150,7 +150,7 @@ export default function ChoosingNewBuildHomePost() {
         meta="1 September 2026  ·  10 min read"
         image={IMAGE}
         imageAlt={IMAGE_ALT}
-        signoff="Vale and Mercer Team  ·  1 September 2026"
+        signoff="Vale & Mercer Team  ·  1 September 2026"
       >
         <Reveal y={24} amount={0.25}>
           <p style={leadStyle}>
@@ -436,7 +436,7 @@ export default function ChoosingNewBuildHomePost() {
 
           <div style={{ background: 'var(--surface-3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '32px', margin: '36px 0', textAlign: 'center' }}>
             <h3 style={{ fontSize: 22, color: 'var(--text)', marginBottom: 12, fontWeight: 400 }}>
-              Looking for a New-Build Home in Canary Wharf? Vale and Mercer Can Help You!
+              Looking for a New-Build Home in Canary Wharf? Vale & Mercer Can Help You!
             </h3>
             <p style={{ fontSize: 15, lineHeight: 1.8, color: 'var(--text-muted)', maxWidth: 580, margin: '0 auto 24px' }}>
               Contact our local team to find the new-build home of your dreams in Canary Wharf.

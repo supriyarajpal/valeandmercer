@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // description/headline are prose, never a stated price (no property's data
   // states one there), so there is nothing to collapse to the single headline
   // price here; the on-page headline price itself uses getHeadlinePrice.
-  const desc = (dev.description || dev.headline || `New homes${where} from Vale and Mercer.`).slice(0, 180)
+  const desc = (dev.description || dev.headline || `New homes${where} from Vale & Mercer.`).slice(0, 180)
   // Prefer the reordered data.json gallery lead image over the raw manifest
   // first image. Under the current photo-order convention the gallery leads with
   // an interior (a living space or bedroom), so the social-share card leads with
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: desc,
     alternates: { canonical: `/buy/${slug}` },
     openGraph: {
-      title: `${title} | Vale and Mercer`,
+      title: `${title} | Vale & Mercer`,
       description: desc,
       url: `${SITE_URL}/buy/${slug}`,
       type: 'website',

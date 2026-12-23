@@ -10,7 +10,7 @@ import { buildGraphData } from '@/lib/graphData'
 
 export const metadata: Metadata = {
   title: 'Portfolio Map',
-  description: 'An interactive 3D map of the Vale and Mercer portfolio: new homes by city and lettings.',
+  description: 'An interactive 3D map of the Vale & Mercer portfolio: new homes by city and lettings.',
   alternates: { canonical: '/graph' },
 }
 
@@ -19,7 +19,7 @@ export default function GraphPage() {
   return (
     <>
       <h1 style={{ position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', border: 0 }}>
-        Vale and Mercer portfolio map
+        Vale & Mercer portfolio map
       </h1>
       <PropertyGraph data={data} />
     </>

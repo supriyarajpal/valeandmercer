@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: SLUG },
   openGraph: {
     type: 'article',
-    title: TITLE + ' | Vale and Mercer',
+    title: TITLE + ' | Vale & Mercer',
     description: DESCRIPTION,
     url: SLUG,
     images: [IMAGE],
@@ -34,7 +34,7 @@ const articleJsonLd = {
   description: DESCRIPTION,
   image: IMAGE,
   datePublished: DATE_PUBLISHED,
-  author: { '@type': 'Organization', name: 'Vale and Mercer', url: SITE_URL },
+  author: { '@type': 'Organization', name: 'Vale & Mercer', url: SITE_URL },
   publisher: { '@id': SITE_URL + '/#organization' },
 }
 
@@ -74,7 +74,7 @@ export default function CanaryWharfRentalValuePost() {
         meta="August 2026  ·  7 min read"
         image={IMAGE}
         imageAlt={IMAGE_ALT}
-        signoff="Vale and Mercer Team  ·  August 2026"
+        signoff="Vale & Mercer Team  ·  August 2026"
       >
         <Reveal y={24} amount={0.25}>
           <p style={leadStyle}>
@@ -220,7 +220,7 @@ export default function CanaryWharfRentalValuePost() {
               Own A Canary Wharf Flat And Want To Know What Corporate Tenants Could Realistically Pay?
             </h3>
             <p style={{ fontSize: 15, lineHeight: 1.8, color: 'var(--text-muted)', maxWidth: 580, margin: '0 auto 24px' }}>
-              Vale and Mercer can assess your property based on its location, specification, amenities, presentation and current corporate demand. Request a tailored valuation to understand your rental potential, attract suitable tenants, and avoid pricing your property below its market opportunity.
+              Vale & Mercer can assess your property based on its location, specification, amenities, presentation and current corporate demand. Request a tailored valuation to understand your rental potential, attract suitable tenants, and avoid pricing your property below its market opportunity.
             </p>
             <Link
               href="/valuations"

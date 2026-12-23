@@ -9,7 +9,7 @@ const SITE_URL = 'https://valeandmercer.co.uk'
 
 export const metadata: Metadata = {
   title: 'Sales in London',
-  description: 'Student lettings in Canary Wharf and East London. Vale and Mercer helps students find well-located, furnished rental properties with straightforward referencing and guarantor support.',
+  description: 'Student lettings in Canary Wharf and East London. Vale & Mercer helps students find well-located, furnished rental properties with straightforward referencing and guarantor support.',
   alternates: { canonical: '/sales' },
 }
 

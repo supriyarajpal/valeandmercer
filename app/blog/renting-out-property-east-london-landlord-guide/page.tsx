@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: SLUG },
   openGraph: {
     type: 'article',
-    title: TITLE + ' | Vale and Mercer',
+    title: TITLE + ' | Vale & Mercer',
     description: DESCRIPTION,
     url: SLUG,
     images: [IMAGE],
@@ -34,7 +34,7 @@ const articleJsonLd = {
   description: DESCRIPTION,
   image: IMAGE,
   datePublished: DATE_PUBLISHED,
-  author: { '@type': 'Organization', name: 'Vale and Mercer', url: SITE_URL },
+  author: { '@type': 'Organization', name: 'Vale & Mercer', url: SITE_URL },
   publisher: { '@id': SITE_URL + '/#organization' },
 }
 
@@ -150,7 +150,7 @@ export default function RentingEastLondonLandlordGuidePost() {
         meta="3 September 2026  ·  8 min read"
         image={IMAGE}
         imageAlt={IMAGE_ALT}
-        signoff="Vale and Mercer Team  ·  3 September 2026"
+        signoff="Vale & Mercer Team  ·  3 September 2026"
       >
         <Reveal y={24} amount={0.25}>
           <p style={leadStyle}>
@@ -314,7 +314,7 @@ export default function RentingEastLondonLandlordGuidePost() {
               Ready to Rent Out Your Property in Canary Wharf?
             </h3>
             <p style={{ fontSize: 15, lineHeight: 1.8, color: 'var(--text-muted)', maxWidth: 580, margin: '0 auto 24px' }}>
-              Contact our local team at Vale and Mercer for lettings, and we will find you tenants who will treat your property like home. Reach out to us now!
+              Contact our local team at Vale & Mercer for lettings, and we will find you tenants who will treat your property like home. Reach out to us now!
             </p>
             <Link
               href="/let"

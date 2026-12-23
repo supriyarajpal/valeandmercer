@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: SLUG },
   openGraph: {
     type: 'article',
-    title: TITLE + ' | Vale and Mercer',
+    title: TITLE + ' | Vale & Mercer',
     description: DESCRIPTION,
     url: SLUG,
     images: [IMAGE],
@@ -34,7 +34,7 @@ const articleJsonLd = {
   description: DESCRIPTION,
   image: IMAGE,
   datePublished: DATE_PUBLISHED,
-  author: { '@type': 'Organization', name: 'Vale and Mercer', url: SITE_URL },
+  author: { '@type': 'Organization', name: 'Vale & Mercer', url: SITE_URL },
   publisher: { '@id': SITE_URL + '/#organization' },
 }
 
@@ -69,7 +69,7 @@ export default function SustainableNewHomesPost() {
         meta="26 August 2026  ·  6 min read"
         image={IMAGE}
         imageAlt={IMAGE_ALT}
-        signoff="Vale and Mercer Team  ·  26 August 2026"
+        signoff="Vale & Mercer Team  ·  26 August 2026"
       >
         <Reveal y={24} amount={0.25}>
           <p style={leadStyle}>
@@ -213,7 +213,7 @@ export default function SustainableNewHomesPost() {
               Looking For A Sustainable Luxury Flat In Canary Wharf With Genuine Long-Term Investment Potential?
             </h3>
             <p style={{ fontSize: 15, lineHeight: 1.8, color: 'var(--text-muted)', maxWidth: 580, margin: '0 auto 24px' }}>
-              Vale and Mercer can help you identify well-specified new-build opportunities, assess pricing, energy efficiency and rental appeal, and access suitable properties before they reach the wider market. Register your interest today and get ahead of upcoming opportunities.
+              Vale & Mercer can help you identify well-specified new-build opportunities, assess pricing, energy efficiency and rental appeal, and access suitable properties before they reach the wider market. Register your interest today and get ahead of upcoming opportunities.
             </p>
             <Link
               href="/register"

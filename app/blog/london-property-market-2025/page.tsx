@@ -10,12 +10,12 @@ const DATE_PUBLISHED = '2026-05-01'
 
 export const metadata: Metadata = {
   title: 'London Property Market 2026: Full Outlook and Trends',
-  description: 'Vale and Mercer on the London property market in 2026. Supply is up, rates have settled, and buyers are moving again across prime London.',
+  description: 'Vale & Mercer on the London property market in 2026. Supply is up, rates have settled, and buyers are moving again across prime London.',
   alternates: { canonical: SLUG },
   openGraph: {
     type: 'article',
-    title: 'The London Property Market in 2026 | Vale and Mercer',
-    description: 'Vale and Mercer on the London property market in 2026. Supply is up, rates have settled, and buyers are moving again across prime London.',
+    title: 'The London Property Market in 2026 | Vale & Mercer',
+    description: 'Vale & Mercer on the London property market in 2026. Supply is up, rates have settled, and buyers are moving again across prime London.',
     url: SLUG,
     images: [IMAGE],
   },
@@ -26,10 +26,10 @@ const articleJsonLd = {
   '@type': 'BlogPosting',
   mainEntityOfPage: { '@type': 'WebPage', '@id': SITE_URL + SLUG },
   headline: 'The London Property Market in 2026',
-  description: 'Vale and Mercer on the London property market in 2026. Supply is up, rates have settled, and buyers are moving again across prime London.',
+  description: 'Vale & Mercer on the London property market in 2026. Supply is up, rates have settled, and buyers are moving again across prime London.',
   image: IMAGE,
   datePublished: DATE_PUBLISHED,
-  author: { '@type': 'Organization', name: 'Vale and Mercer', url: SITE_URL },
+  author: { '@type': 'Organization', name: 'Vale & Mercer', url: SITE_URL },
   publisher: { '@id': SITE_URL + '/#organization' },
 }
 
@@ -71,7 +71,7 @@ export default function BlogPost1() {
         image="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?w=1400&q=85"
         imageAlt="London skyline from the South Bank"
         sections={sections}
-        signoff="Written by the Vale and Mercer team  ·  May 2026"
+        signoff="Written by the Vale & Mercer team  ·  May 2026"
       />
       <Footer />
     </>

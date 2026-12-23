@@ -5,7 +5,7 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Privacy Notice',
-  description: 'How Vale and Mercer Ltd collects, uses, and protects your personal data under UK GDPR and the Data Protection Act 2018.',
+  description: 'How Vale & Mercer Ltd collects, uses, and protects your personal data under UK GDPR and the Data Protection Act 2018.',
   alternates: { canonical: '/privacy-notice' },
 }
 
@@ -39,17 +39,17 @@ export default function PrivacyNoticePage() {
 
           <div id="pn-1" style={sectionStyle}>
             <h2 style={h2Style}>1. Who We Are</h2>
-            <p style={pStyle}><strong>Vale and Mercer Ltd</strong> is a property estate agency providing property sales, lettings, related property management services, and property deal sourcing for investors, in England.</p>
+            <p style={pStyle}><strong>Vale & Mercer Ltd</strong> is a property estate agency providing property sales, lettings, related property management services, and property deal sourcing for investors, in England.</p>
             <div style={{overflowX:'auto'}}>
               <table style={tableStyle}>
                 <tbody>
-                  {[['Company Name','Vale and Mercer Ltd'],['Company Registration No','17212434 (registered in England and Wales)'],['Data Enquiries Contact','privacy@valeandmercer.co.uk'],['ICO Registration Number','ZC155397']].map(([k,v])=>(
+                  {[['Company Name','Vale & Mercer Ltd'],['Company Registration No','17212434 (registered in England and Wales)'],['Data Enquiries Contact','privacy@valeandmercer.co.uk'],['ICO Registration Number','ZC155397']].map(([k,v])=>(
                     <tr key={k}><th style={{...thStyle,width:'40%'}}>{k}</th><td style={tdStyle}>{k==='Data Enquiries Contact'?<a href="mailto:privacy@valeandmercer.co.uk" style={{color:'#A0845C'}}>{v}</a>:v}</td></tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p style={pStyle}>Vale and Mercer Ltd is registered with the Information Commissioner's Office (ICO) as a <strong>data controller</strong> under the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.</p>
+            <p style={pStyle}>Vale & Mercer Ltd is registered with the Information Commissioner's Office (ICO) as a <strong>data controller</strong> under the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.</p>
             <p style={pStyle}>We do not have a formally appointed Data Protection Officer (DPO), as we are not legally required to designate one as a small private estate agency that does not carry out large-scale systematic processing or processing of special category data. All data protection enquiries should be directed to the contact above, which is monitored by the company director.</p>
           </div>
 
@@ -124,7 +124,7 @@ export default function PrivacyNoticePage() {
           <div id="pn-6" style={sectionStyle}>
             <h2 style={h2Style}>6. International Data Transfers</h2>
             <p style={pStyle}>Some of our suppliers operate outside the UK, including Vercel (website hosting), Google (analytics), Meta (advertising pixel) and Dropbox (Dropbox Sign). Rex Software, our CRM, hosts our data on Google Cloud Platform and uses sub-processors that may process some data in Australia and the United States. Transfers are made under Standard Contractual Clauses with the UK Addendum approved by the ICO, under the UK-US data bridge where the recipient is certified, or under other safeguards in UK GDPR Chapter V. Details are available on request.</p>
-            <p style={pStyle}><strong>Vercel Inc</strong> (website infrastructure): Vale and Mercer Ltd's website is built and hosted on Vercel's platform. Vercel may process technical data (including connection data and security tokens) in the United States as part of delivering the website. This transfer is made under Standard Contractual Clauses with the UK Addendum approved by the ICO. Vercel acts solely as our data processor and does not use this data for its own purposes.</p>
+            <p style={pStyle}><strong>Vercel Inc</strong> (website infrastructure): Vale & Mercer Ltd's website is built and hosted on Vercel's platform. Vercel may process technical data (including connection data and security tokens) in the United States as part of delivering the website. This transfer is made under Standard Contractual Clauses with the UK Addendum approved by the ICO. Vercel acts solely as our data processor and does not use this data for its own purposes.</p>
             <p style={pStyle}>Our other processors and recipients are based in the United Kingdom or process our data under the safeguards described above.</p>
           </div>
 
@@ -148,7 +148,7 @@ export default function PrivacyNoticePage() {
 
           <div id="pn-8" style={sectionStyle}>
             <h2 style={h2Style}>8. Your Rights Under UK GDPR</h2>
-            <p style={pStyle}>You have the following rights in relation to your personal data held by Vale and Mercer Ltd. We will respond to all requests within <strong>one calendar month</strong>, free of charge.</p>
+            <p style={pStyle}>You have the following rights in relation to your personal data held by Vale & Mercer Ltd. We will respond to all requests within <strong>one calendar month</strong>, free of charge.</p>
             <ol style={{paddingLeft:'20px',marginBottom:'16px'}}>
               {[['Right of Access (Subject Access Request)','You may request a copy of all personal data we hold about you. We will provide this in a clear format within one calendar month. We may ask you to verify your identity before responding.'],['Right to Rectification','If any data we hold about you is inaccurate or incomplete, you may ask us to correct it. We will update our records and notify any relevant third parties where applicable.'],['Right to Erasure ("Right to be Forgotten")','You may request that we delete your personal data. We will comply unless we are required to retain it by law, for example, AML identity records, contract documents, or financial records, which we are legally obliged to keep.'],['Right to Restrict Processing','You may ask us to pause our use of your personal data while a concern or dispute is being resolved. We will flag the record accordingly and suspend active processing.'],['Right to Data Portability','Where our lawful basis is consent or contract, you may request your data in a structured, commonly used, machine-readable format (e.g. CSV or PDF).'],['Right to Object','You have an absolute right to object to your data being used for direct marketing: we will stop immediately on receipt of your objection. You may also object to processing based on legitimate interests, and we will assess your objection and respond within one calendar month.'],['Rights Related to Automated Decision-Making','We do not currently make any automated decisions that produce legal or similarly significant effects on you. We will update this notice if this changes.']].map(([title,desc])=>(
                 <li key={title} style={{...liStyle,marginBottom:'10px'}}><strong>{title}</strong><br/>{desc}</li>
@@ -193,8 +193,8 @@ export default function PrivacyNoticePage() {
 
           <div id="pn-13" style={sectionStyle}>
             <h2 style={h2Style}>13. How to Complain</h2>
-            <p style={pStyle}>If you have any concerns about how Vale and Mercer Ltd handle your personal data, please contact us in the first instance:</p>
-            <p style={pStyle}><strong>Email:</strong> <a href="mailto:privacy@valeandmercer.co.uk" style={{color:'#A0845C'}}>privacy@valeandmercer.co.uk</a><br/><strong>Post:</strong> Vale and Mercer Ltd, 124 City Road, London EC1V 2NX</p>
+            <p style={pStyle}>If you have any concerns about how Vale & Mercer Ltd handle your personal data, please contact us in the first instance:</p>
+            <p style={pStyle}><strong>Email:</strong> <a href="mailto:privacy@valeandmercer.co.uk" style={{color:'#A0845C'}}>privacy@valeandmercer.co.uk</a><br/><strong>Post:</strong> Vale & Mercer Ltd, 124 City Road, London EC1V 2NX</p>
             <p style={pStyle}>We will acknowledge your complaint within <strong>3 working days</strong> and aim to give you a full written response within <strong>15 working days</strong>.</p>
             <p style={pStyle}>You can raise a data protection complaint with us in any way that suits you, including by email, post, telephone or through our website. We will keep you informed of progress and tell you the outcome.</p>
             <p style={pStyle}>If you are not satisfied with our response, you have the right to lodge a complaint with the <strong>Information Commissioner's Office (ICO)</strong>, the UK's supervisory authority for data protection:</p>
@@ -207,7 +207,7 @@ export default function PrivacyNoticePage() {
           </div>
 
           <div style={{borderTop:'0.5px solid var(--border)',paddingTop:'24px',fontSize:'11px',color:'var(--text-faint)',lineHeight:1.8}}>
-            <p>Vale and Mercer Ltd, Registered in England and Wales</p>
+            <p>Vale & Mercer Ltd, Registered in England and Wales</p>
             <p>Company Registration No: 17212434 | ICO Registration No: ZC155397</p>
             <p>Document Reference: VM-PN-001 | Version 2.1 | October 2026</p>
           </div>

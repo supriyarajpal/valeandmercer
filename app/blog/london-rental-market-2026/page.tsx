@@ -11,7 +11,7 @@ const IMAGE = 'https://images.unsplash.com/photo-1513026705753-bc3fffca8bf4?w=14
 const IMAGE_ALT = 'London city skyline at dawn'
 const DATE_PUBLISHED = '2026-07-08'
 const TITLE       = "London's Rental Market in 2026: What's Actually Happening to Rents"
-const DESCRIPTION = "A calm, data-led look at London rents in mid-2026. UK average rent, London growth compared with other regions, supply, and time-to-let. Practical context from Vale and Mercer for anyone searching now."
+const DESCRIPTION = "A calm, data-led look at London rents in mid-2026. UK average rent, London growth compared with other regions, supply, and time-to-let. Practical context from Vale & Mercer for anyone searching now."
 
 export const metadata: Metadata = {
   title: "London Rental Market 2026: What's Happening to Rents",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: SLUG },
   openGraph: {
     type: 'article',
-    title: TITLE + ' | Vale and Mercer',
+    title: TITLE + ' | Vale & Mercer',
     description: DESCRIPTION,
     url: SLUG,
     images: [IMAGE],
@@ -34,7 +34,7 @@ const articleJsonLd = {
   description: DESCRIPTION,
   image: IMAGE,
   datePublished: DATE_PUBLISHED,
-  author: { '@type': 'Organization', name: 'Vale and Mercer', url: SITE_URL },
+  author: { '@type': 'Organization', name: 'Vale & Mercer', url: SITE_URL },
   publisher: { '@id': SITE_URL + '/#organization' },
 }
 
@@ -100,7 +100,7 @@ export default function LondonRentalMarketPost() {
         image={IMAGE}
         imageAlt={IMAGE_ALT}
         sections={sections}
-        signoff="Written by the Vale and Mercer team  ·  July 2026"
+        signoff="Written by the Vale & Mercer team  ·  July 2026"
       />
       <Footer />
     </>

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: SLUG },
   openGraph: {
     type: 'article',
-    title: TITLE + ' | Vale and Mercer',
+    title: TITLE + ' | Vale & Mercer',
     description: DESCRIPTION,
     url: SLUG,
     images: [IMAGE],
@@ -34,7 +34,7 @@ const articleJsonLd = {
   description: DESCRIPTION,
   image: IMAGE,
   datePublished: DATE_PUBLISHED,
-  author: { '@type': 'Organization', name: 'Vale and Mercer', url: SITE_URL },
+  author: { '@type': 'Organization', name: 'Vale & Mercer', url: SITE_URL },
   publisher: { '@id': SITE_URL + '/#organization' },
 }
 
@@ -178,7 +178,7 @@ export default function HowToValuePropertyPost() {
         meta="27 August 2026  ·  7 min read"
         image={IMAGE}
         imageAlt={IMAGE_ALT}
-        signoff="Vale and Mercer Team  ·  27 August 2026"
+        signoff="Vale & Mercer Team  ·  27 August 2026"
       >
         <Reveal y={24} amount={0.25}>
           <div style={{ ...calloutStyle, background: 'var(--surface-2)', borderLeft: '3px solid #A0845C' }}>
@@ -578,7 +578,7 @@ export default function HowToValuePropertyPost() {
 
           <div style={{ background: 'var(--surface-3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '32px', margin: '36px 0', textAlign: 'center' }}>
             <h3 style={{ fontSize: 22, color: 'var(--text)', marginBottom: 12, fontWeight: 400 }}>
-              Planning to Sell Your Property? Our Agents at Vale and Mercer Will Get You a Proper Valuation!
+              Planning to Sell Your Property? Our Agents at Vale & Mercer Will Get You a Proper Valuation!
             </h3>
             <p style={{ fontSize: 15, lineHeight: 1.8, color: 'var(--text-muted)', maxWidth: 580, margin: '0 auto 24px' }}>
               If you are thinking of selling your home and you have not priced it yet, we can help you do that. Contact us today to book a valuation for your property! Also, get notified about the new listings every time we feature one.

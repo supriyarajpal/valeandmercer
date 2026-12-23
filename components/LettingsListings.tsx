@@ -15,7 +15,10 @@ function neighbourhoodOf(area: string): string {
 // currently-available rentals. (Previously the standalone /rent page, folded
 // into /let. The location map and the "coming soon" teaser cards were removed.)
 export default function LettingsListings() {
-  const availableNow = getLiveProperties().filter(p => p.listingType === 'To Let')
+  // Only listings flagged `visibleOnLet` appear here. Older live listings keep
+  // their detail page, sitemap entry and /graph node but are intentionally left
+  // off this grid.
+  const availableNow = getLiveProperties().filter(p => p.listingType === 'To Let' && p.visibleOnLet)
 
   // Non-Canary-Wharf listings grouped for the heading row: each group renders a
   // small-caps label + listing count directly above its card(s), and the groups
@@ -70,13 +73,15 @@ export default function LettingsListings() {
               </div>
             </Reveal>
 
-            {/* Non-Canary-Wharf groups: each a small-caps heading + listing
-                count directly above its card(s), laid out SIDE BY SIDE as grid
-                columns (auto-fill minmax(320px)), the heading row runs
-                horizontally, one label per column, rather than stacking. This
-                is the single, canonical render of these listings. */}
+            {/* Non-Canary-Wharf groups: each is a full-width block, a
+                small-caps heading + listing count above a grid of its card(s).
+                The cards sit SIDE BY SIDE (auto-fill, capped so two cards read
+                at a sensible size rather than ballooning), wrapping to the next
+                row as needed and stacking to one column on narrow screens.
+                Multiple groups stack vertically. Mirrors the Canary Wharf
+                block below. */}
             {otherGroups.length > 0 && (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '64px 36px', alignItems: 'start', marginBottom: canaryWharf.length > 0 ? 88 : 0 }}>
+              <div style={{ display: 'grid', gap: 64, marginBottom: canaryWharf.length > 0 ? 88 : 0 }}>
                 {otherGroups.map(([label, list]) => (
                   <div key={label}>
                     <Reveal y={16} amount={0.15}>
@@ -90,7 +95,7 @@ export default function LettingsListings() {
                         </span>
                       </div>
                     </Reveal>
-                    <Stagger as="div" stagger={0.08} style={{ display: 'flex', flexDirection: 'column', gap: 48 }}>
+                    <Stagger as="div" stagger={0.08} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 400px))', justifyContent: 'start', gap: '48px 36px', alignItems: 'start' }}>
                       {list.map(prop => (
                         <StaggerItem key={prop.slug} as="div">
                           <PropertyCard property={prop} />

@@ -4,7 +4,7 @@ import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
   title: 'Cookie Policy',
-  description: 'Details of every cookie used on the Vale and Mercer website, how to manage your preferences, and how to withdraw consent at any time.',
+  description: 'Details of every cookie used on the Vale & Mercer website, how to manage your preferences, and how to withdraw consent at any time.',
   alternates: { canonical: '/cookies' },
 }
 
@@ -53,7 +53,7 @@ export default function CookiesPage() {
             <h2 style={h2Style}>1. What Are Cookies?</h2>
             <p style={pStyle}>A cookie is a small text file that is downloaded onto your device (computer, smartphone, or tablet) when you visit a website. Cookies allow the website to recognise your device on subsequent visits and to store certain information about your preferences or past actions on the site.</p>
             <p style={pStyle}>Cookies and similar technologies, including tracking pixels, web storage, and device fingerprinting, are regulated in the United Kingdom by the <strong>Privacy and Electronic Communications Regulations 2003 (PECR)</strong>, as amended by the <strong>Data (Use and Access) Act 2025 (DUAA 2025)</strong>, alongside the <strong>UK General Data Protection Regulation (UK GDPR)</strong> and the <strong>Data Protection Act 2018</strong>.</p>
-            <p style={pStyle}>Vale and Mercer Ltd is committed to full compliance with these laws and to being transparent about every cookie or similar technology used on this website.</p>
+            <p style={pStyle}>Vale & Mercer Ltd is committed to full compliance with these laws and to being transparent about every cookie or similar technology used on this website.</p>
           </div>
 
           <div id="cp-2" style={sectionStyle}>
@@ -61,7 +61,7 @@ export default function CookiesPage() {
             <div style={{overflowX:'auto'}}>
               <table style={tableStyle}>
                 <tbody>
-                  {[['Company','Vale and Mercer Ltd'],['Company Registration No','17212434'],['Data Controller','Vale and Mercer Ltd, registered with the ICO under UK GDPR'],['ICO Registration No','ZC155397'],['Cookie enquiries','privacy@valeandmercer.co.uk']].map(([k,v])=>(
+                  {[['Company','Vale & Mercer Ltd'],['Company Registration No','17212434'],['Data Controller','Vale & Mercer Ltd, registered with the ICO under UK GDPR'],['ICO Registration No','ZC155397'],['Cookie enquiries','privacy@valeandmercer.co.uk']].map(([k,v])=>(
                     <tr key={k}><th style={{...thStyle,width:'35%'}}>{k}</th><td style={tdStyle}>{k==='Cookie enquiries'?<a href="mailto:privacy@valeandmercer.co.uk" style={{color:'#A0845C'}}>{v}</a>:v}</td></tr>
                   ))}
                 </tbody>
@@ -71,7 +71,7 @@ export default function CookiesPage() {
 
           <div id="cp-3" style={sectionStyle}>
             <h2 style={h2Style}>3. The Legal Framework: What the Law Requires</h2>
-            <p style={pStyle}>Under Regulation 6 of PECR, Vale and Mercer Ltd must:</p>
+            <p style={pStyle}>Under Regulation 6 of PECR, Vale & Mercer Ltd must:</p>
             <ol style={{paddingLeft:'20px',marginBottom:'12px'}}>
               <li style={liStyle}><strong>Tell you</strong> that cookies are present on this website</li>
               <li style={liStyle}><strong>Explain clearly</strong> what each cookie does and why</li>
@@ -81,13 +81,13 @@ export default function CookiesPage() {
             <p style={pStyle}>Consent must be freely given, specific, informed, unambiguous, and as easy to withdraw as to give, via the "Cookie Settings" link in the footer of every page.</p>
             <div style={{background:'var(--border)',padding:'16px 20px',borderLeft:'3px solid #A0845C',marginTop:'12px'}}>
               <p style={{...pStyle,marginBottom:'4px'}}><strong>Advertising and Marketing Cookies: Important Notice</strong></p>
-              <p style={{...pStyle,marginBottom:0}}>Vale and Mercer Ltd runs Google Ads advertising campaigns. All advertising and remarketing cookies require your <strong>explicit prior consent</strong> under PECR. These cookies are <strong>blocked by default</strong> and only activated if you click "Accept Marketing" on the consent banner.</p>
+              <p style={{...pStyle,marginBottom:0}}>Vale & Mercer Ltd runs Google Ads advertising campaigns. All advertising and remarketing cookies require your <strong>explicit prior consent</strong> under PECR. These cookies are <strong>blocked by default</strong> and only activated if you click "Accept Marketing" on the consent banner.</p>
             </div>
           </div>
 
           <div id="cp-4" style={sectionStyle}>
             <h2 style={h2Style}>4. Cookies Used on This Website</h2>
-            <p style={pStyle}>The cookies on the Vale and Mercer Ltd website fall into four categories. Only strictly necessary cookies are set without prior consent.</p>
+            <p style={pStyle}>The cookies on the Vale & Mercer Ltd website fall into four categories. Only strictly necessary cookies are set without prior consent.</p>
 
             <h3 style={h3Style}>4.1 Strictly Necessary Cookies</h3>
             <p style={pStyle}>These cookies are essential for this website to function. They cannot be disabled. No consent is required. Blocking these cookies will prevent the website from working correctly.</p>
@@ -95,29 +95,29 @@ export default function CookiesPage() {
               <table style={{...tableStyle,minWidth:'600px'}}>
                 <thead><tr><th style={thStyle}>Cookie Name</th><th style={thStyle}>Set By</th><th style={thStyle}>Purpose</th><th style={thStyle}>Data Collected</th><th style={thStyle}>Duration</th></tr></thead>
                 <tbody>
-                  {[['__vercel_live_token','Vercel Inc','Enables the website to be served correctly and securely','Technical routing data only (no personal data identifiable to you)','Session'],['_vercel_jwt','Vercel Inc','Authentication and security token for protected deployments','Encrypted token (no readable personal data)','Session'],['cookie_consent','Vale and Mercer Ltd','Stores your cookie consent preferences so you are not asked again on every page visit','Your consent choices: Accept/Decline per category; timestamp of consent','1 year']].map(([name,by,purpose,data,dur],i)=>(
+                  {[['__vercel_live_token','Vercel Inc','Enables the website to be served correctly and securely','Technical routing data only (no personal data identifiable to you)','Session'],['_vercel_jwt','Vercel Inc','Authentication and security token for protected deployments','Encrypted token (no readable personal data)','Session'],['cookie_consent','Vale & Mercer Ltd','Stores your cookie consent preferences so you are not asked again on every page visit','Your consent choices: Accept/Decline per category; timestamp of consent','1 year']].map(([name,by,purpose,data,dur],i)=>(
                     <tr key={i} style={{background:i%2===0?'var(--surface)':'var(--surface-3)'}}><td style={tdStyle}><code style={codeStyle}>{name}</code></td><td style={tdStyle}>{by}</td><td style={tdStyle}>{purpose}</td><td style={tdStyle}>{data}</td><td style={{...tdStyle,color:'#A0845C'}}>{dur}</td></tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p style={pStyle}><strong>Vercel Note:</strong> Vale and Mercer Ltd's website is built and hosted using Vercel. As the infrastructure provider, Vercel may set technical cookies to deliver the website. Vercel operates as a data processor under a signed Data Processing Agreement. See <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noreferrer" style={{color:'#A0845C'}}>vercel.com/legal/privacy-policy</a> for Vercel's own data practices.</p>
+            <p style={pStyle}><strong>Vercel Note:</strong> Vale & Mercer Ltd's website is built and hosted using Vercel. As the infrastructure provider, Vercel may set technical cookies to deliver the website. Vercel operates as a data processor under a signed Data Processing Agreement. See <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noreferrer" style={{color:'#A0845C'}}>vercel.com/legal/privacy-policy</a> for Vercel's own data practices.</p>
 
             <h3 style={h3Style}>4.2 Analytics Cookies</h3>
-            <p style={pStyle}>These cookies help Vale and Mercer Ltd understand how visitors use this website. This information is used solely to improve the website and is never sold or shared with third parties for their own purposes.</p>
-            <p style={pStyle}><strong>DUAA 2025 Position:</strong> Vale and Mercer Ltd configure Google Analytics 4 to seek qualification for the DUAA 2025 analytics cookie exemption. However, as the ICO has not yet issued finalised guidance for small businesses on this exemption, Vale and Mercer Ltd continues to obtain consent via the cookie banner as an additional compliance safeguard.</p>
+            <p style={pStyle}>These cookies help Vale & Mercer Ltd understand how visitors use this website. This information is used solely to improve the website and is never sold or shared with third parties for their own purposes.</p>
+            <p style={pStyle}><strong>DUAA 2025 Position:</strong> Vale & Mercer Ltd configure Google Analytics 4 to seek qualification for the DUAA 2025 analytics cookie exemption. However, as the ICO has not yet issued finalised guidance for small businesses on this exemption, Vale & Mercer Ltd continues to obtain consent via the cookie banner as an additional compliance safeguard.</p>
             <div style={{overflowX:'auto',marginBottom:'16px'}}>
               <table style={{...tableStyle,minWidth:'600px'}}>
                 <thead><tr><th style={thStyle}>Cookie Name</th><th style={thStyle}>Set By</th><th style={thStyle}>Purpose</th><th style={thStyle}>Duration</th><th style={thStyle}>Consent</th></tr></thead>
                 <tbody>
-                  {[['_ga','Google Analytics 4 (Google LLC)','Distinguishes unique website visitors using a randomly generated identifier','2 years','Yes (via banner)'],['_ga_[ID]','Google Analytics 4','Stores and counts page views for this specific Vale and Mercer GA4 property','2 years','Yes (via banner)'],['_gid','Google Analytics 4','Distinguishes users over a 24-hour period','24 hours','Yes (via banner)']].map(([name,by,purpose,dur,consent],i)=>(
+                  {[['_ga','Google Analytics 4 (Google LLC)','Distinguishes unique website visitors using a randomly generated identifier','2 years','Yes (via banner)'],['_ga_[ID]','Google Analytics 4','Stores and counts page views for this specific Vale & Mercer GA4 property','2 years','Yes (via banner)'],['_gid','Google Analytics 4','Distinguishes users over a 24-hour period','24 hours','Yes (via banner)']].map(([name,by,purpose,dur,consent],i)=>(
                     <tr key={i} style={{background:i%2===0?'var(--surface)':'var(--surface-3)'}}><td style={tdStyle}><code style={codeStyle}>{name}</code></td><td style={tdStyle}>{by}</td><td style={tdStyle}>{purpose}</td><td style={{...tdStyle,color:'#A0845C'}}>{dur}</td><td style={{...tdStyle,fontWeight:500,color:'#A0845C'}}>{consent}</td></tr>
                   ))}
                 </tbody>
               </table>
             </div>
             <div style={{background:'var(--border)',padding:'14px 18px',marginBottom:'16px'}}>
-              <p style={{...pStyle,fontWeight:500,marginBottom:'6px'}}>GA4 Privacy Configuration applied by Vale and Mercer Ltd:</p>
+              <p style={{...pStyle,fontWeight:500,marginBottom:'6px'}}>GA4 Privacy Configuration applied by Vale & Mercer Ltd:</p>
               <ul style={{paddingLeft:'18px',margin:0}}>
                 {['Google Signals: Disabled (no cross-device tracking)','Data sharing with Google products and services: Disabled','Data retention period: 2 months minimum (deleted automatically)','IP anonymisation: Enabled (your precise IP address is never stored)','Demographic and interest reporting: Disabled'].map(item=>(
                   <li key={item} style={{...liStyle,marginBottom:'2px'}}>{item}</li>
@@ -135,7 +135,7 @@ export default function CookiesPage() {
               <table style={{...tableStyle,minWidth:'600px'}}>
                 <thead><tr><th style={thStyle}>Cookie Name</th><th style={thStyle}>Set By</th><th style={thStyle}>Purpose</th><th style={thStyle}>Duration</th><th style={thStyle}>Consent</th></tr></thead>
                 <tbody>
-                  {[['_gcl_au','Google Ads (Google LLC)','Conversion tracking: links a click on a Vale and Mercer Ltd Google Ad to a subsequent action taken on this website','3 months','Yes (explicit)'],['IDE','Google LLC (DoubleClick)','Remarketing: records that you visited this website so Google can show you Vale and Mercer Ltd advertisements on other websites','13 months','Yes (explicit)'],['DSID','Google LLC (DoubleClick)','Used in conjunction with IDE to sync your advertising ID across Google ad platforms','2 weeks','Yes (explicit)'],['__gads / __gpi','Google LLC','Stores advertising preferences and prevents the same ad from being shown too many times','13 months','Yes (explicit)'],['_gac_[ID]','Google Ads (Google LLC)','Links Google Ads campaign data to conversions recorded in GA4','90 days','Yes (explicit)']].map(([name,by,purpose,dur,consent],i)=>(
+                  {[['_gcl_au','Google Ads (Google LLC)','Conversion tracking: links a click on a Vale & Mercer Ltd Google Ad to a subsequent action taken on this website','3 months','Yes (explicit)'],['IDE','Google LLC (DoubleClick)','Remarketing: records that you visited this website so Google can show you Vale & Mercer Ltd advertisements on other websites','13 months','Yes (explicit)'],['DSID','Google LLC (DoubleClick)','Used in conjunction with IDE to sync your advertising ID across Google ad platforms','2 weeks','Yes (explicit)'],['__gads / __gpi','Google LLC','Stores advertising preferences and prevents the same ad from being shown too many times','13 months','Yes (explicit)'],['_gac_[ID]','Google Ads (Google LLC)','Links Google Ads campaign data to conversions recorded in GA4','90 days','Yes (explicit)']].map(([name,by,purpose,dur,consent],i)=>(
                     <tr key={i} style={{background:i%2===0?'var(--surface)':'var(--surface-3)'}}><td style={tdStyle}><code style={codeStyle}>{name}</code></td><td style={tdStyle}>{by}</td><td style={tdStyle}>{purpose}</td><td style={{...tdStyle,color:'#A0845C'}}>{dur}</td><td style={{...tdStyle,fontWeight:500,color:'#A0845C'}}>{consent}</td></tr>
                   ))}
                 </tbody>
@@ -150,7 +150,7 @@ export default function CookiesPage() {
 
           <div id="cp-5" style={sectionStyle}>
             <h2 style={h2Style}>5. Cookies Set by Third Parties</h2>
-            <p style={pStyle}>Some cookies are set by third-party organisations whose services are integrated into this website. Vale and Mercer Ltd does not control these third parties' broader cookie practices.</p>
+            <p style={pStyle}>Some cookies are set by third-party organisations whose services are integrated into this website. Vale & Mercer Ltd does not control these third parties' broader cookie practices.</p>
             <div style={{overflowX:'auto'}}>
               <table style={tableStyle}>
                 <thead><tr><th style={thStyle}>Third Party</th><th style={thStyle}>Role on This Site</th><th style={thStyle}>Their Privacy and Cookie Policy</th></tr></thead>
@@ -166,7 +166,7 @@ export default function CookiesPage() {
           <div id="cp-6" style={sectionStyle}>
             <h2 style={h2Style}>6. How to Manage Your Cookie Preferences</h2>
             <h3 style={h3Style}>Via the Cookie Consent Banner</h3>
-            <p style={pStyle}>When you first visit the Vale and Mercer Ltd website, a cookie consent banner will be displayed. You can accept or decline each category of non-essential cookie separately. You can change your preferences at any time using the <strong>"Cookie Settings"</strong> link in the footer of every page on this website.</p>
+            <p style={pStyle}>When you first visit the Vale & Mercer Ltd website, a cookie consent banner will be displayed. You can accept or decline each category of non-essential cookie separately. You can change your preferences at any time using the <strong>"Cookie Settings"</strong> link in the footer of every page on this website.</p>
             <h3 style={h3Style}>Via Your Browser Settings</h3>
             <p style={pStyle}>You can manage or delete cookies at any time through your browser settings. Deleting cookies will remove your stored consent preferences. The cookie consent banner will reappear on your next visit.</p>
             <h3 style={h3Style}>Opting Out of Google Analytics</h3>
@@ -177,7 +177,7 @@ export default function CookiesPage() {
 
           <div id="cp-7" style={sectionStyle}>
             <h2 style={h2Style}>7. Consent Record and Withdrawal</h2>
-            <p style={pStyle}>Vale and Mercer Ltd records your cookie consent choice via the <code style={codeStyle}>cookie_consent</code> cookie. This ensures you are not asked again on every visit.</p>
+            <p style={pStyle}>Vale & Mercer Ltd records your cookie consent choice via the <code style={codeStyle}>cookie_consent</code> cookie. This ensures you are not asked again on every visit.</p>
             <p style={pStyle}><strong>To withdraw consent at any time:</strong></p>
             <ul style={{paddingLeft:'20px',marginBottom:'12px'}}>
               <li style={liStyle}>Click <strong>"Cookie Settings"</strong> in the footer and change your preferences. Non-essential cookies will be deactivated immediately</li>
@@ -195,7 +195,7 @@ export default function CookiesPage() {
 
           <div id="cp-9" style={sectionStyle}>
             <h2 style={h2Style}>9. Changes to This Cookie Policy</h2>
-            <p style={pStyle}>Vale and Mercer Ltd will update this Cookie Policy before:</p>
+            <p style={pStyle}>Vale & Mercer Ltd will update this Cookie Policy before:</p>
             <ul style={{paddingLeft:'20px',marginBottom:'12px'}}>
               {['Any new cookie or tracking technology is added to the website','The purpose or duration of an existing cookie changes','A new advertising campaign is launched using a new cookie or pixel','The law changes (including further ICO guidance under the DUAA 2025)'].map(item=>(
                 <li key={item} style={liStyle}>{item}</li>
@@ -207,7 +207,7 @@ export default function CookiesPage() {
           <div id="cp-10" style={sectionStyle}>
             <h2 style={h2Style}>10. Contact and Complaints</h2>
             <p style={pStyle}><strong>Data Protection enquiries and cookie questions:</strong><br/>Email: <a href="mailto:privacy@valeandmercer.co.uk" style={{color:'#A0845C'}}>privacy@valeandmercer.co.uk</a></p>
-            <p style={pStyle}>If you believe Vale and Mercer Ltd has not handled your cookie data correctly, you have the right to lodge a complaint with the Information Commissioner's Office:</p>
+            <p style={pStyle}>If you believe Vale & Mercer Ltd has not handled your cookie data correctly, you have the right to lodge a complaint with the Information Commissioner's Office:</p>
             <div style={{background:'var(--border)',padding:'16px 20px',fontSize:'13px',color:'var(--text-muted)',lineHeight:1.9}}>
               <p>Website: <a href="https://ico.org.uk/make-a-complaint" target="_blank" rel="noreferrer" style={{color:'#A0845C'}}>ico.org.uk/make-a-complaint</a></p>
               <p>Telephone: 0303 123 1113</p>
@@ -216,7 +216,7 @@ export default function CookiesPage() {
           </div>
 
           <div style={{borderTop:'0.5px solid var(--border)',paddingTop:'24px',fontSize:'11px',color:'var(--text-faint)',lineHeight:1.8}}>
-            <p>Vale and Mercer Ltd, Registered in England and Wales</p>
+            <p>Vale & Mercer Ltd, Registered in England and Wales</p>
             <p>Company Registration No: 17212434 | ICO Registration No: ZC155397</p>
             <p>Document Reference: VM-CP-001 | Version 1.1 | May 2026</p>
             <p>Legal basis: PECR 2003 (as amended), Data (Use and Access) Act 2025, UK GDPR Art. 6(1)(a), DPA 2018</p>

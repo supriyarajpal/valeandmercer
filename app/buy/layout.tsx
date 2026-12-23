@@ -4,7 +4,7 @@ const SITE_URL = 'https://valeandmercer.co.uk'
 
 export const metadata: Metadata = {
   title: 'New Homes in London',
-  description: 'New homes and residential sales in London from Vale and Mercer. Register your interest and hear about new listings before they reach the open market.',
+  description: 'New homes and residential sales in London from Vale & Mercer. Register your interest and hear about new listings before they reach the open market.',
   alternates: { canonical: '/buy' },
 }
 

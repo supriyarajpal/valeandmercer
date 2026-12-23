@@ -11,7 +11,7 @@ const IMAGE = 'https://images.unsplash.com/photo-1510265236892-329bfd7de7a1?w=14
 const IMAGE_ALT = 'Leafy London residential street with a period terrace'
 const DATE_PUBLISHED = '2026-07-08'
 const TITLE       = "What the Renters' Rights Act Means for London Tenants and Landlords in 2026"
-const DESCRIPTION = "How the Renters' Rights Act, in force in England since 1 May 2026, changes bidding wars, rent increases, and how London homes are advertised. Practical guidance from Vale and Mercer for tenants and landlords."
+const DESCRIPTION = "How the Renters' Rights Act, in force in England since 1 May 2026, changes bidding wars, rent increases, and how London homes are advertised. Practical guidance from Vale & Mercer for tenants and landlords."
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: SLUG },
   openGraph: {
     type: 'article',
-    title: TITLE + ' | Vale and Mercer',
+    title: TITLE + ' | Vale & Mercer',
     description: DESCRIPTION,
     url: SLUG,
     images: [IMAGE],
@@ -34,7 +34,7 @@ const articleJsonLd = {
   description: DESCRIPTION,
   image: IMAGE,
   datePublished: DATE_PUBLISHED,
-  author: { '@type': 'Organization', name: 'Vale and Mercer', url: SITE_URL },
+  author: { '@type': 'Organization', name: 'Vale & Mercer', url: SITE_URL },
   publisher: { '@id': SITE_URL + '/#organization' },
 }
 
@@ -74,7 +74,7 @@ const sections = [
     p: 'For tenants, the search process is now more transparent. What you see advertised is what you pay if you take the property. For landlords, the message is straightforward: price it right first time, offer a fair tenancy, and communicate clearly with tenants about any future changes. Both sides now have a clearer set of expectations to work within.',
   },
   {
-    h: 'How we work with the new rules at Vale and Mercer',
+    h: 'How we work with the new rules at Vale & Mercer',
     p: 'We advise landlords honestly on realistic asking rents backed by recent local evidence, and we take a clean, transparent approach to tenant applications. Tenants who register with us know the advertised rent is the rent. If you are letting a property in London and want a straight conversation about how to price it under the new rules, get in touch.',
   },
 ]
@@ -100,7 +100,7 @@ export default function RentersRightsActPost() {
         image={IMAGE}
         imageAlt={IMAGE_ALT}
         sections={sections}
-        signoff="Written by the Vale and Mercer team  ·  July 2026"
+        signoff="Written by the Vale & Mercer team  ·  July 2026"
       />
       <Footer />
     </>

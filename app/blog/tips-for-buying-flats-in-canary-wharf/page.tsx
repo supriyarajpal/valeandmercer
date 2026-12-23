@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: SLUG },
   openGraph: {
     type: 'article',
-    title: TITLE + ' | Vale and Mercer',
+    title: TITLE + ' | Vale & Mercer',
     description: DESCRIPTION,
     url: SLUG,
     images: [IMAGE],
@@ -34,7 +34,7 @@ const articleJsonLd = {
   description: DESCRIPTION,
   image: IMAGE,
   datePublished: DATE_PUBLISHED,
-  author: { '@type': 'Organization', name: 'Vale and Mercer', url: SITE_URL },
+  author: { '@type': 'Organization', name: 'Vale & Mercer', url: SITE_URL },
   publisher: { '@id': SITE_URL + '/#organization' },
 }
 
@@ -65,7 +65,7 @@ const faqsJsonLd = {
       name: 'Can I get a mortgage on a Canary Wharf flat with an EWS1 B2 rating?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes, but only if an official remediation plan is in place and funded. Major UK lenders will consider financing B2-rated flats provided the original developer or government fund has formally committed to covering remediation costs under the Building Safety Act 2022. At Vale and Mercer, we verify building safety documentation before arranging viewings.',
+        text: 'Yes, but only if an official remediation plan is in place and funded. Major UK lenders will consider financing B2-rated flats provided the original developer or government fund has formally committed to covering remediation costs under the Building Safety Act 2022. At Vale & Mercer, we verify building safety documentation before arranging viewings.',
       },
     },
     {
@@ -186,7 +186,7 @@ export default function TipsForBuyingFlatsInCanaryWharfPost() {
         meta="20 August 2026  ·  9 min read"
         image={IMAGE}
         imageAlt={IMAGE_ALT}
-        signoff="Vale and Mercer Team  ·  20 August 2026"
+        signoff="Vale & Mercer Team  ·  20 August 2026"
       >
         <Reveal y={24} amount={0.25}>
           <p style={pStyle}>
@@ -205,7 +205,7 @@ export default function TipsForBuyingFlatsInCanaryWharfPost() {
             <ul style={{ paddingLeft: 20, margin: 0 }}>
               <li style={liStyle}><strong>Look beyond price:</strong> Assess building-level value, lease length, service charges, safety, and transaction costs.</li>
               <li style={liStyle}><strong>Buy with confidence:</strong> Compare Canary Wharf micro-locations based on lifestyle, resale potential, and financial goals.</li>
-              <li style={liStyle}><strong>Find your home:</strong> Vale and Mercer can help you explore carefully selected Canary Wharf properties and opportunities.</li>
+              <li style={liStyle}><strong>Find your home:</strong> Vale & Mercer can help you explore carefully selected Canary Wharf properties and opportunities.</li>
             </ul>
           </div>
 
@@ -680,7 +680,7 @@ export default function TipsForBuyingFlatsInCanaryWharfPost() {
           </div>
 
           <p style={pStyle}>
-            At Vale and Mercer, our listening-focused approach lets us learn everything about your needs before showing you a listing. By giving you pre-market access to properties, we help you beat the competition in the busy property market of Canary Wharf.
+            At Vale & Mercer, our listening-focused approach lets us learn everything about your needs before showing you a listing. By giving you pre-market access to properties, we help you beat the competition in the busy property market of Canary Wharf.
           </p>
         </Reveal>
 
@@ -698,7 +698,7 @@ export default function TipsForBuyingFlatsInCanaryWharfPost() {
               Are You Looking For Flats For Sale In Canary Wharf?
             </h3>
             <p style={{ fontSize: 15, lineHeight: 1.8, color: 'var(--text-muted)', maxWidth: 580, margin: '0 auto 24px' }}>
-              Vale and Mercer can help you navigate the local market with carefully selected properties and informed guidance. Explore available homes, compare opportunities across Canary Wharf's micro-locations, and find a property that aligns with your budget, lifestyle, and investment objectives. Book your free valuation today!
+              Vale & Mercer can help you navigate the local market with carefully selected properties and informed guidance. Explore available homes, compare opportunities across Canary Wharf's micro-locations, and find a property that aligns with your budget, lifestyle, and investment objectives. Book your free valuation today!
             </p>
             <Link
               href="/buy"
@@ -725,7 +725,7 @@ export default function TipsForBuyingFlatsInCanaryWharfPost() {
           <h2 style={h2Style}>Frequently Asked Questions</h2>
           {[
             ['What is the average service charge for a flat in Canary Wharf?', 'Service charges typically range between £5.50 and £9.50 per square foot per year for established towers, while high-amenity developments with swimming pools and 24-hour concierge can reach £10.00-£12.50 per sq ft. Always ask your solicitor to review three years of historical service charge accounts to check for upcoming special levies.'],
-            ['Can I get a mortgage on a Canary Wharf flat with an EWS1 B2 rating?', 'Yes, but only if an official remediation plan is in place and funded. Major UK lenders will consider financing B2-rated flats provided the original developer or government fund has formally committed to covering remediation costs under the Building Safety Act 2022. At Vale and Mercer, we verify building safety documentation before arranging viewings.'],
+            ['Can I get a mortgage on a Canary Wharf flat with an EWS1 B2 rating?', 'Yes, but only if an official remediation plan is in place and funded. Major UK lenders will consider financing B2-rated flats provided the original developer or government fund has formally committed to covering remediation costs under the Building Safety Act 2022. At Vale & Mercer, we verify building safety documentation before arranging viewings.'],
             ['Is Wood Wharf better for investment than South Quay or resale estate towers?', 'Wood Wharf commands the highest price per square foot (£1,150-£1,450/sq ft) and yields lower gross returns (approx. 3.8%-4.2%), but offers long-term capital growth and brand-new 999-year leases. South Quay and resale estate towers offer superior rental yields (4.8%-5.5%) and lower entry costs per square foot, making them popular for income-focused investors.'],
             ['What hidden costs should I expect when buying a leasehold flat in E14?', 'Beyond your deposit and Stamp Duty, budget £5,000 to £15,000 for legal/conveyancing fees, Level 2/3 physical surveys, mortgage arrangement fees, and leasehold administration costs, including freeholder notice of transfer fees and lease assignment charges.'],
             ['How Can I Gain Access To Canary Wharf Flats Before They Are Snapped Up On Main Public Property Portals?', 'We directly address this issue by giving registered clients access to property listings before they reach the major portals. You can register on our website to get notified immediately about incoming listings with a free valuation.'],

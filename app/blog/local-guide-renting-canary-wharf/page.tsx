@@ -11,7 +11,7 @@ const IMAGE = 'https://images.unsplash.com/photo-1664624447750-39756899f4a7?w=14
 const IMAGE_ALT = 'Canary Wharf towers seen across the River Thames'
 const DATE_PUBLISHED = '2026-07-08'
 const TITLE       = "A Local's Guide to Renting in Canary Wharf"
-const DESCRIPTION = 'Vale and Mercer on renting in Canary Wharf. Transport, resident profile, what is nearby, and the kind of buildings the area is known for. A grounded read before you book viewings.'
+const DESCRIPTION = 'Vale & Mercer on renting in Canary Wharf. Transport, resident profile, what is nearby, and the kind of buildings the area is known for. A grounded read before you book viewings.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: SLUG },
   openGraph: {
     type: 'article',
-    title: TITLE + ' | Vale and Mercer',
+    title: TITLE + ' | Vale & Mercer',
     description: DESCRIPTION,
     url: SLUG,
     images: [IMAGE],
@@ -34,7 +34,7 @@ const articleJsonLd = {
   description: DESCRIPTION,
   image: IMAGE,
   datePublished: DATE_PUBLISHED,
-  author: { '@type': 'Organization', name: 'Vale and Mercer', url: SITE_URL },
+  author: { '@type': 'Organization', name: 'Vale & Mercer', url: SITE_URL },
   publisher: { '@id': SITE_URL + '/#organization' },
 }
 
@@ -100,7 +100,7 @@ export default function CanaryWharfGuidePost() {
         image={IMAGE}
         imageAlt={IMAGE_ALT}
         sections={sections}
-        signoff="Written by the Vale and Mercer team  ·  July 2026"
+        signoff="Written by the Vale & Mercer team  ·  July 2026"
       />
       <Footer />
     </>

@@ -13,8 +13,8 @@ import GetInTouch from '@/components/GetInTouch'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Vale and Mercer | London Residential Property Agency',
-  description: 'London lettings, sales and valuations from Vale and Mercer, an independent London estate agency for lettings, new homes and student lets.',
+  title: 'Vale & Mercer | London Residential Property Agency',
+  description: 'London lettings, sales and valuations from Vale & Mercer, an independent London estate agency for lettings, new homes and student lets.',
   alternates: { canonical: '/' },
 }
 
@@ -25,7 +25,7 @@ const webSiteJsonLd = {
   '@type': 'WebSite',
   '@id': 'https://valeandmercer.co.uk/#website',
   url: 'https://valeandmercer.co.uk',
-  name: 'Vale and Mercer',
+  name: 'Vale & Mercer',
   publisher: { '@id': 'https://valeandmercer.co.uk/#organization' },
 }
 

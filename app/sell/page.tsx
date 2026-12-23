@@ -9,7 +9,7 @@ const SITE_URL = 'https://valeandmercer.co.uk'
 
 export const metadata: Metadata = {
   title: 'Sell Your London Home',
-  description: 'Sell your London property with Vale and Mercer. Honest pricing, professional presentation and careful negotiation from an independent London agency.',
+  description: 'Sell your London property with Vale & Mercer. Honest pricing, professional presentation and careful negotiation from an independent London agency.',
   alternates: { canonical: '/sell' },
 }
 
@@ -73,7 +73,7 @@ export default function SellPage() {
 
             <Reveal y={28} amount={0.25}>
               <div style={{ maxWidth: 720 }}>
-                <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 14 }}>Why Vale and Mercer</p>
+                <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 14 }}>Why Vale & Mercer</p>
                 <h2 style={{ color: 'var(--text)', marginBottom: 22 }}>
                   Selling your home <span style={{ color: '#A0845C', fontStyle: 'italic' }}>the right way</span>
                 </h2>

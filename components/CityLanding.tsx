@@ -82,7 +82,7 @@ export default function CityLanding({ data }: { data: CityLandingData }) {
         </div>
 
         {/* Content shares the navbar's geometry (var(--gutter) outer, maxWidth
-            1280 inner), so the H1 left edge lines up with the Vale and Mercer
+            1280 inner), so the H1 left edge lines up with the Vale & Mercer
             logo. The headline is white on all cities for contrast on the photo. */}
         <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: '0 var(--gutter)', paddingBottom: 'clamp(56px, 11vh, 120px)' }}>
           <div style={{ width: '100%', maxWidth: 1280, margin: '0 auto', display: 'flex', flexDirection: 'column' }}>

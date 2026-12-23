@@ -8,7 +8,7 @@ Keep these in mind on every change. They override defaults.
 - No em dashes or en dashes anywhere: copy, data, metadata, alt text, generated strings. Use a comma, a full stop, "to", or a plain hyphen. Numeric ranges and address numbers use a plain hyphen. `scripts/check-dashes.mjs` runs on `prebuild` and fails the build on any hit.
 
 ## Brand and copy
-- Always "Vale and Mercer", never "Vale &".
+- Always "Vale & Mercer" (with the ampersand) in anything shown to a user, never "Vale and Mercer". The domain, email addresses and URLs stay "valeandmercer.co.uk" (unchanged).
 - Do not change site copy unless asked.
 - Raghav's phone number is never displayed.
 

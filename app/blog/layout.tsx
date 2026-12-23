@@ -4,7 +4,7 @@ const SITE_URL = 'https://valeandmercer.co.uk'
 
 export const metadata: Metadata = {
   title: 'London Property Journal',
-  description: 'Insight and advice on the London property and rental market, local area guides, regulation updates, and student lettings guidance from the Vale and Mercer journal.',
+  description: 'Insight and advice on the London property and rental market, local area guides, regulation updates, and student lettings guidance from the Vale & Mercer journal.',
   alternates: { canonical: '/blog' },
 }
 

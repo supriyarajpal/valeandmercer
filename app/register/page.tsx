@@ -32,7 +32,7 @@ export default function RegisterPage() {
     try {
       const ok = await submitToWeb3Forms({
         subject: 'Property Alert Registration: ' + fullName,
-        from_name: 'Vale and Mercer Website',
+        from_name: 'Vale & Mercer Website',
         replyto: form.email,
         'Form': 'Property Alert Registration',
         'Name': fullName,

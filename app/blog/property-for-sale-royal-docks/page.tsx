@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: SLUG },
   openGraph: {
     type: 'article',
-    title: TITLE + ' | Vale and Mercer',
+    title: TITLE + ' | Vale & Mercer',
     description: DESCRIPTION,
     url: SLUG,
     images: [IMAGE],
@@ -34,7 +34,7 @@ const articleJsonLd = {
   description: DESCRIPTION,
   image: IMAGE,
   datePublished: DATE_PUBLISHED,
-  author: { '@type': 'Organization', name: 'Vale and Mercer', url: SITE_URL },
+  author: { '@type': 'Organization', name: 'Vale & Mercer', url: SITE_URL },
   publisher: { '@id': SITE_URL + '/#organization' },
 }
 
@@ -106,7 +106,7 @@ export default function PropertyForSaleRoyalDocksPost() {
         meta="26 August 2026  ·  7 min read"
         image={IMAGE}
         imageAlt={IMAGE_ALT}
-        signoff="Vale and Mercer Team  ·  26 August 2026"
+        signoff="Vale & Mercer Team  ·  26 August 2026"
       >
         <Reveal y={24} amount={0.25}>
           <p style={leadStyle}>
@@ -250,7 +250,7 @@ export default function PropertyForSaleRoyalDocksPost() {
               Looking To Buy Or Let Property In Royal Docks?
             </h3>
             <p style={{ fontSize: 15, lineHeight: 1.8, color: 'var(--text-muted)', maxWidth: 580, margin: '0 auto 24px' }}>
-              Vale and Mercer can provide local guidance on pricing, rental potential, development differences and market demand. Whether you are searching for a waterfront home or preparing a property for tenants, register your interest today for informed advice and access to suitable Royal Docks opportunities.
+              Vale & Mercer can provide local guidance on pricing, rental potential, development differences and market demand. Whether you are searching for a waterfront home or preparing a property for tenants, register your interest today for informed advice and access to suitable Royal Docks opportunities.
             </p>
             <Link
               href="/register"

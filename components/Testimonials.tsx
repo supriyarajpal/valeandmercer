@@ -4,8 +4,8 @@ import { motion } from 'framer-motion'
 import { Reveal } from '@/components/Reveal'
 
 const testimonials = [
-  { quote: 'Vale and Mercer found us our Chelsea home in 11 days. We were nervous first-time buyers and they made every step feel simple and safe.', name: 'Sarah M.', role: 'First-time buyer, Chelsea' },
-  { quote: 'After three disappointing agents, Vale and Mercer sold our Fulham flat above asking price in under two weeks. Genuinely outstanding.', name: 'James & Rachel T.', role: 'Sellers, Fulham SW6' },
+  { quote: 'Vale & Mercer found us our Chelsea home in 11 days. We were nervous first-time buyers and they made every step feel simple and safe.', name: 'Sarah M.', role: 'First-time buyer, Chelsea' },
+  { quote: 'After three disappointing agents, Vale & Mercer sold our Fulham flat above asking price in under two weeks. Genuinely outstanding.', name: 'James & Rachel T.', role: 'Sellers, Fulham SW6' },
   { quote: 'I was relocating from abroad and they handled everything. Professional, warm, and completely trustworthy.', name: 'Priya K.', role: 'Buyer, Notting Hill' },
   { quote: 'As a landlord with three properties, I have never felt more looked after. They find the right tenants every time.', name: 'David L.', role: 'Landlord, Kensington' },
   { quote: 'They understood exactly what we needed. No pushy sales, just honest advice. We found our forever home.', name: 'Mark & Sophie W.', role: 'Family buyers, South Kensington' },

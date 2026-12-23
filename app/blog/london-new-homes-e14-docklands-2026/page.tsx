@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: SLUG },
   openGraph: {
     type: 'article',
-    title: TITLE + ' | Vale and Mercer',
+    title: TITLE + ' | Vale & Mercer',
     description: DESCRIPTION,
     url: SLUG,
     images: [IMAGE],
@@ -34,7 +34,7 @@ const articleJsonLd = {
   description: DESCRIPTION,
   image: IMAGE,
   datePublished: DATE_PUBLISHED,
-  author: { '@type': 'Organization', name: 'Vale and Mercer', url: SITE_URL },
+  author: { '@type': 'Organization', name: 'Vale & Mercer', url: SITE_URL },
   publisher: { '@id': SITE_URL + '/#organization' },
 }
 
@@ -150,7 +150,7 @@ export default function E14DocklandsBuyerGuidePost() {
         meta="2 September 2026  ·  9 min read"
         image={IMAGE}
         imageAlt={IMAGE_ALT}
-        signoff="Vale and Mercer Team  ·  2 September 2026"
+        signoff="Vale & Mercer Team  ·  2 September 2026"
       >
         <Reveal y={24} amount={0.25}>
           <p style={leadStyle}>
@@ -349,7 +349,7 @@ export default function E14DocklandsBuyerGuidePost() {
               Not Sure Where to Begin Your New Home Browsing in the UK?
             </h3>
             <p style={{ fontSize: 15, lineHeight: 1.8, color: 'var(--text-muted)', maxWidth: 580, margin: '0 auto 24px' }}>
-              At Vale and Mercer, our local specialists can walk you through current listings, realistic price comparisons, and the neighbourhood details that never quite make it into an online listing. Get in touch to start your search with confidence!
+              At Vale & Mercer, our local specialists can walk you through current listings, realistic price comparisons, and the neighbourhood details that never quite make it into an online listing. Get in touch to start your search with confidence!
             </p>
             <Link
               href="/buy"

@@ -5,7 +5,7 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Website Terms of Use',
-  description: 'Terms governing use of the Vale and Mercer website, including acceptance, intellectual property, and limitation of liability.',
+  description: 'Terms governing use of the Vale & Mercer website, including acceptance, intellectual property, and limitation of liability.',
   alternates: { canonical: '/terms' },
 }
 
@@ -26,11 +26,11 @@ export default function TermsPage() {
 
           <div id="s1" style={sectionStyle}>
             <h2 style={h2Style}>1. Who We Are</h2>
-            <p style={pStyle}>This website is operated by Vale and Mercer Ltd, a company registered in England and Wales.</p>
+            <p style={pStyle}>This website is operated by Vale & Mercer Ltd, a company registered in England and Wales.</p>
             <div style={{overflowX:'auto'}}>
               <table style={{width:'100%',borderCollapse:'collapse',fontSize:'13px'}}>
                 <tbody>
-                  {[['Company Name','Vale and Mercer Ltd'],['Company Registration No','17212434'],['Registered Office','124 City Road, London EC1V 2NX'],['Email','privacy@valeandmercer.co.uk'],['ICO Registration No','ZC155397']].map(([k,v])=>(
+                  {[['Company Name','Vale & Mercer Ltd'],['Company Registration No','17212434'],['Registered Office','124 City Road, London EC1V 2NX'],['Email','privacy@valeandmercer.co.uk'],['ICO Registration No','ZC155397']].map(([k,v])=>(
                     <tr key={k} style={{borderBottom:'0.5px solid var(--border)'}}>
                       <td style={{padding:'10px 12px 10px 0',color:'var(--text-faint)',width:'40%',fontWeight:500,fontSize:'13px'}}>{k}</td>
                       <td style={{padding:'10px 0',color:'var(--text-muted)',fontSize:'13px'}}>{k==='Email'?<a href="mailto:privacy@valeandmercer.co.uk" style={{color:'#A0845C'}}>{v}</a>:v}</td>
@@ -60,7 +60,7 @@ export default function TermsPage() {
 
           <div id="s4" style={sectionStyle}>
             <h2 style={h2Style}>4. Registering Your Interest</h2>
-            <p style={pStyle}>When you submit an enquiry or interest registration form on this website, you are not entering into a contract with Vale and Mercer Ltd. You are simply requesting that we contact you. No legally binding agreement is created until a formal instruction letter or tenancy agreement has been signed by both parties.</p>
+            <p style={pStyle}>When you submit an enquiry or interest registration form on this website, you are not entering into a contract with Vale & Mercer Ltd. You are simply requesting that we contact you. No legally binding agreement is created until a formal instruction letter or tenancy agreement has been signed by both parties.</p>
             <p style={pStyle}>We will use the information you provide solely to respond to your enquiry and, where you have consented, to send you relevant property updates. For full details of how we handle your data, see our <Link href="/privacy" style={{color:'#A0845C'}}>Privacy Notice</Link>.</p>
           </div>
 
@@ -72,13 +72,13 @@ export default function TermsPage() {
 
           <div id="s6" style={sectionStyle}>
             <h2 style={h2Style}>6. Intellectual Property</h2>
-            <p style={pStyle}>All content on this website, including text, photographs, property descriptions, graphics, and the Vale and Mercer Ltd name and branding, is owned by or licensed to Vale and Mercer Ltd and is protected by copyright and other intellectual property laws.</p>
+            <p style={pStyle}>All content on this website, including text, photographs, property descriptions, graphics, and the Vale & Mercer Ltd name and branding, is owned by or licensed to Vale & Mercer Ltd and is protected by copyright and other intellectual property laws.</p>
             <p style={pStyle}>You may view and print pages from this website for your own personal, non-commercial use only. You must not copy, reproduce, republish, or distribute any content from this website for commercial purposes without our prior written permission.</p>
           </div>
 
           <div id="s7" style={sectionStyle}>
             <h2 style={h2Style}>7. Third-Party Links</h2>
-            <p style={pStyle}>This website may contain links to third-party websites, including property portals and regulatory bodies. These links are provided for your convenience only. Vale and Mercer Ltd has no control over the content of those websites and accepts no responsibility for them or for any loss or damage that may arise from your use of them.</p>
+            <p style={pStyle}>This website may contain links to third-party websites, including property portals and regulatory bodies. These links are provided for your convenience only. Vale & Mercer Ltd has no control over the content of those websites and accepts no responsibility for them or for any loss or damage that may arise from your use of them.</p>
           </div>
 
           <div id="s8" style={sectionStyle}>
@@ -89,7 +89,7 @@ export default function TermsPage() {
 
           <div id="s9" style={sectionStyle}>
             <h2 style={h2Style}>9. Limitation of Liability</h2>
-            <p style={pStyle}>To the fullest extent permitted by law, Vale and Mercer Ltd excludes all liability for any loss or damage, whether direct, indirect, or consequential, arising from:</p>
+            <p style={pStyle}>To the fullest extent permitted by law, Vale & Mercer Ltd excludes all liability for any loss or damage, whether direct, indirect, or consequential, arising from:</p>
             <ul style={{paddingLeft:'20px',marginBottom:'12px'}}>
               {['Your use of, or inability to use, this website','Any reliance placed on information published on this website','Any interruption, suspension, or termination of the website'].map(item=>(
                 <li key={item} style={liStyle}>{item}</li>
@@ -119,7 +119,7 @@ export default function TermsPage() {
           </div>
 
           <div style={{borderTop:'0.5px solid var(--border)',paddingTop:'24px',fontSize:'11px',color:'var(--text-faint)',lineHeight:1.8}}>
-            <p>Vale and Mercer Ltd, Registered in England and Wales</p>
+            <p>Vale & Mercer Ltd, Registered in England and Wales</p>
             <p>Company Registration No: 17212434 | ICO Registration No: ZC155397</p>
           </div>
         </div>

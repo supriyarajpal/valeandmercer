@@ -8,7 +8,7 @@ const SLUG = '/blog/student-lettings-london-guide'
 const IMAGE = 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1400&q=85'
 const DATE_PUBLISHED = '2026-03-01'
 const TITLE = 'Student Lettings in London: The Practical Guide'
-const DESC = 'A Vale and Mercer guide to student lettings in London. What nobody tells you before you start renting, from tenancy contracts to deposits and guarantors.'
+const DESC = 'A Vale & Mercer guide to student lettings in London. What nobody tells you before you start renting, from tenancy contracts to deposits and guarantors.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   alternates: { canonical: SLUG },
   openGraph: {
     type: 'article',
-    title: TITLE + ' | Vale and Mercer',
+    title: TITLE + ' | Vale & Mercer',
     description: DESC,
     url: SLUG,
     images: [IMAGE],
@@ -31,7 +31,7 @@ const articleJsonLd = {
   description: DESC,
   image: IMAGE,
   datePublished: DATE_PUBLISHED,
-  author: { '@type': 'Organization', name: 'Vale and Mercer', url: SITE_URL },
+  author: { '@type': 'Organization', name: 'Vale & Mercer', url: SITE_URL },
   publisher: { '@id': SITE_URL + '/#organization' },
 }
 
@@ -74,7 +74,7 @@ export default function BlogPost3() {
         image="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1400&q=85"
         imageAlt="London student flat interior"
         sections={sections}
-        signoff="Written by the Vale and Mercer team  ·  March 2026"
+        signoff="Written by the Vale & Mercer team  ·  March 2026"
       />
       <Footer />
     </>

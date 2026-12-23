@@ -298,7 +298,7 @@ export function buildGraphData(): GraphData {
 
   // Centre.
   const ROOT = 'root'
-  nodes.push({ id: ROOT, name: 'Vale and Mercer', kind: 'root', val: SIZE.root })
+  nodes.push({ id: ROOT, name: 'Vale & Mercer', kind: 'root', val: SIZE.root })
 
   // Branches.
   const NEW_HOMES = 'branch:new-homes'
@@ -392,7 +392,7 @@ export function buildGraphData(): GraphData {
   // Centre panel.
   details[ROOT] = {
     kind: 'root',
-    name: 'Vale and Mercer',
+    name: 'Vale & Mercer',
     summary: 'A London residential agency handling lettings and new homes. Explore the portfolio as a connected map.',
     openHref: '/',
     newHomesCount: newHomesList.length,

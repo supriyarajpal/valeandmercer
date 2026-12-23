@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PageHero, { HeroLine, HeroSubtext } from '@/components/PageHero'
 import ArrowButton from '@/components/ArrowButton'
+import LettingsListings from '@/components/LettingsListings'
 import EnquireCta from '@/components/EnquireCta'
 import { Reveal, Stagger, StaggerItem } from '@/components/Reveal'
 
@@ -11,7 +12,7 @@ const SITE_URL = 'https://valeandmercer.co.uk'
 
 export const metadata: Metadata = {
   title: 'London Lettings',
-  description: 'London residential lettings from Vale and Mercer. Browse rental properties available now across East London, and let your own property to well-referenced tenants with honest pricing and full management.',
+  description: 'London residential lettings from Vale & Mercer. Browse rental properties available now across East London, and let your own property to well-referenced tenants with honest pricing and full management.',
   alternates: { canonical: '/let' },
 }
 
@@ -63,6 +64,11 @@ export default function LetPage() {
             <ArrowButton href="/valuations" label="Speak to Us About Letting" variant="gold" />
           </div>
         </PageHero>
+
+        {/* Available-now grid of the currently-shown rentals (filtered to
+            `visibleOnLet` listings). Sits right after the hero so available
+            rentals lead the page ahead of the landlord-focused content below. */}
+        <LettingsListings />
 
         <section style={{ background: 'var(--surface)', padding: 'var(--section-y) var(--gutter)' }}>
           <div style={{ maxWidth: 1280, margin: '0 auto' }}>

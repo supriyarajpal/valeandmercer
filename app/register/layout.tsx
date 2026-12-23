@@ -4,7 +4,7 @@ const SITE_URL = 'https://valeandmercer.co.uk'
 
 export const metadata: Metadata = {
   title: 'Register for Property Alerts',
-  description: 'Register for London property alerts from Vale and Mercer. Be first to hear about new lettings and residential sales across prime London postcodes.',
+  description: 'Register for London property alerts from Vale & Mercer. Be first to hear about new lettings and residential sales across prime London postcodes.',
   alternates: { canonical: '/register' },
 }
 

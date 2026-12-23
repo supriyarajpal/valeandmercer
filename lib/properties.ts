@@ -96,17 +96,33 @@ export type Property = {
   // Approximate street-level coordinates for the /let listings map. Not the
   // exact door, coarse enough to feel appropriate for a rental listing.
   coordinates?: Coordinates
+  // When true, this listing is surfaced in the /let "Currently on the market"
+  // grid. Older live listings keep their detail page, sitemap entry and /graph
+  // node but are left off the /let grid (they are hidden there). Flip this on
+  // for a listing you want shown on /let.
+  visibleOnLet?: boolean
+  // When true, the detail page notes that the nearby distances are measured in
+  // a straight line, and renders the tenancy particulars / disclaimer block
+  // (TENANCY_PARTICULARS) at the foot of the page.
+  straightLineDistances?: boolean
+  particulars?: string
 }
 
 // Property-page enquiry contact. Consumed only by the property detail
 // page / PropertyEnquiryActions, do NOT reuse for site-wide contact
 // surfaces (footer, /about, etc.), which still route through
 // info@valeandmercer.co.uk. Personal name intentionally omitted from
-// the sidebar UI; role label ("Lettings · Vale and Mercer") carries
+// the sidebar UI; role label ("Lettings · Vale & Mercer") carries
 // the human context instead.
 export const AGENT_CONTACT = {
   email: 'enquiry@valeandmercer.co.uk',
 } as const
+
+// Standard tenancy particulars / disclaimer shown at the foot of a property
+// detail page when `particulars` is set on the record. Kept as one shared
+// constant so every listing that opts in reads identically.
+export const TENANCY_PARTICULARS =
+  'These particulars are for general guidance only and do not form part of any contract or tenancy agreement. Vale & Mercer has not tested any services, equipment, or appliances, and all measurements, floor plans, and areas are approximate; prospective buyers and tenants should verify all details independently. Photographs are for illustration only, may be taken with a wide-angle lens, and may include items not included in the sale or let. Tenancy applicants are subject to referencing and Right to Rent checks (Immigration Act 2014), with deposits protected in a government-approved scheme within 30 days.'
 
 export const RENT_TERMS = {
   paymentOptions: 'Pay monthly.',
@@ -775,6 +791,176 @@ export const properties: Property[] = [
       { src: '/images/jude-street-2bed-2947/15.jpeg', label: 'Floor Plan' },
     ],
     teaser: 'Furnished 2-bed on the third floor with a private balcony, open-plan kitchen, lift and concierge, moments from Canning Town station.',
+  },
+  // Added per client 2026-12-23. Barking Road, Canning Town (E16 1GR). Title and
+  // slug are street + city only (no flat number / building name). Shown on /let
+  // via `visibleOnLet`; the older listings above stay off the /let grid.
+  // Photos are the full set from the source zip (now in content/_source/),
+  // ordered interior first and exterior last, no floor plan supplied.
+  // Holding deposit follows the site-wide convention (1 week's rent = £438);
+  // the £2,192 tenancy deposit from the brief is the security deposit.
+  {
+    id: '33801',
+    slug: 'barking-road-canning-town',
+    coordinates: { lat: 51.5135, lng: 0.0083 },
+    listingType: 'To Let',
+    status: 'live',
+    visibleOnLet: true,
+    ref: '33801',
+    title: 'Barking Road',
+    rent: '£1,900pcm',
+    rentPW: '£438pw',
+    beds: 1,
+    baths: 1,
+    area: 'E16 · Canning Town',
+    available: 'now',
+    holdingDeposit: '£438',
+    securityDeposit: '£2,192',
+    sqft: 538,
+    floor: null,
+    epc: 'C',
+    tags: [
+      'Furnished', '1 bed', '1 bath', 'Available Now', 'Double Glazed',
+      'Community Heating', 'Smart Meter', 'All White Goods', 'Communal Grounds',
+    ],
+    headline: '1-Bedroom Flat to Rent in Canning Town | Barking Road, Canning Town | Available Now | 538 sq. ft. | EPC: C | Council Tax Band: B',
+    description: 'A furnished one-bedroom flat of 50 sqm (538 sq ft) on Barking Road in Canning Town. The bedroom is large and comes with two wardrobes, so storage is already taken care of. There is a reception room, and the kitchen includes all white goods. The bathroom has a bath. Heating and hot water come from a community scheme; the windows are fully double glazed, and the flat has a smart electricity meter. The building has communal grounds. There is no parking. Canning Town station, on the Jubilee line and DLR, is close by, and Canary Wharf is one Jubilee line stop from there.',
+    amenities: 'Let furnished, with all white goods in the kitchen. Heating and hot water come from a community scheme. Windows are fully double glazed and the flat has a smart electricity meter. The building has communal grounds. There is no parking. Maximum two occupants. Leasehold; the tenant pays utilities and council tax.',
+    keyFeatures: [
+      'Large bedroom with two wardrobes',
+      'Bathroom with a bath',
+      'All white goods included',
+      'Community heating and hot water',
+      'Double glazed windows',
+      'Smart electricity meter',
+      'Communal grounds',
+    ],
+    compliance: {
+      epc: 'C (77)',
+      councilTax: 'Band B',
+    },
+    location: 'Situated on Barking Road in Canning Town, the flat is moments from Canning Town station on the Jubilee line and the DLR, with Canary Wharf one Jubilee line stop away. The area is well served by bus routes, the Jubilee line and the DLR, making it an ideal base for commuters and young professionals.',
+    nearby: [
+      { name: 'Canning Town',             distance: '0.2 miles', kind: 'Tube' },
+      { name: 'Star Lane',                distance: '0.4 miles', kind: 'Tube' },
+      { name: 'Royal Victoria',           distance: '0.6 miles', kind: 'Tube' },
+      { name: 'Royal Docks',              distance: '0.7 miles', kind: 'Tube' },
+      { name: "St Luke's Primary School", distance: '0.2 miles', kind: 'School' },
+      { name: 'Rokeby School',            distance: '0.3 miles', kind: 'School' },
+      { name: 'Star Primary School',      distance: '0.4 miles', kind: 'School' },
+      { name: 'Hallsville Primary School', distance: '0.4 miles', kind: 'School' },
+    ],
+    income: {
+      rentPM: '£1,900',
+      ukIncome: '£57,000pa',
+      ukGuarantor: '£68,400pa',
+      foreignGuarantor: 'Not considered',
+      adverseCredit: 'No active CCJ',
+    },
+    // Order: living(1,2) · kitchen(3,4) · bedroom(5) · bath(6) ·
+    // communal(7) · building exterior(8,9,10). No floor plan supplied.
+    image: '/images/barking-road-london/1.jpeg',
+    imageLabel: 'Living Room',
+    gallery: [
+      { src: '/images/barking-road-london/2.jpeg', label: 'Living Room' },
+      { src: '/images/barking-road-london/3.jpeg', label: 'Kitchen' },
+      { src: '/images/barking-road-london/4.jpeg', label: 'Kitchen' },
+      { src: '/images/barking-road-london/5.jpeg', label: 'Bedroom' },
+      { src: '/images/barking-road-london/6.jpeg', label: 'Bathroom' },
+      { src: '/images/barking-road-london/7.jpeg', label: 'Communal Area' },
+      { src: '/images/barking-road-london/8.jpeg', label: 'Building Exterior' },
+      { src: '/images/barking-road-london/9.jpeg', label: 'Building Exterior' },
+      { src: '/images/barking-road-london/10.jpeg', label: 'Building Exterior' },
+    ],
+    teaser: 'Furnished one-bed on Barking Road in Canning Town, double glazed with community heating and communal grounds, moments from Canning Town station.',
+    straightLineDistances: true,
+    particulars: TENANCY_PARTICULARS,
+  },
+  // Added per client 2026-12-23. Hallsville Road, Canning Town (E16). Title and
+  // slug are street + city only; the building name (The Sphere) and flat number
+  // are never shown. Shown on /let via `visibleOnLet`. Photos are the full set
+  // from the source zip (now in content/_source/), ordered interior first and
+  // exterior last, no floor plan supplied. Holding deposit follows the site-wide
+  // convention (1 week's rent = £531); the £2,563 tenancy deposit from the brief
+  // is the security deposit.
+  {
+    id: '33802',
+    slug: 'hallsville-road-canning-town',
+    coordinates: { lat: 51.5142, lng: 0.0072 },
+    listingType: 'To Let',
+    status: 'live',
+    visibleOnLet: true,
+    ref: '33802',
+    title: 'Hallsville Road',
+    rent: '£2,300pcm',
+    rentPW: '£531pw',
+    beds: 2,
+    baths: 2,
+    area: 'E16 · Canning Town',
+    available: 'now',
+    holdingDeposit: '£531',
+    securityDeposit: '£2,563',
+    sqft: 818,
+    floor: null,
+    epc: 'C',
+    tags: [
+      'Furnished', '2 beds', '2 baths', 'Available Now', 'Three Balconies',
+      'Ensuite', 'Concierge', 'Full Fibre Broadband',
+    ],
+    headline: '2-Bedroom Flat to Rent in Canning Town | Hallsville Road, Canning Town | Available Now | 818 sq. ft. | EPC: C | Council Tax Band: D',
+    description: 'This spacious apartment has private balconies accessible from both bedrooms and the living area. Each bedroom is designed with comfort in mind, with access to outdoor space for fresh air and natural light. The apartment is let furnished, with two bathrooms, one of which is an ensuite shower room. The layout makes the most of the space while keeping a sense of openness, and the living area is the central hub for entertaining or unwinding. Canning Town station, with Jubilee line and DLR connections, is a short walk away, and Canary Wharf is about 12 minutes by public transport.',
+    amenities: 'Three private balconies, accessible from both bedrooms and the living area. Let furnished, with two bathrooms, one of which is an ensuite shower room. 24 hour concierge. Full fibre broadband.',
+    keyFeatures: [
+      'Three private balconies',
+      'Ensuite shower room',
+      '24 hour concierge',
+      'Full fibre broadband',
+    ],
+    compliance: {
+      epc: 'C',
+      councilTax: 'Band D',
+    },
+    location: 'Situated on Hallsville Road in Canning Town, the flat is a short walk from Canning Town station on the Jubilee line and the DLR, with Canary Wharf about 12 minutes away by public transport. The area is well served by bus routes, the Jubilee line and the DLR, making it an ideal base for commuters and young professionals.',
+    nearby: [
+      { name: 'Canning Town',              distance: '0.1 miles', kind: 'Tube' },
+      { name: 'Royal Victoria',            distance: '0.4 miles', kind: 'Tube' },
+      { name: 'Royal Docks',               distance: '0.5 miles', kind: 'Tube' },
+      { name: 'Star Lane',                 distance: '0.6 miles', kind: 'Tube' },
+      { name: "St Luke's Primary School",  distance: '0.1 miles', kind: 'School' },
+      { name: 'Hallsville Primary School', distance: '0.3 miles', kind: 'School' },
+      { name: 'Faraday School',            distance: '0.3 miles', kind: 'School' },
+      { name: 'Rokeby School',             distance: '0.4 miles', kind: 'School' },
+    ],
+    income: {
+      rentPM: '£2,300',
+      ukIncome: '£69,000pa',
+      ukGuarantor: '£82,800pa',
+      foreignGuarantor: 'Not considered',
+      adverseCredit: 'No active CCJ',
+    },
+    // Order: living(1,2) · kitchen(3,4,5) · bedroom(6,7,8) · bath(9,10,11) ·
+    // balcony(12) · hallway(13,14) · building exterior(15). No floor plan supplied.
+    image: '/images/hallsville-road-london/1.jpeg',
+    imageLabel: 'Living Room',
+    gallery: [
+      { src: '/images/hallsville-road-london/2.jpeg', label: 'Living Room' },
+      { src: '/images/hallsville-road-london/3.jpeg', label: 'Kitchen' },
+      { src: '/images/hallsville-road-london/4.jpeg', label: 'Kitchen' },
+      { src: '/images/hallsville-road-london/5.jpeg', label: 'Kitchen' },
+      { src: '/images/hallsville-road-london/6.jpeg', label: 'Bedroom' },
+      { src: '/images/hallsville-road-london/7.jpeg', label: 'Bedroom' },
+      { src: '/images/hallsville-road-london/8.jpeg', label: 'Bedroom' },
+      { src: '/images/hallsville-road-london/9.jpeg', label: 'Shower Room' },
+      { src: '/images/hallsville-road-london/10.jpeg', label: 'Bathroom' },
+      { src: '/images/hallsville-road-london/11.jpeg', label: 'Bathroom' },
+      { src: '/images/hallsville-road-london/12.jpeg', label: 'Balcony' },
+      { src: '/images/hallsville-road-london/13.jpeg', label: 'Hallway' },
+      { src: '/images/hallsville-road-london/14.jpeg', label: 'Hallway' },
+      { src: '/images/hallsville-road-london/15.jpeg', label: 'Building Exterior' },
+    ],
+    teaser: 'Furnished two-bed with three private balconies, an ensuite shower room and 24 hour concierge, a short walk from Canning Town station.',
+    straightLineDistances: true,
+    particulars: TENANCY_PARTICULARS,
   },
 ]
 

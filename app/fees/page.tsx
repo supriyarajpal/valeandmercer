@@ -7,7 +7,7 @@ const SITE_URL = 'https://valeandmercer.co.uk'
 
 export const metadata: Metadata = {
   title: 'Lettings and Sales Fees',
-  description: 'Transparent Vale and Mercer fees for London lettings and residential sales. Tenant Find, Rent Collection and Full Management options, plus an optional Rent Guarantee Service, with no hidden charges.',
+  description: 'Transparent Vale & Mercer fees for London lettings and residential sales. Tenant Find, Rent Collection and Full Management options, plus an optional Rent Guarantee Service, with no hidden charges.',
   alternates: { canonical: '/fees' },
 }
 

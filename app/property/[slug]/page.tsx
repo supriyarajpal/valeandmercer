@@ -40,7 +40,7 @@ export async function generateMetadata(
       ? { index: false, follow: false }
       : { index: true, follow: true },
     openGraph: {
-      title: `${property.title} · ${property.rent} | Vale and Mercer`,
+      title: `${property.title} · ${property.rent} | Vale & Mercer`,
       description: shortDesc,
       url: `${SITE_URL}/property/${property.slug}`,
       type: 'website',
@@ -136,9 +136,9 @@ function PropertyBody({ property }: { property: Property }) {
           {/* Overview leads; tag pills sit alongside/after (left column,
               not above) so the page opens with narrative rather than
               a wall of amenity chips. */}
-          <SectionBlock eyebrow="Overview" title={property.headline} first>
+          <OverviewSection headline={property.headline}>
             <BodyPara>{property.description}</BodyPara>
-          </SectionBlock>
+          </OverviewSection>
 
           <TagPills tags={property.tags} />
 
@@ -173,6 +173,11 @@ function PropertyBody({ property }: { property: Property }) {
           <SectionBlock eyebrow="Location" title="Neighbourhood">
             <BodyPara>{property.location}</BodyPara>
             {property.nearby.length > 0 && <NearbyList points={property.nearby} />}
+            {property.straightLineDistances && property.nearby.length > 0 && (
+              <p style={{ marginTop: 18, fontSize: 12, lineHeight: 1.7, color: 'var(--text-faint)' }}>
+                Distances are measured in a straight line and are approximate.
+              </p>
+            )}
           </SectionBlock>
 
           <SectionBlock eyebrow="Deposits" title="Deposit summary">
@@ -195,6 +200,17 @@ function PropertyBody({ property }: { property: Property }) {
           .vm-property-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
         }
       `}</style>
+
+      {property.particulars && (
+        <section style={{ maxWidth: 1240, margin: '56px auto 0', borderTop: '0.5px solid var(--border)', paddingTop: 42 }}>
+          <Reveal y={20} amount={0.15}>
+            <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 14 }}>Important notice</p>
+            <p style={{ fontSize: 12.5, lineHeight: 1.85, color: 'var(--text-faint)', maxWidth: 900 }}>
+              {property.particulars}
+            </p>
+          </Reveal>
+        </section>
+      )}
 
       <section id="enquiry-form" style={{ maxWidth: 1240, margin: '56px auto 0', borderTop: '0.5px solid var(--border)', paddingTop: 42 }}>
         <Reveal y={24} amount={0.15}>
@@ -234,7 +250,7 @@ function PropertySidebar({ property }: { property: Property }) {
           <div className="glass-strong" style={{ position: 'relative', zIndex: 1, color: '#F2EFE9', padding: '36px 32px 32px', borderRadius: 'var(--radius-lg)' }}>
           <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 12 }}>Enquire</p>
           <div style={{ fontFamily: 'var(--font-serif)', fontSize: 22, fontWeight: 300, marginBottom: 6, letterSpacing: '-0.01em' }}>
-            Vale and Mercer
+            Vale & Mercer
           </div>
           <div style={{ fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(242,239,233,0.55)', marginBottom: 24 }}>
             Lettings
@@ -278,6 +294,38 @@ function PropertySidebar({ property }: { property: Property }) {
 /* ------------------------------------------------------------------ */
 /* Reusable bits                                                      */
 /* ------------------------------------------------------------------ */
+
+// Overview heading. The `headline` is stored as a pipe-delimited portal-style
+// string (e.g. "1-Bedroom Flat to Rent in Canning Town | Barking Road, Canning
+// Town | Available Now | 538 sq. ft. | EPC: C | Council Tax Band: B"). Rather
+// than print the raw pipes as the <h2>, we take the first segment as the
+// heading and lay the rest out as a quiet small-caps fact row beneath it.
+// Headlines with no pipe (some listings) fall back to the whole string as the
+// heading and render no fact row, so nothing regresses.
+function OverviewSection({ headline, children }: { headline: string; children: React.ReactNode }) {
+  const parts = headline.split('|').map(s => s.trim()).filter(Boolean)
+  const title = parts[0] ?? headline
+  const facts = parts.slice(1)
+  return (
+    <Reveal y={24} amount={0.15}>
+      <section style={{ marginBottom: 40 }}>
+        <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 14 }}>Overview</p>
+        <h2 style={{ color: 'var(--text)', fontSize: 'clamp(22px, 2.6vw, 30px)', lineHeight: 1.2, marginBottom: facts.length > 0 ? 18 : 24, maxWidth: 720 }}>{title}</h2>
+        {facts.length > 0 && (
+          <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 26px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px 12px' }}>
+            {facts.map((fact, i) => (
+              <li key={fact} style={{ display: 'flex', alignItems: 'center', gap: '8px 12px', fontSize: 11.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--text-faint)' }}>
+                {i > 0 && <span aria-hidden style={{ color: '#A0845C' }}>·</span>}
+                <span>{fact}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {children}
+      </section>
+    </Reveal>
+  )
+}
 
 function SectionBlock({ eyebrow, title, children, first }: { eyebrow: string; title: string; children: React.ReactNode; first?: boolean }) {
   return (

@@ -11,27 +11,27 @@ const META_PIXEL_ID = '1051400940780137'
 // both the gtag loader and the config call below so it's rotated in one place.
 const GA4_ID = 'G-8G3390QJ82'
 const OG_IMAGE = 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=1200&h=630&fit=crop&q=85'
-const DESCRIPTION = 'London lettings, sales and property valuations. Independent London estate agency for residential lettings, new homes, and student lets. Personal service and honest advice from Vale and Mercer.'
+const DESCRIPTION = 'London lettings, sales and property valuations. Independent London estate agency for residential lettings, new homes, and student lets. Personal service and honest advice from Vale & Mercer.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Vale and Mercer | London Residential Property Agency',
-    template: '%s | Vale and Mercer',
+    default: 'Vale & Mercer | London Residential Property Agency',
+    template: '%s | Vale & Mercer',
   },
   description: DESCRIPTION,
   openGraph: {
     type: 'website',
     locale: 'en_GB',
     url: SITE_URL,
-    siteName: 'Vale and Mercer',
-    title: 'Vale and Mercer | London Residential Property Agency',
+    siteName: 'Vale & Mercer',
+    title: 'Vale & Mercer | London Residential Property Agency',
     description: DESCRIPTION,
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Vale and Mercer, London residential property agency' }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Vale & Mercer, London residential property agency' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Vale and Mercer | London Residential Property Agency',
+    title: 'Vale & Mercer | London Residential Property Agency',
     description: DESCRIPTION,
     images: [OG_IMAGE],
   },
@@ -47,7 +47,7 @@ const orgJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'RealEstateAgent',
   '@id': SITE_URL + '/#organization',
-  name: 'Vale and Mercer Ltd',
+  name: 'Vale & Mercer Ltd',
   alternateName: 'Vale & Mercer',
   url: SITE_URL,
   logo: SITE_URL + '/icon.png',
