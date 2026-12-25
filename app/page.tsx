@@ -13,7 +13,10 @@ import GetInTouch from '@/components/GetInTouch'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Vale & Mercer | London Residential Property Agency',
+  // `absolute` opts out of the root layout's "%s | Vale & Mercer" template.
+  // Without it this already-branded title would render as
+  // "Vale & Mercer | London Residential Property Agency | Vale & Mercer".
+  title: { absolute: 'Vale & Mercer | London Residential Property Agency' },
   description: 'London lettings, sales and valuations from Vale & Mercer, an independent London estate agency for lettings, new homes and student lets.',
   alternates: { canonical: '/' },
 }

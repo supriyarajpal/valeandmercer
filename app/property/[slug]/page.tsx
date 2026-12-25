@@ -11,6 +11,7 @@ import {
   AGENT_CONTACT,
   getAllPropertySlugs,
   getPropertyBySlug,
+  lettingsOrderedPhotos,
   type NearbyPoint,
   type Property,
 } from '@/lib/properties'
@@ -44,7 +45,7 @@ export async function generateMetadata(
       description: shortDesc,
       url: `${SITE_URL}/property/${property.slug}`,
       type: 'website',
-      images: [{ url: SITE_URL + property.image, width: 1600, height: 1000, alt: property.title }],
+      images: [{ url: SITE_URL + (lettingsOrderedPhotos(property)[0]?.src ?? property.image), width: 1600, height: 1000, alt: property.title }],
     },
   }
 }
@@ -55,6 +56,10 @@ export default async function PropertyDetailPage(
   const { slug } = await params
   const property = getPropertyBySlug(slug)
   if (!property) notFound()
+
+  // Building-exterior-first lettings order (hero + gallery combined), shared
+  // with the /let card so both surfaces lead with the same frame.
+  const orderedPhotos = lettingsOrderedPhotos(property)
 
   const breadcrumb = {
     '@context': 'https://schema.org',
@@ -75,9 +80,9 @@ export default async function PropertyDetailPage(
       />
       <Navbar />
       <PropertyHeroCarousel
-        heroImage={property.image}
-        heroLabel={property.imageLabel}
-        gallery={property.gallery ?? []}
+        heroImage={orderedPhotos[0]?.src ?? property.image}
+        heroLabel={orderedPhotos[0]?.label ?? property.imageLabel}
+        gallery={orderedPhotos.slice(1)}
         usingPlaceholder={isUsingPlaceholder(property.image)}
         title={property.title}
         area={property.area}

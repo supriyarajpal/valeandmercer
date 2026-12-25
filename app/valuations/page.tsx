@@ -11,7 +11,7 @@ import { useIsMobile } from '@/components/useDepthParallax'
 const EASE = [0.22, 1, 0.36, 1] as const
 
 export default function ValuationsPage() {
-  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', phone: '', address: '', postcode: '', propertyType: 'Flat', bedrooms: '2', reason: 'Looking to sell', consent: false })
+  const [form, setForm] = useState({ name: '', phone: '', postcode: '', intent: 'Sell', consent: false })
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'rate-limited'>('idle')
   const [consentError, setConsentError] = useState(false)
   const { honeypotField, precheck } = useFormGuard()
@@ -40,22 +40,17 @@ export default function ValuationsPage() {
     // Client-side submission to Web3Forms (its free tier is browser-only).
     // The access key resolves via lib/web3forms, env var when set, public
     // fallback otherwise, so it never depends on a build-time Vercel var.
-    const fullName = [form.firstName, form.lastName].filter(Boolean).join(' ').trim() || 'Unknown'
-    const addressLine = [form.address, form.postcode].filter(Boolean).join(', ') || fullName
+    const fullName = form.name.trim() || 'Unknown'
+    const addressLine = form.postcode.trim() || fullName
     try {
       const ok = await submitToWeb3Forms({
         subject: 'Valuation Request: ' + addressLine,
         from_name: 'Vale & Mercer Website',
-        replyto: form.email,
         'Form': 'Valuation Request',
         'Name': fullName,
-        'Email': form.email,
         'Phone': form.phone,
-        'Property address': form.address,
         'Postcode': form.postcode,
-        'Property type': form.propertyType,
-        'Bedrooms': form.bedrooms,
-        'Reason for valuation': form.reason,
+        'Sell or let': form.intent,
         'Consent given': 'Yes (given at submission)',
       })
       setStatus(ok ? 'sent' : 'error')
@@ -107,15 +102,8 @@ export default function ValuationsPage() {
         >
           <motion.div style={{ position: 'absolute', inset: '-5%', y: skipParallax ? 0 : bgY, scale: skipParallax ? 1 : bgScale }}>
             <img
-              src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=2000&q=85"
-              srcSet="
-                https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80 800w,
-                https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=82 1200w,
-                https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=85 1600w,
-                https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=2000&q=85 2000w
-              "
-              sizes="100vw"
-              alt="London residence"
+              src="/images/marsh-wall-2bed-4050/29.jpeg"
+              alt="Canary Wharf residential tower, one of the East London buildings Vale & Mercer lets"
               loading="eager"
               fetchPriority="high"
               style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.55 }}
@@ -163,7 +151,7 @@ export default function ValuationsPage() {
                   <div className="glass-cream" style={{ position: 'relative', zIndex: 1, textAlign: 'center', padding: '96px 40px', borderRadius: 'var(--radius-lg)' }}>
                     <div style={{ fontFamily: 'var(--font-serif)', fontSize: 56, fontWeight: 300, color: 'var(--text)', marginBottom: 20 }}>Request received</div>
                     <p style={{ fontSize: 15, lineHeight: 1.9, color: 'var(--text-muted)', maxWidth: 440, margin: '0 auto' }}>
-                      Thank you for booking a valuation with Vale & Mercer. One of our senior agents will be in touch within 24 hours to confirm your appointment.
+                      Thank you for booking a valuation with Vale & Mercer. One of our senior agents will be in touch the same working day to confirm your appointment.
                     </p>
                   </div>
                 </div>
@@ -171,73 +159,26 @@ export default function ValuationsPage() {
             ) : (
               <>
                 <Reveal y={28} amount={0.2}>
-                  <div style={{ marginBottom: 64 }}>
-                    <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 14 }}>Your Details</p>
+                  <div style={{ marginBottom: 28 }}>
+                    <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 24 }}>Your Details</p>
                     <Stagger as="div" stagger={0.06} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 32 }}>
                       <StaggerItem>
-                        <label style={lab}>First name</label>
-                        <input type="text" autoComplete="given-name" placeholder="James" style={inp} value={form.firstName} onChange={e => setForm({ ...form, firstName: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
-                      </StaggerItem>
-                      <StaggerItem>
-                        <label style={lab}>Last name</label>
-                        <input type="text" autoComplete="family-name" placeholder="Sutton" style={inp} value={form.lastName} onChange={e => setForm({ ...form, lastName: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
-                      </StaggerItem>
-                      <StaggerItem>
-                        <label style={lab}>Email address</label>
-                        <input type="email" inputMode="email" autoComplete="email" placeholder="your@email.com" style={inp} value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
+                        <label style={lab}>Name</label>
+                        <input type="text" autoComplete="name" placeholder="James Sutton" style={inp} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
                       </StaggerItem>
                       <StaggerItem>
                         <label style={lab}>Phone number</label>
-                        <input type="tel" inputMode="tel" autoComplete="tel" placeholder="+44 7700 000000" style={inp} value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
-                      </StaggerItem>
-                    </Stagger>
-                  </div>
-                </Reveal>
-
-                <Reveal y={28} amount={0.2}>
-                  <div style={{ marginBottom: 28 }}>
-                    <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 24 }}>Property Details</p>
-                    <Stagger as="div" stagger={0.06} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 32 }}>
-                      <StaggerItem>
-                        <div style={{ gridColumn: 'span 2' }}>
-                          <label style={lab}>Property address</label>
-                          <input type="text" autoComplete="street-address" placeholder="14 Carlyle Square" style={inp} value={form.address} onChange={e => setForm({ ...form, address: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
-                        </div>
+                        <input type="tel" inputMode="tel" autoComplete="tel" placeholder="07xxx xxx xxx" style={inp} value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
                       </StaggerItem>
                       <StaggerItem>
                         <label style={lab}>Postcode</label>
-                        <input type="text" autoComplete="postal-code" placeholder="SW3 4LU" style={inp} value={form.postcode} onChange={e => setForm({ ...form, postcode: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
+                        <input type="text" autoComplete="postal-code" placeholder="E14 9XQ" style={inp} value={form.postcode} onChange={e => setForm({ ...form, postcode: e.target.value })} onFocus={onFocus} onBlur={onBlur} />
                       </StaggerItem>
                       <StaggerItem>
-                        <label style={lab}>Property type</label>
-                        <select style={{ ...inp, appearance: 'none' }} value={form.propertyType} onChange={e => setForm({ ...form, propertyType: e.target.value })} onFocus={onFocus} onBlur={onBlur}>
-                          <option>Flat</option>
-                          <option>Terraced house</option>
-                          <option>Semi-detached house</option>
-                          <option>Detached house</option>
-                          <option>Maisonette</option>
-                          <option>Penthouse</option>
-                        </select>
-                      </StaggerItem>
-                      <StaggerItem>
-                        <label style={lab}>Bedrooms</label>
-                        <select style={{ ...inp, appearance: 'none' }} value={form.bedrooms} onChange={e => setForm({ ...form, bedrooms: e.target.value })} onFocus={onFocus} onBlur={onBlur}>
-                          <option>Studio</option>
-                          <option>1</option>
-                          <option>2</option>
-                          <option>3</option>
-                          <option>4</option>
-                          <option>5+</option>
-                        </select>
-                      </StaggerItem>
-                      <StaggerItem>
-                        <label style={lab}>Reason for valuation</label>
-                        <select style={{ ...inp, appearance: 'none' }} value={form.reason} onChange={e => setForm({ ...form, reason: e.target.value })} onFocus={onFocus} onBlur={onBlur}>
-                          <option>Looking to sell</option>
-                          <option>Looking to let</option>
-                          <option>Remortgaging</option>
-                          <option>Estate planning</option>
-                          <option>Just curious</option>
+                        <label style={lab}>Sell or let</label>
+                        <select style={{ ...inp, appearance: 'none' }} value={form.intent} onChange={e => setForm({ ...form, intent: e.target.value })} onFocus={onFocus} onBlur={onBlur}>
+                          <option>Sell</option>
+                          <option>Let</option>
                         </select>
                       </StaggerItem>
                     </Stagger>
@@ -260,7 +201,7 @@ export default function ValuationsPage() {
                       />
                     </div>
                     <SubmitBtn status={status} onClick={handleSubmit} />
-                    <p style={{ fontSize: 11, color: 'var(--text-faint)', marginTop: 14, lineHeight: 1.8 }}>No obligation. We will contact you within 24 hours to confirm your appointment.</p>
+                    <p style={{ fontSize: 11, color: 'var(--text-faint)', marginTop: 14, lineHeight: 1.8 }}>No obligation. We will contact you the same working day to confirm your appointment.</p>
                   </div>
                 </Reveal>
               </>

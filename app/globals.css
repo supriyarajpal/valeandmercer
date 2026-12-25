@@ -509,12 +509,17 @@ a { color: inherit; text-decoration: none; }
     align-items: center;
   }
   /* Legal links are uppercase micro-labels with wide letter-spacing (9px on
-     desktop). Bumping them to the nav-link size made them enormous, so they
-     get their own, smaller size here (placed after .vm-footer-link so this
-     wins the equal-specificity !important tie by source order). The 44px tap
-     target from .vm-footer-link is retained. */
-  .vm-footer-legal { font-size: 11px !important; }
+     desktop). On mobile they are sized to match the small-print company
+     details line (.vm-footer-text, 12px) and their wide tracking is pulled in
+     so the row reads as quiet fine print rather than a prominent menu. The
+     44px tap target from .vm-footer-link is retained via min-height, so the
+     visually smaller text still has an accessible hit area. */
+  .vm-footer-legal { font-size: 12px !important; letter-spacing: 0.04em !important; }
   .vm-footer-text { font-size: 12px !important; }
+  /* Tighten the wrapped legal row: the 44px tap targets already give each
+     link vertical breathing room, so the inter-row gap is collapsed and the
+     horizontal gap pulled in. */
+  .vm-footer-legal-row { column-gap: 12px !important; row-gap: 0 !important; }
 
   /* Legal pages + fees + instant-valuation: body prose, list items and
      data tables. `.eyebrow` elements are excluded, that's the site's

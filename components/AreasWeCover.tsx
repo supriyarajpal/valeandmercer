@@ -17,14 +17,22 @@ import { altFor } from '@/lib/altText'
 // about the place.
 type Area = { name: string; slug: string; color: string; image: string; tagline: string }
 
+// The three high-resolution local photos (Canary Wharf, Millwall, Cubitt Town)
+// are kept as-is. The other four local files were far too small (262-539px) to
+// render sharp in these tiles, so they now hot-link high-resolution East London
+// / Docklands photos from Unsplash (see next.config.ts remotePatterns), each
+// chosen to read true to its neighbourhood. `fit=crop` keeps a stable aspect so
+// next/image can resize without distortion.
+const UNSPLASH = (id: string) => `https://images.unsplash.com/photo-${id}?q=85&auto=format&fit=crop`
+
 const AREAS: Area[] = [
   { name: 'Canary Wharf',   slug: 'canary-wharf',   color: '#33424E', image: '/images/areas/canary-wharf.jpg',   tagline: 'Where ambition finds its address.' },  // deep slate navy
   { name: 'Millwall',       slug: 'millwall',       color: '#586A54', image: '/images/areas/millwall.webp',      tagline: 'Life, unhurried by the water.' },       // muted sage
   { name: 'Cubitt Town',    slug: 'cubitt-town',    color: '#8C5B44', image: '/images/areas/cubitt-town.jpg',    tagline: 'A postcode that feels like home.' },    // desaturated terracotta
-  { name: 'Canning Town',   slug: 'canning-town',   color: '#3A3530', image: '/images/areas/canning-town.jpeg',  tagline: 'On the rise, and worth knowing.' },     // warm charcoal
-  { name: 'Royal Docks',    slug: 'royal-docks',    color: '#6A6642', image: '/images/areas/royal-docks.jpeg',   tagline: 'Where London opens to the water.' },    // muted olive
-  { name: 'Jude Street',    slug: 'jude-street',    color: '#5B4A63', image: '/images/areas/jude-street.jpg',    tagline: 'Quietly central, close to everything.' }, // muted aubergine
-  { name: 'Newport Avenue', slug: 'newport-avenue', color: '#3F5A5A', image: '/images/areas/newport-avenue.jpg', tagline: 'Riverside living, close to the Wharf.' }, // muted deep teal
+  { name: 'Canning Town',   slug: 'canning-town',   color: '#3A3530', image: UNSPLASH('1540770742812-9a2da5a37ec0'), tagline: 'On the rise, and worth knowing.' },     // Canary Wharf skyline at dusk
+  { name: 'Royal Docks',    slug: 'royal-docks',    color: '#6A6642', image: UNSPLASH('1624644408015-7c0416852722'), tagline: 'Where London opens to the water.' },    // Royal Docks cable car and towers
+  { name: 'Jude Street',    slug: 'jude-street',    color: '#5B4A63', image: UNSPLASH('1501960986979-0a84e0e6c8f7'), tagline: 'Quietly central, close to everything.' }, // Thames riverside walk, City skyline
+  { name: 'Newport Avenue', slug: 'newport-avenue', color: '#3F5A5A', image: UNSPLASH('1524177706764-8dd0704f2520'), tagline: 'Riverside living, close to the Wharf.' }, // the O2, Canary Wharf and the river
 ]
 
 const CYCLE_MS = 1700
@@ -85,7 +93,7 @@ export default function AreasWeCover() {
             <div className="vm-areas-tile">
               {AREAS.map((area, i) => (
                 <div key={area.slug} className="vm-areas-layer" aria-hidden={i !== active} style={{ opacity: i === active ? 1 : 0, zIndex: i === active ? 1 : 0 }}>
-                  <AreaPhoto image={area.image} />
+                  <AreaPhoto image={area.image} alt={altFor(area.image, `${area.name}, an East London neighbourhood Vale & Mercer covers`)} />
                 </div>
               ))}
             </div>
@@ -141,7 +149,7 @@ export default function AreasWeCover() {
 /* shows (no broken-image icon, no layout shift).                       */
 /* ------------------------------------------------------------------ */
 
-function AreaPhoto({ image }: { image: string }) {
+function AreaPhoto({ image, alt }: { image: string; alt: string }) {
   const [failed, setFailed] = useState(false)
   return (
     <div style={{ position: 'absolute', inset: 0, background: '#28231C', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -151,12 +159,14 @@ function AreaPhoto({ image }: { image: string }) {
       {!failed && (
         <Image
           src={image}
-          alt={altFor(image)}
+          alt={alt}
           fill
           loading="lazy"
           sizes="(min-width: 760px) 50vw, 86vw"
           onError={() => setFailed(true)}
-          style={{ objectFit: 'cover' }}
+          // Cover + centre keeps every tile the same shape with the subject
+          // centred, no stretch, consistent crop on mobile and desktop.
+          style={{ objectFit: 'cover', objectPosition: 'center' }}
         />
       )}
     </div>
