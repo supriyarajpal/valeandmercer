@@ -2,7 +2,7 @@
 import { useMemo } from 'react'
 import { Reveal, Stagger, StaggerItem } from '@/components/Reveal'
 import ListingTile, { type ListingTileDetailPart } from '@/components/ListingTile'
-import { getLiveProperties, type Property } from '@/lib/properties'
+import { getLiveProperties, lettingsOrderedPhotos, type Property } from '@/lib/properties'
 
 // The `area` field is stored as `E14 · Cubitt Town` (postcode district
 // dot neighbourhood). Take the neighbourhood segment for grouping.
@@ -157,12 +157,16 @@ function PropertyCard({ property }: { property: Property }) {
     { text: bathLabel },
     { text: property.rent, gold: true },
   ]
+  // Lettings order: building exterior leads, then bedrooms, living room,
+  // kitchen, bathroom, balcony (see lettingsOrderedPhotos). The first frame
+  // becomes the card cover; the rest feed the hover-cycle.
+  const ordered = lettingsOrderedPhotos(property)
   return (
     <ListingTile
       href={`/property/${property.slug}`}
-      image={property.image}
+      image={ordered[0]?.src ?? property.image}
       imageAlt={`${property.title}, ${property.area}`}
-      images={property.gallery?.map(g => g.src)}
+      images={ordered.slice(1).map(g => g.src)}
       badge={property.listingType}
       eyebrow={property.area}
       title={property.title}

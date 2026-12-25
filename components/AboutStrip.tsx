@@ -38,7 +38,7 @@ export default function AboutStrip() {
               We started Vale & Mercer because London deserved an agency that actually listened.
             </p>
             <p style={{ fontSize: 15, lineHeight: 2, color: 'var(--text)', opacity: 0.78, marginBottom: 28 }}>
-              Small enough that nothing falls through the cracks. Experienced enough that nothing needs to.
+              One dedicated point of contact, from first call to keys. Nothing falls through the cracks.
             </p>
             <Link href="/about" className="link-underline" style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#A0845C' }}>
               Meet the team <span aria-hidden style={{ marginLeft: 6 }}>→</span>

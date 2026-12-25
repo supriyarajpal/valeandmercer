@@ -216,7 +216,7 @@ export default function Footer() {
         <p className="vm-footer-text" style={{ fontSize: 9, color: 'rgba(242,239,233,0.18)', marginBottom: 8, lineHeight: 1.9 }}>
           2026 Vale & Mercer Ltd. Company No: 17212434. Registered in England and Wales. ICO No: ZC155397. AML Supervised by HMRC.
         </p>
-        <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center' }}>
+        <div className="vm-footer-legal-row" style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center' }}>
           {legalItems.map(item => (
             <Link key={item.label} href={item.href} className="link-underline vm-footer-link vm-footer-legal" style={legalLinkStyle}>
               {item.label}

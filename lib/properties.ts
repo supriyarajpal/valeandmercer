@@ -981,3 +981,51 @@ export function getAllPropertySlugs(): string[] {
 export function getLiveProperties(): Property[] {
   return properties.filter(p => p.status === 'live')
 }
+
+// Lettings photo display order. The client's lettings convention leads with
+// the building exterior, then walks the viewing in room order, bedrooms,
+// living room, kitchen, bathroom, balcony, before anything else (communal
+// areas, views, hallways, dining) and finally documents (floor plan, guides).
+// This is applied to the combined hero + gallery frame list of every 'To Let'
+// record so the /let cards and the detail-page gallery agree. New homes (/buy)
+// are a separate data set and keep their own interior-first order, untouched.
+const LETTINGS_LABEL_RANK: { test: RegExp; rank: number }[] = [
+  { test: /exterior|facade/i, rank: 0 },
+  { test: /bedroom/i,         rank: 1 },
+  { test: /living|reception|lounge/i, rank: 2 },
+  { test: /kitchen/i,         rank: 3 },
+  { test: /bath|shower|washroom|en.?suite/i, rank: 4 },
+  { test: /balcony|terrace/i, rank: 5 },
+]
+const LETTINGS_OTHER_RANK = 6
+// Floor plans and the downloadable "How to Rent" guide are documents, not
+// photographs, and always sort to the very end (PropertyHeroCarousel also
+// force-pushes floor-plan filenames last as a safety net).
+const LETTINGS_DOC_RANK = 99
+
+function lettingsPhotoRank(label: string | undefined, src: string): number {
+  if (/floor.?plan|how.?to.?rent|guide/i.test(src) || (label && /floor.?plan|guide/i.test(label))) {
+    return LETTINGS_DOC_RANK
+  }
+  if (label) {
+    for (const { test, rank } of LETTINGS_LABEL_RANK) if (test.test(label)) return rank
+  }
+  return LETTINGS_OTHER_RANK
+}
+
+// Combined, de-duplicated, display-ordered photo list (hero first frame
+// included) for a lettings property. Non-lettings records are returned in
+// their authored order (hero then gallery) with no re-ranking.
+export function lettingsOrderedPhotos(property: Property): GalleryPhoto[] {
+  const combined: GalleryPhoto[] = [
+    { src: property.image, label: property.imageLabel },
+    ...(property.gallery ?? []),
+  ]
+  const seen = new Set<string>()
+  const unique = combined.filter(p => (seen.has(p.src) ? false : (seen.add(p.src), true)))
+  if (property.listingType !== 'To Let') return unique
+  return unique
+    .map((p, i) => ({ p, i, rank: lettingsPhotoRank(p.label, p.src) }))
+    .sort((a, b) => a.rank - b.rank || a.i - b.i)
+    .map(x => x.p)
+}

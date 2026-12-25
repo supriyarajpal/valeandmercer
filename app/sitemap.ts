@@ -39,14 +39,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL + '/sell',       lastModified: now, changeFrequency: 'weekly',  priority: 0.9 },
     { url: SITE_URL + '/buy',        lastModified: now, changeFrequency: 'weekly',  priority: 0.8 },
     { url: SITE_URL + '/valuations', lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: SITE_URL + '/instant-valuation', lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: SITE_URL + '/fees',       lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: SITE_URL + '/register',          lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: SITE_URL + '/sales', lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: SITE_URL + '/blog',       lastModified: now, changeFrequency: 'weekly',  priority: 0.7 },
-    { url: SITE_URL + '/privacy',    lastModified: now, changeFrequency: 'yearly',  priority: 0.3 },
-    { url: SITE_URL + '/cookies',    lastModified: now, changeFrequency: 'yearly',  priority: 0.3 },
-    { url: SITE_URL + '/complaints', lastModified: now, changeFrequency: 'yearly',  priority: 0.3 },
-    { url: SITE_URL + '/terms',      lastModified: now, changeFrequency: 'yearly',  priority: 0.3 },
+    // Legal pages: list the CANONICAL routes that return 200. The short
+    // /privacy, /cookies and /terms paths 301-redirect here (see
+    // next.config.ts), and a sitemap should never list redirecting URLs.
+    { url: SITE_URL + '/privacy-notice',        lastModified: now, changeFrequency: 'yearly',  priority: 0.3 },
+    { url: SITE_URL + '/cookie-policy',         lastModified: now, changeFrequency: 'yearly',  priority: 0.3 },
+    { url: SITE_URL + '/complaints',            lastModified: now, changeFrequency: 'yearly',  priority: 0.3 },
+    { url: SITE_URL + '/website-terms-of-use',  lastModified: now, changeFrequency: 'yearly',  priority: 0.3 },
   ]
 
   const blogRoutes: MetadataRoute.Sitemap = BLOG_POSTS.map(({ slug, published }) => ({

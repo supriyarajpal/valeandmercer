@@ -92,6 +92,15 @@ const nextConfig: NextConfig = {
       },
     ]
   },
+  // Hero/section photos are hot-linked from Unsplash's image CDN (raw <img>
+  // elsewhere, next/image on the homepage "Areas we cover" tiles). Allow the
+  // optimiser to fetch and resize them so those tiles serve correctly-sized,
+  // sharp images at each breakpoint instead of upscaling a tiny local file.
+  images: {
+    remotePatterns: [
+      { protocol: 'https', hostname: 'images.unsplash.com' },
+    ],
+  },
 }
 
 export default nextConfig

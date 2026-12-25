@@ -2,17 +2,15 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import PageHero, { HeroLine, HeroSubtext } from '@/components/PageHero'
-import ArrowButton from '@/components/ArrowButton'
 import LettingsListings from '@/components/LettingsListings'
-import EnquireCta from '@/components/EnquireCta'
+import RentReviewForm from '@/components/RentReviewForm'
 import { Reveal, Stagger, StaggerItem } from '@/components/Reveal'
 
 const SITE_URL = 'https://valeandmercer.co.uk'
 
 export const metadata: Metadata = {
   title: 'London Lettings',
-  description: 'London residential lettings from Vale & Mercer. Browse rental properties available now across East London, and let your own property to well-referenced tenants with honest pricing and full management.',
+  description: 'A free rent review from Vale & Mercer, letting and management across Canary Wharf, the Isle of Dogs, Canning Town and the Royal Docks. One call, a written figure, the comparables behind it.',
   alternates: { canonical: '/let' },
 }
 
@@ -25,17 +23,35 @@ const breadcrumb = {
   ],
 }
 
-const services: { title: string; body: string; learnMoreHref?: string }[] = [
-  { title: 'Tenant sourcing', body: 'We advertise your property to qualified tenants and conduct thorough referencing. You only meet people who have already been vetted.' },
-  { title: 'Honest rental pricing', body: 'We set a realistic price that attracts good tenants quickly.' },
-  { title: 'Tenancy management', body: 'We handle the paperwork and keep everything on track.' },
-  { title: 'Student lets', body: 'Straightforward support for landlords letting to students. No jargon, no surprises.' },
-  {
-    title: 'Rent Guarantee Service',
-    body: 'An optional add-on to Rent Collection or Full Management. Rent protection for eligible tenancies, provided under a policy held in our name, subject to tenant referencing, cover limits and the Rent Guarantee Service terms, which we give you before you sign. This is not an insurance product sold to you. 5% of monthly rent collected plus VAT (6% including VAT), on top of your Rent Collection or Full Management fee. No extra tenant find fee.',
-    learnMoreHref: '/fees#rent-guarantee-service',
-  },
+const CREDENTIALS = 'Member of the Property Redress Scheme. Client money protected by Propertymark. Supervised by HMRC for anti-money-laundering.'
+
+const valueProps: { title: string; body: string }[] = [
+  { title: 'One dedicated point of contact', body: 'The person who values your flat is the person who lets it and answers your call.' },
+  { title: 'The rent that finds a tenant', body: 'We show you the lets we base it on. An asking rent set too high costs more in empty weeks than it gains.' },
+  { title: 'Tenants referenced properly', body: 'Credit, income, employer and previous landlord, plus Right to Rent checks, before you are asked to decide.' },
+  { title: 'The rules, handled', body: 'Certificates, deposit protection and the current tenancy rules tracked for you.' },
 ]
+
+const fees: string[] = [
+  "Tenant find: 7% of the first year's rent plus VAT (8.4% including VAT).",
+  'Rent collection: tenant find, then 7% of monthly rent plus VAT (8.4% including VAT).',
+  'Full management: tenant find, then 10% of monthly rent plus VAT (12% including VAT).',
+]
+
+const faqs: { q: string; a: string }[] = [
+  { q: 'What if I already have an agent?', a: 'Tell us when your agreement ends and we will give you a second view of the rent now.' },
+  { q: 'How long does a let take?', a: 'We tell you what similar flats nearby took, and why.' },
+]
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(f => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+}
 
 export default function LetPage() {
   return (
@@ -45,45 +61,71 @@ export default function LetPage() {
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <Navbar />
       <main>
-        <PageHero
-          eyebrow="Lettings"
-          image="https://images.unsplash.com/photo-1567767292278-a4f21aa2d36e?w=2000&q=85"
-          imageAlt="London letting"
-        >
-          <h1 style={{ color: '#F2EFE9', marginBottom: 26, fontSize: 'clamp(36px, 5.6vw, 68px)', textShadow: '0 4px 24px rgba(52,48,43,0.5)' }}>
-            <HeroLine text="Let your property" delay={1.05} />
-            <HeroLine text="to tenants who" delay={1.18} />
-            <HeroLine text="treat it like home." delay={1.31} italic gold />
-          </h1>
-          <HeroSubtext delay={1.5}>
-            We take the time to find the right tenant, not just the first available one.
-          </HeroSubtext>
-          <div>
-            <ArrowButton href="/valuations" label="Speak to Us About Letting" variant="gold" />
+        {/* Hero, headline + sub-line on the left, the short rent-review form on
+            the right ("the first screen"), with our professional credentials
+            beside it. */}
+        <section style={{ background: '#28231C', position: 'relative', overflow: 'hidden', padding: '160px 20px 96px' }}>
+          <img
+            src="/images/marsh-wall-2bed-4050/29.jpeg"
+            alt="Canary Wharf residential tower, one of the East London buildings Vale & Mercer lets"
+            loading="eager"
+            fetchPriority="high"
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.4 }}
+          />
+          <div aria-hidden style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(40,35,28,0.78) 0%, rgba(40,35,28,0.62) 45%, rgba(40,35,28,0.85) 100%)' }} />
+
+          <div style={{ position: 'relative', zIndex: 10, maxWidth: 1280, margin: '0 auto', width: '100%', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 'clamp(40px, 5vw, 80px)', alignItems: 'center' }}>
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 28 }}>
+                <div style={{ width: 32, height: 1, background: '#A0845C' }} />
+                <span className="eyebrow" style={{ color: '#A0845C' }}>Lettings</span>
+              </div>
+              <h1 style={{ color: '#F2EFE9', marginBottom: 24, fontSize: 'clamp(34px, 5vw, 62px)', lineHeight: 1.08, textShadow: '0 4px 24px rgba(40,35,28,0.5)' }}>
+                Is your rent right?{' '}
+                <span style={{ color: '#A0845C', fontStyle: 'italic' }}>Find out what your flat would let for today.</span>
+              </h1>
+              <p style={{ fontSize: 16, lineHeight: 2, color: 'rgba(242,239,233,0.96)', maxWidth: 480, textShadow: '0 2px 18px rgba(40,35,28,0.9)' }}>
+                Lettings and management across Canary Wharf, the Isle of Dogs, Canning Town and the Royal Docks.
+              </p>
+            </div>
+
+            <div>
+              <RentReviewForm instanceId="let-hero" />
+              <p style={{ fontSize: 11, lineHeight: 1.85, color: 'rgba(242,239,233,0.78)', marginTop: 18, maxWidth: 420 }}>
+                {CREDENTIALS}
+              </p>
+            </div>
           </div>
-        </PageHero>
+        </section>
 
         {/* Available-now grid of the currently-shown rentals (filtered to
-            `visibleOnLet` listings). Sits right after the hero so available
-            rentals lead the page ahead of the landlord-focused content below. */}
+            `visibleOnLet` listings). Kept so renters can still browse live
+            stock on the lettings page. */}
         <LettingsListings />
 
+        {/* Why landlords choose us, replaces the older service/referencing copy. */}
         <section style={{ background: 'var(--surface)', padding: 'var(--section-y) var(--gutter)' }}>
           <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-            <Stagger as="div" stagger={0.1} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 1, background: 'var(--border-strong)', borderRadius: 'var(--radius-lg)', overflow: 'hidden', marginBottom: 80 }}>
-              {services.map(s => (
-                <StaggerItem key={s.title} as="div" style={s.learnMoreHref ? { gridColumn: '1 / -1' } : undefined}>
+            <Reveal y={28} amount={0.2}>
+              <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 14 }}>For Landlords</p>
+              <h2 style={{ color: 'var(--text)', marginBottom: 48, maxWidth: 640 }}>
+                Let with people who <span style={{ color: '#A0845C', fontStyle: 'italic' }}>know your building</span>
+              </h2>
+            </Reveal>
+            <Stagger as="div" stagger={0.1} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 1, background: 'var(--border-strong)', borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
+              {valueProps.map(v => (
+                <StaggerItem key={v.title} as="div">
                   <div style={{ background: 'var(--surface)', padding: '40px 28px', height: '100%' }}>
                     <div style={{ width: 22, height: 1, background: '#A0845C', marginBottom: 18 }} />
-                    <h3 style={{ fontSize: 22, color: 'var(--text)', marginBottom: 12 }}>{s.title}</h3>
-                    <p style={{ fontSize: 14, lineHeight: 1.95, color: 'var(--text-muted)', marginBottom: s.learnMoreHref ? 12 : 0, maxWidth: s.learnMoreHref ? 640 : undefined }}>{s.body}</p>
-                    {s.learnMoreHref && (
-                      <Link href={s.learnMoreHref} className="link-underline" style={{ fontSize: 12, color: '#A0845C' }}>
-                        See fee details <span aria-hidden>→</span>
-                      </Link>
-                    )}
+                    <h3 style={{ fontSize: 20, color: 'var(--text)', marginBottom: 12 }}>{v.title}</h3>
+                    <p style={{ fontSize: 14, lineHeight: 1.95, color: 'var(--text-muted)', margin: 0 }}>{v.body}</p>
                   </div>
                 </StaggerItem>
               ))}
@@ -91,30 +133,66 @@ export default function LetPage() {
           </div>
         </section>
 
-        <EnquireCta
-          heading="Ready to let your property?"
-          body="Tell us about your property and we'll talk you through tenant sourcing, pricing and management."
-          ctaLabel="Discuss Your Property"
-          href="/valuations"
-        />
-
-        <section style={{ background: 'var(--surface)', padding: 'var(--section-y) var(--gutter)' }}>
+        {/* Fees, headline figures with the full breakdown on /fees. */}
+        <section style={{ background: 'var(--surface)', padding: '0 var(--gutter) var(--section-y)' }}>
           <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-            <Reveal y={28} amount={0.25}>
-              <div style={{ maxWidth: 720 }}>
-                <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 14 }}>For Landlords</p>
-                <h2 style={{ color: 'var(--text)', marginBottom: 22 }}>
-                  Why <span style={{ color: '#A0845C', fontStyle: 'italic' }}>referencing</span> matters
+            <Reveal y={28} amount={0.2}>
+              <div style={{ maxWidth: 760 }}>
+                <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 14 }}>Fees</p>
+                <h2 style={{ color: 'var(--text)', marginBottom: 32 }}>
+                  Clear <span style={{ color: '#A0845C', fontStyle: 'italic' }}>fees</span>
                 </h2>
-                <p style={{ fontSize: 15, lineHeight: 1.95, color: 'var(--text-muted)', marginBottom: 16 }}>
-                  A bad tenant costs more than a short void period. We reference properly and only proceed when we are satisfied.
-                </p>
-                <p style={{ fontSize: 15, lineHeight: 1.95, color: 'var(--text-muted)', marginBottom: 32 }}>
-                  Whether you have one property or several, the level of care is the same.
-                </p>
-                <ArrowButton href="/valuations" label="Discuss Your Property" variant="dark" />
+                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 28px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+                  {fees.map(f => (
+                    <li key={f} style={{ display: 'flex', gap: 14, fontSize: 15, lineHeight: 1.85, color: 'var(--text)' }}>
+                      <span aria-hidden style={{ width: 16, height: 1, background: '#A0845C', flexShrink: 0, marginTop: 14 }} />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/fees" className="link-underline" style={{ fontSize: 12, letterSpacing: '0.04em', color: '#A0845C' }}>
+                  See everything that is included <span aria-hidden>→</span>
+                </Link>
               </div>
             </Reveal>
+          </div>
+        </section>
+
+        {/* FAQ. */}
+        <section style={{ background: 'var(--surface)', padding: '0 var(--gutter) var(--section-y)' }}>
+          <div style={{ maxWidth: 760, margin: '0 auto' }}>
+            <Reveal y={28} amount={0.2}>
+              <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 14 }}>Questions</p>
+              <h2 style={{ color: 'var(--text)', marginBottom: 40 }}>
+                Good to <span style={{ color: '#A0845C', fontStyle: 'italic' }}>know</span>
+              </h2>
+            </Reveal>
+            <Stagger as="div" stagger={0.1} style={{ display: 'flex', flexDirection: 'column' }}>
+              {faqs.map(f => (
+                <StaggerItem key={f.q} as="div">
+                  <div style={{ borderTop: '0.5px solid var(--border)', padding: '26px 0' }}>
+                    <h3 style={{ fontSize: 18, color: 'var(--text)', marginBottom: 10 }}>{f.q}</h3>
+                    <p style={{ fontSize: 15, lineHeight: 1.9, color: 'var(--text-muted)', margin: 0 }}>{f.a}</p>
+                  </div>
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </div>
+        </section>
+
+        {/* Short form again at the foot of the page. */}
+        <section style={{ background: '#28231C', padding: 'var(--section-y) var(--gutter)' }}>
+          <div style={{ maxWidth: 1280, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'clamp(40px, 5vw, 80px)', alignItems: 'center' }}>
+            <div>
+              <p className="eyebrow" style={{ color: '#A0845C', marginBottom: 14 }}>Free Rent Review</p>
+              <h2 style={{ color: '#F2EFE9', marginBottom: 20, maxWidth: 440 }}>
+                One call, a <span style={{ color: '#A0845C', fontStyle: 'italic' }}>written figure</span>, the comparables behind it.
+              </h2>
+              <p style={{ fontSize: 11, lineHeight: 1.85, color: 'rgba(242,239,233,0.78)', maxWidth: 420 }}>
+                {CREDENTIALS}
+              </p>
+            </div>
+            <RentReviewForm instanceId="let-foot" />
           </div>
         </section>
       </main>

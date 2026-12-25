@@ -12,6 +12,10 @@ export const metadata: Metadata = {
   title: 'Portfolio Map',
   description: 'An interactive 3D map of the Vale & Mercer portfolio: new homes by city and lettings.',
   alternates: { canonical: '/graph' },
+  // Internal visualisation, kept out of search results (and out of the
+  // sitemap). Not crawl-blocked in robots.txt so engines can see this
+  // noindex if they reach the page via a link.
+  robots: { index: false, follow: true },
 }
 
 export default function GraphPage() {
