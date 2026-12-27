@@ -2,10 +2,11 @@
 import Link from 'next/link'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Stagger, StaggerItem, useInViewSafe } from '@/components/Reveal'
+import TrustpilotWidget from '@/components/TrustpilotWidget'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
-const navItems = [
+const navItems: { label: string; href: string; external?: boolean }[] = [
   { label: 'Lettings',         href: '/let' },
   { label: 'Sales',            href: '/sales' },
   { label: 'New Homes',        href: '/buy' },
@@ -16,6 +17,7 @@ const navItems = [
   { label: 'Blog',             href: '/blog' },
   { label: 'Fees',             href: '/fees' },
   { label: 'Book Valuation',   href: '/valuations' },
+  { label: 'Trustpilot',       href: 'https://uk.trustpilot.com/review/valeandmercer.co.uk', external: true },
 ]
 
 const legalItems = [
@@ -162,6 +164,11 @@ export default function Footer() {
                     />
                   </a>
                 </div>
+                {/* Trustpilot TrustBox, sits with the accreditation and portal
+                    badges above. The widget markup is rendered unstyled. */}
+                <div style={{ marginBottom: 14, maxWidth: 320 }}>
+                  <TrustpilotWidget />
+                </div>
                 <p className="vm-footer-text" style={{ fontSize: 10, color: 'rgba(242,239,233,0.25)', lineHeight: 1.8 }}>
                   Member of Property Redress Scheme<br />
                   <span style={{ color: '#A0845C' }}>Membership No: PRS058796</span>
@@ -180,9 +187,15 @@ export default function Footer() {
             <StaggerItem>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {navItems.map(item => (
-                  <Link key={item.label} href={item.href} className="link-underline vm-footer-link" style={linkStyle}>
-                    {item.label}
-                  </Link>
+                  item.external ? (
+                    <a key={item.label} href={item.href} target="_blank" rel="noopener" className="link-underline vm-footer-link" style={linkStyle}>
+                      {item.label}
+                    </a>
+                  ) : (
+                    <Link key={item.label} href={item.href} className="link-underline vm-footer-link" style={linkStyle}>
+                      {item.label}
+                    </Link>
+                  )
                 ))}
               </div>
             </StaggerItem>

@@ -162,6 +162,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             gtag('config', '${GA4_ID}');
           `}
         </Script>
+        {/* Trustpilot widget bootstrap. Loaded once here with `lazyOnload` so it
+            never blocks paint; the TrustpilotWidget component (in the footer)
+            calls window.Trustpilot.loadFromElement once this has run. Like the
+            Meta Pixel and GA4 scripts above, Cookiebot (data-blockingmode="auto")
+            governs its consent gating. */}
+        <Script
+          src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"
+          strategy="lazyOnload"
+        />
       </head>
       <body>
         {/* Google Tag Manager (noscript) */}

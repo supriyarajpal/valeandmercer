@@ -8,6 +8,7 @@ import BuyingSection from '@/components/BuyingSection'
 import ValuationStrip from '@/components/ValuationStrip'
 import AboutStrip from '@/components/AboutStrip'
 import AccreditationsStrip from '@/components/AccreditationsStrip'
+import ClientReviews from '@/components/ClientReviews'
 import BlogSection from '@/components/BlogSection'
 import GetInTouch from '@/components/GetInTouch'
 import Footer from '@/components/Footer'
@@ -49,6 +50,7 @@ export default function Home() {
       <ValuationStrip />
       <AboutStrip />
       <AccreditationsStrip />
+      <ClientReviews />
       <BlogSection />
       <GetInTouch />
       <Footer />
