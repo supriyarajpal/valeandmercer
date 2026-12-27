@@ -13,8 +13,12 @@ function neighbourhoodOf(area: string): string {
 
 // Live lettings browse experience, an area-grouped listing grid of the
 // currently-available rentals. (Previously the standalone /rent page, folded
-// into /let. The location map and the "coming soon" teaser cards were removed.)
-export default function LettingsListings() {
+// into /let, now the dedicated /rentals page. The location map and the "coming
+// soon" teaser cards were removed.)
+//
+// `tightTop` trims the top padding so the grid can sit close under a shortened
+// hero (used on /rentals); the default keeps the full section rhythm.
+export default function LettingsListings({ tightTop = false }: { tightTop?: boolean } = {}) {
   // Only listings flagged `visibleOnLet` appear here. Older live listings keep
   // their detail page, sitemap entry and /graph node but are intentionally left
   // off this grid.
@@ -54,7 +58,7 @@ export default function LettingsListings() {
   // /sales, homepage featured). Previously padding-top was 0,   // correct when this block followed the landlord section, but it left an
   // inconsistent rhythm once the listings were moved directly under the hero.
   return (
-    <section style={{ background: 'var(--surface)', padding: 'var(--section-y) var(--gutter)' }}>
+    <section style={{ background: 'var(--surface)', padding: `${tightTop ? 'clamp(28px, 4vw, 44px)' : 'var(--section-y)'} var(--gutter) var(--section-y)` }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         {/* Area-grouped grid, real active listings from lib/properties. */}
         {availableNow.length > 0 && (

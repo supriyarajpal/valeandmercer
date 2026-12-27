@@ -70,6 +70,13 @@ const nextConfig: NextConfig = {
         destination: '/sales',
         permanent: true,
       },
+      // The rental-listings page was promoted from /let/rentals to the
+      // top-level /rentals. Permanent redirect so the former path never 404s.
+      {
+        source: '/let/rentals',
+        destination: '/rentals',
+        permanent: true,
+      },
       // The legal pages were republished at fuller, more descriptive routes
       // carrying the current document versions (Privacy Notice v2.1, Cookie
       // Policy v1.2, Terms of Use v1.1). The former short routes permanently
