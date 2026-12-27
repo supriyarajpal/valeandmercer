@@ -95,7 +95,7 @@ export default function LetPage() {
                 Lettings and management across Canary Wharf, the Isle of Dogs, Canning Town and the Royal Docks.
               </p>
               <div style={{ marginTop: 32 }}>
-                <ArrowButton href="/let/rentals" label="View rental properties" variant="gold" />
+                <ArrowButton href="/rentals" label="View rental properties" variant="gold" />
               </div>
             </div>
 
