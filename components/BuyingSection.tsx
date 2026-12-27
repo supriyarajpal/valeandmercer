@@ -9,7 +9,7 @@ const points = [
   'Straight talking from day one',
   'Tenants vetted properly. Landlords kept informed.',
   'Properties before they reach the portals',
-  'One person with you from first call to keys handed over',
+  'One dedicated point of contact from first call to keys.',
 ]
 
 const EASE = [0.22, 1, 0.36, 1] as const

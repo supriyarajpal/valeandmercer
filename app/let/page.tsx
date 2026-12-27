@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import LettingsListings from '@/components/LettingsListings'
+import ArrowButton from '@/components/ArrowButton'
 import RentReviewForm from '@/components/RentReviewForm'
 import { Reveal, Stagger, StaggerItem } from '@/components/Reveal'
 
@@ -94,6 +94,9 @@ export default function LetPage() {
               <p style={{ fontSize: 16, lineHeight: 2, color: 'rgba(242,239,233,0.96)', maxWidth: 480, textShadow: '0 2px 18px rgba(40,35,28,0.9)' }}>
                 Lettings and management across Canary Wharf, the Isle of Dogs, Canning Town and the Royal Docks.
               </p>
+              <div style={{ marginTop: 32 }}>
+                <ArrowButton href="/let/rentals" label="View rental properties" variant="gold" />
+              </div>
             </div>
 
             <div>
@@ -104,11 +107,6 @@ export default function LetPage() {
             </div>
           </div>
         </section>
-
-        {/* Available-now grid of the currently-shown rentals (filtered to
-            `visibleOnLet` listings). Kept so renters can still browse live
-            stock on the lettings page. */}
-        <LettingsListings />
 
         {/* Why landlords choose us, replaces the older service/referencing copy. */}
         <section style={{ background: 'var(--surface)', padding: 'var(--section-y) var(--gutter)' }}>

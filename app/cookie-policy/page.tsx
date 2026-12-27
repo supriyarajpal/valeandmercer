@@ -152,7 +152,7 @@ export default function CookiePolicyPage() {
               <table style={tableStyle}>
                 <thead><tr><th style={thStyle}>Third Party</th><th style={thStyle}>Role on This Site</th><th style={thStyle}>Their Privacy and Cookie Policy</th></tr></thead>
                 <tbody>
-                  {[['Google LLC','Analytics (GA4) and, if activated, advertising (Google Ads, DoubleClick)',['policies.google.com/privacy']],['Meta Platforms Ireland Limited','Advertising measurement and remarketing (Meta Pixel)',['facebook.com/privacy/policy','facebook.com/policies/cookies']],['Vercel Inc','Website infrastructure and hosting',['vercel.com/legal/privacy-policy']]].map(([party,role,links],i)=>(
+                  {[['Google LLC','Analytics (GA4) and, if activated, advertising (Google Ads, DoubleClick)',['policies.google.com/privacy']],['Meta Platforms Ireland Limited','Advertising measurement and remarketing (Meta Pixel)',['facebook.com/privacy/policy','facebook.com/policies/cookies']],['Trustpilot A/S','Customer review widget (TrustBox) embedded in the footer',['legal.trustpilot.com/end-user-privacy-terms','legal.trustpilot.com/cookie-policy']],['Vercel Inc','Website infrastructure and hosting',['vercel.com/legal/privacy-policy']]].map(([party,role,links],i)=>(
                     <tr key={i} style={{background:i%2===0?'var(--surface)':'var(--surface-3)'}}><td style={{...tdStyle,fontWeight:500}}>{party as string}</td><td style={tdStyle}>{role as string}</td><td style={tdStyle}>{(links as string[]).map((link,j)=>(<span key={link}>{j>0?' and ':''}<a href={'https://'+link} target="_blank" rel="noreferrer" style={{color:'#A0845C',fontSize:'12px'}}>{link}</a></span>))}</td></tr>
                   ))}
                 </tbody>
